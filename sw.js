@@ -5,7 +5,7 @@
 // HTML/CSS/JS を変更したら必ずこの数字をインクリメントすること。
 // 例: "v1" → "v2" → "v3" ...
 // ============================================================
-const CACHE_VERSION = 'v160';
+const CACHE_VERSION = 'v161';
 const CACHE_NAME = `sequence-lab-${CACHE_VERSION}`;
 
 // プリキャッシュ対象（アプリシェル）
@@ -79,14 +79,17 @@ self.addEventListener('fetch', (event) => {
 
 // 同一オリジンの静的リソース：stale-while-revalidate
 // キャッシュから即返してUIを速く表示、裏でネットワーク取得して次回用に更新
+// spa.html は ?go=cases などの末尾を外した 1 つの控えにまとめる（2026-11-30：末尾ごとに別の控えになっていて、
+// しばらく開いていない ?go=… の画面を開くと古い版が先に出ていた。iller「sw.js直して」）
+  const key = url.pathname.endsWith('/spa/spa.html') ? url.origin + url.pathname : req;
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(key).then((cached) => {
       const fetchPromise = fetch(req)
         .then((res) => {
           if (res.ok && res.status === 200) {
             const resClone = res.clone();
             caches.open(CACHE_NAME).then((cache) => {
-              cache.put(req, resClone).catch(() => {});
+              cache.put(key, resClone).catch(() => {});
             });
           }
           return res;
