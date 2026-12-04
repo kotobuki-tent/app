@@ -4965,8 +4965,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-11-30 18:13';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1452;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-04 15:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1453;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 try{ document.addEventListener('DOMContentLoaded',()=>{ const t='Ver. '+APP_BUILD, tt=APP_VER+' のコミット'; const v=document.getElementById('appVer'); if(v){v.textContent=t;v.title=tt;} const pv=document.getElementById('portalVer'); if(pv){pv.textContent=t;pv.title=tt;} }); }catch(e){}   // ポータルの足元にも版（10/15 iller「社名はいらない、そこにバージョン情報」）
 const API='https://script.google.com/macros/s/AKfycbwD5F1rJcdg7pl1lnVXzyY0vttcO88z-YKUZWG3eLIT0DNMhFZw8jXbJoKW6wCIKEC7/exec';
 /* 前回のデータの即表示（2026-10-05 iller「開くたびに待たされるとノロいアプリに見える」）。
@@ -8875,7 +8875,11 @@ const Daily = (function(){
 
   // ===== データ取得 =====
   async function loadStaff(){try{const r=await fetch(API+'?dept=daily&action=staff_for_daily');const j=await r.json();if(j.success)staffList=j.staff||[]}catch(e){}}
-  async function loadProjects(){try{const r=await fetch(API+'?dept=daily&action=projects');const j=await r.json();if(j.success){prodProjects=j.production||[];projProjects=j.projects||[];salesProjects=j.sales||[];caseProjects=j.cases||[];pastClients=j.past||{}}}catch(e){}}
+  // さかのぼった日付で書く時は、その日付を GAS に渡す＝その日に動いていた 出荷済・終了・納品済 の物も一覧に入る（今の状態だけで出すと 1 か月前の現場が選べない。2026-12-04、GAS v157）
+  let _projKey='';   // 今の一覧を取った時の日付（''＝今日）
+  const projKey=()=>{const d=dateStr(writeDate);return d<dateStr(new Date())?d:''};
+  async function loadProjects(){const k=projKey();try{const r=await fetch(API+'?dept=daily&action=projects'+(k?'&date='+k:''));const j=await r.json();if(j.success){prodProjects=j.production||[];projProjects=j.projects||[];salesProjects=j.sales||[];caseProjects=j.cases||[];pastClients=j.past||{};_projKey=k}}catch(e){}}
+  function syncProjects(){if(projKey()!==_projKey)loadProjects().then(()=>buildAfProjOptions())}
   // 記録の案件名も「得意先／案件名」で見せる（一覧と同じ dispName）。得意先は案件の一覧から、もう一覧に無い物（出荷済・終了）は GAS が返す past から引く。記録の project_name は触らない（2026-11-24 iller「みんなの日報の方もだぞ」、GAS v155）
   let pastClients={};
   function entryName(e){
@@ -8943,8 +8947,9 @@ const Daily = (function(){
     datePicker.value=dateStr(d);datePicker.max=dateStr(today);datePicker.removeAttribute('min');
     renderSavedEntries();buildAfProjOptions();
     if(getWho()&&$('addForm').classList.contains('hidden'))openAddForm(true);
+    syncProjects();
   }
-  function onWriteDateChange(){const v=$('writeDate').value;if(v){writeDate=new Date(v+'T00:00:00');writeDate.setHours(0,0,0,0)}renderSavedEntries();closeAddForm();if(getWho())openAddForm(true)}
+  function onWriteDateChange(){const v=$('writeDate').value;if(v){writeDate=new Date(v+'T00:00:00');writeDate.setHours(0,0,0,0)}renderSavedEntries();closeAddForm();if(getWho())openAddForm(true);syncProjects()}
   function setWriteDateToday(){writeDate=new Date();writeDate.setHours(0,0,0,0);renderWrite()}
   function buildAfProjOptions(){
     const sel=$('afProj');if(!sel)return;
