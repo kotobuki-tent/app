@@ -302,6 +302,21 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
 .files-hd span{font-size:14px;font-weight:500}
 .files-add-btn{font-size:12px;background:var(--accent-dim);color:var(--accent);border:none;padding:5px 14px;border-radius:6px;cursor:pointer;font-weight:500}
 .files-add-btn:hover{opacity:.85}
+/* 使った材料（生産の札の窓、2026-12-07） */
+.mu-form .mo-row{margin-bottom:10px}
+.mu-qty,.mu-who{display:flex;align-items:center;gap:8px}
+.mu-qty input{min-width:0;flex:1}
+.mu-qty span{font-size:13px;color:var(--text-dim);flex-shrink:0;min-width:1.2em}
+.mu-qty select{width:auto;flex-shrink:0;padding-left:8px;padding-right:8px}
+.mu-who select{min-width:0;flex:1}
+.mu-who .files-add-btn{flex-shrink:0;font-size:14px;padding:10px 18px}
+.mu-row{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:13px;border-top:0.5px solid var(--border-light)}
+.mu-row .d{color:var(--text-faint);font-size:12px;flex-shrink:0}
+.mu-row .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.mu-row .q{flex-shrink:0;white-space:nowrap}
+.mu-row .p{color:var(--text-dim);font-size:12px;flex-shrink:0}
+.mu-row .x{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:13px;padding:4px 6px;flex-shrink:0}
+.mu-row.wait{opacity:.6}
 .file-item{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface2);border-radius:8px;margin-bottom:6px;font-size:12px;cursor:pointer;transition:.15s}
 .file-item:hover{background:var(--surface3)}
 .file-item .f-icon{width:32px;height:32px;border-radius:6px;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:11px;flex-shrink:0}
@@ -3368,6 +3383,14 @@ input[type=checkbox].sw:disabled{opacity:.45;cursor:default}
   <div class="mo" style="max-width:640px">
     <h2 id="prodViewTitle">案件詳細</h2>
     <div id="prodViewContent"></div>
+    <div class="files-section" id="matSection">
+      <div class="files-hd"><span>使った材料</span></div>
+      <div class="mu-form">
+        <div class="mo-row pair"><div class="mo-field f3"><label>種類</label><select id="mu_grp" onchange="Prod.matGrp()"></select></div><div class="mo-field f7"><label>品</label><select id="mu_item" onchange="Prod.matItem()"></select><input id="mu_free" class="hidden" maxlength="60"></div></div>
+        <div class="mo-row pair"><div class="mo-field f3"><label>数量</label><div class="mu-qty"><input type="number" id="mu_qty" inputmode="decimal" min="0" step="any"><span id="mu_unit"></span><select id="mu_funit" class="hidden"><option>個</option><option>m</option><option>本</option><option>枚</option><option>組</option><option>巻</option><option>反</option></select></div></div><div class="mo-field f7"><label>氏名</label><div class="mu-who"><select id="mu_person"></select><button type="button" class="files-add-btn" onclick="Prod.matAdd()">記録</button></div></div></div>
+      </div>
+      <div id="matList"></div>
+    </div>
     <div class="files-section" id="filesSection">
       <div class="files-hd"><span>製作図</span><button class="files-add-btn" onclick="Prod.openFilePicker()">+ ファイルを追加</button></div>
       <div id="linkedFiles"></div>
@@ -4965,8 +4988,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-04 15:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1453;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-07 17:37';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1454;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 try{ document.addEventListener('DOMContentLoaded',()=>{ const t='Ver. '+APP_BUILD, tt=APP_VER+' のコミット'; const v=document.getElementById('appVer'); if(v){v.textContent=t;v.title=tt;} const pv=document.getElementById('portalVer'); if(pv){pv.textContent=t;pv.title=tt;} }); }catch(e){}   // ポータルの足元にも版（10/15 iller「社名はいらない、そこにバージョン情報」）
 const API='https://script.google.com/macros/s/AKfycbwD5F1rJcdg7pl1lnVXzyY0vttcO88z-YKUZWG3eLIT0DNMhFZw8jXbJoKW6wCIKEC7/exec';
 /* 前回のデータの即表示（2026-10-05 iller「開くたびに待たされるとノロいアプリに見える」）。
@@ -5560,6 +5583,57 @@ const Prod = (function(){
     if(btn){const c=staffCount();btn.textContent=`${c.present}/${c.total}`}
   }
 
+  // ===== 使った材料（2026-12-07。dept=mat、シート materials／material_use。生産の札の窓から、その案件で使った副資材を入れる） =====
+  // 品の一覧は GAS の materials（単価は画面に来ない）。入れた行は GAS が案件の原価明細に材料費として書く。在庫の数はまだ引かない。
+  // 控えは自前（札ごとに一覧を読むので共通の Pending.apply は使わない＝ほかの札の控えが混ざる）。id は画面が作る（MU…）＝tmp の付け替えなし
+  let matItems=null, matUses=[], matFor='', matBusy=false; const matPend={}; const MAT_FREE='その他';
+  function _matPost(b){ try{ fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).catch(()=>{}) }catch(e){} }
+  async function matEnsureItems(){ if(matItems)return matItems; try{ const r=await fetch(API+'?dept=mat&action=items'); const j=await r.json(); if(j&&j.success&&Array.isArray(j.data)&&j.data.length)matItems=j.data; }catch(e){} return matItems||[]; }
+  const matQ=n=>(Math.round((Number(n)||0)*100)/100).toLocaleString('ja-JP',{maximumFractionDigits:2});
+  async function matOpen(orderId){
+    orderId=String(orderId);
+    const sec=$('matSection'); if(sec)sec.classList.toggle('hidden',/^tmp_/.test(orderId));   // 登録直後（id が tmp）の札には出さない
+    if(matFor!==orderId){ matFor=orderId; matUses=[]; renderMat(); if($('mu_qty'))$('mu_qty').value=''; if($('mu_free'))$('mu_free').value=''; }
+    const [items,staff]=await Promise.all([matEnsureItems(),fabEnsureStaff()]); if(matFor!==orderId)return;
+    const g=$('mu_grp'); if(g&&!g.options.length){ const grps=[]; items.forEach(m=>{ if(grps.indexOf(m.grp)<0)grps.push(m.grp) }); g.innerHTML='<option value="">種類を選択</option>'+grps.map(x=>`<option>${esc(x)}</option>`).join('')+`<option>${MAT_FREE}</option>`; matGrp(); }
+    const ps=$('mu_person'); if(ps&&!ps.options.length){ let keep=''; try{ keep=localStorage.getItem('mat_person')||localStorage.getItem('fab_person')||'' }catch(e){} const sp=t=>String(t||'').replace(/\s/g,''); if(!keep&&window.__woffUser){ const me=sp(window.__woffUser.name); keep=staff.find(n=>sp(n)===me)||''; } ps.innerHTML='<option value="">氏名を選択</option>'+staff.map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join(''); }
+    matLoad(orderId);
+  }
+  function matGrp(){ const g=$('mu_grp').value, free=g===MAT_FREE, it=$('mu_item'); it.classList.toggle('hidden',free); $('mu_free').classList.toggle('hidden',!free); $('mu_funit').classList.toggle('hidden',!free); $('mu_unit').classList.toggle('hidden',free);
+    it.innerHTML='<option value="">品を選択</option>'+(matItems||[]).filter(m=>m.grp===g).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+    const only=(matItems||[]).filter(m=>m.grp===g); if(only.length===1)it.value=only[0].id; matItem(); }
+  function matItem(){ const m=(matItems||[]).find(x=>x.id===$('mu_item').value); $('mu_unit').textContent=m?m.unit:''; }
+  async function matLoad(orderId){
+    orderId=String(orderId||matFor); let rows=null;
+    try{ const r=await fetch(API+'?dept=mat&action=uses&order_id='+encodeURIComponent(orderId)+'&nocache='+Date.now()); const j=await r.json(); if(j&&j.success&&Array.isArray(j.data))rows=j.data; }catch(e){}
+    if(!rows)return;
+    const now=Date.now();
+    Object.keys(matPend).forEach(id=>{ const p=matPend[id]; if(String(p.row.order_id)!==orderId)return; const i=rows.findIndex(r=>String(r.id)===id), age=now-p.ts;
+      if(p.del?i<0:i>=0){ delete matPend[id]; return; }
+      if(age>60000){ delete matPend[id]; showCenter('保存が確認できません：'+esc(p.row.item)+'（もう一度やり直してください）','err',4000); return; }
+      if(age>15000&&!p.retried){ p.retried=true; _matPost(p.body); }
+      if(p.del)rows.splice(i,1); else rows.unshift({...p.row,_wait:1}); });
+    if(matFor===orderId){ matUses=rows; renderMat(); }
+  }
+  function renderMat(){ const el=$('matList'); if(!el)return;
+    el.innerHTML=matUses.map(u=>{ const dm=String(u.date||'').match(/^\d{4}-(\d{2})-(\d{2})/), d=dm?(+dm[1])+'/'+(+dm[2]):''; return `<div class="mu-row${u._wait?' wait':''}"><span class="d">${esc(d)}</span><span class="n">${esc(u.item||'')}</span><span class="q">${matQ(u.qty)} ${esc(u.unit||'')}</span><span class="p">${esc(u.person||'')}</span><button type="button" class="x" onclick="Prod.matDel('${esc(String(u.id))}')">✕</button></div>`; }).join(''); }
+  function matAdd(){ if(matBusy||!matFor)return;
+    const g=$('mu_grp').value, free=g===MAT_FREE, m=(matItems||[]).find(x=>x.id===$('mu_item').value), qty=Number($('mu_qty').value), person=$('mu_person').value, fname=$('mu_free').value.trim();
+    if(!g){ toast('種類を選択してください',true); return; } if(free?!fname:!m){ toast(free?'品名を入力してください':'品を選択してください',true); return; } if(!(qty>0)){ toast('数量を入力してください',true); return; } if(!person){ toast('氏名を選択してください',true); return; }
+    matBusy=true; setTimeout(()=>{matBusy=false},1500); try{localStorage.setItem('mat_person',person)}catch(e){}
+    const id='MU'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), orderId=matFor;
+    const row={id,order_id:orderId,date:dateStr(new Date()),mat_id:free?'':m.id,grp:free?MAT_FREE:m.grp,item:free?fname:m.name,qty:Math.round(qty*100)/100,unit:free?$('mu_funit').value:m.unit,person};
+    const body={dept:'mat',action:'save_use',...row};
+    matPend[id]={row,body,ts:Date.now(),retried:false,del:false}; Pending.touch(); _matPost(body);
+    matUses=[{...row,_wait:1},...matUses]; renderMat(); $('mu_qty').value=''; if(free)$('mu_free').value='';
+    toast(`${row.item} ${matQ(row.qty)}${row.unit} を記録しました`); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
+  }
+  function matDel(id){ if(matBusy)return; const u=matUses.find(x=>String(x.id)===String(id)); if(!u)return; if(!confirm(`${u.item} ${matQ(u.qty)}${u.unit||''} を消しますか？`))return;
+    matBusy=true; setTimeout(()=>{matBusy=false},1500); const orderId=matFor, body={dept:'mat',action:'delete_use',id:String(id)};
+    matPend[String(id)]={row:{...u,order_id:orderId},body,ts:Date.now(),retried:false,del:true}; Pending.touch(); _matPost(body);
+    matUses=matUses.filter(x=>String(x.id)!==String(id)); renderMat(); toast('消しました'); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
+  }
+
   // ===== 生地台帳（2026-10-17。設計＝♿️SEQUENCE LAB/手順と控え/生地台帳_設計_2026-10-17.md） =====
   let fab=[], fabQ='', fabBusy=false, fabStaff=null, fabCases=null, fabLoadedAt=0;
   async function fabGet(params){ try{ const r=await fetch(API+'?dept=fabric&'+new URLSearchParams(params)); return r.json(); }catch(e){ return null; } }
@@ -5829,7 +5903,7 @@ const Prod = (function(){
     const tgl=$('stToggle'),opts=$('stOpts');
     if(tgl&&opts)tgl.onclick=()=>{tgl.classList.toggle('open');opts.classList.toggle('open')};
     $('prodViewContent').querySelectorAll('.st-opt').forEach(btn=>{btn.onclick=()=>{if(_changingStatus)return;const newSt=btn.dataset.st;if(d.status===newSt){tgl.classList.remove('open');opts.classList.remove('open');return}_changingStatus=true;d.status=newSt;fireAndForget({dept:'production',action:'save',id:d.id,status:newSt});setTimeout(moneyFetch,8000);toast(newSt+'に変更しました');setTimeout(()=>{_changingStatus=false},1500);viewProd(id);render()}});
-    renderLinkedFiles(d);$('prodViewBg').classList.add('show');
+    renderLinkedFiles(d);matOpen(d.id);$('prodViewBg').classList.add('show');
 requestAnimationFrame(()=>{$('prodViewBg').scrollTop=0;const _mo=$('prodViewBg').querySelector('.mo');if(_mo)_mo.scrollTop=0;})}
 
   // 案件詳細の納期をその場で変える（2026-10-15 iller）。部分保存＝ステータス変更と同じ action:save
@@ -5984,7 +6058,7 @@ requestAnimationFrame(()=>{$('prodViewBg').scrollTop=0;const _mo=$('prodViewBg')
     openProdMo, closeProdMo, editProd, saveProd, delProd, addToCase, moneySum,
     changeStatus, toggleInvoiced,
     archiveProd, unarchiveProd,
-    viewProd, setDeadline, openFilePicker, closeFilePicker, linkFile, unlinkFile,
+    viewProd, setDeadline, matGrp, matItem, matAdd, matDel, openFilePicker, closeFilePicker, linkFile, unlinkFile,
     unifiedSearch
   };
 })();
@@ -10384,7 +10458,7 @@ const Cases = (function(){
     const total=rows.reduce((s,x)=>s+(Number(x.amount)||0),0);
     let h='';
     if(rows.length){
-      h=rows.map(x=>`<div class="ce-cost${String(x.id).startsWith('tmp_')?' tmp':''}"><span class="d">${md(x.date)}</span><span class="k${x.kind==='やり直し'?' redo':''}">${esc(x.kind||'')}</span><span class="v">${esc(x.vendor||'')}</span><span class="i">${esc(x.item||'')}</span><span class="a">${fmt(x.amount)}</span>${String(x.note||'').startsWith('fabric:')?'<span class="x" title="生地台帳から">▫</span>':`<button type="button" class="x" onclick="Cases.delCost('${esc(String(x.id))}')" title="削除">✕</button>`}</div>`).join('')
+      h=rows.map(x=>`<div class="ce-cost${String(x.id).startsWith('tmp_')?' tmp':''}"><span class="d">${md(x.date)}</span><span class="k${x.kind==='やり直し'?' redo':''}">${esc(x.kind||'')}</span><span class="v">${esc(x.vendor||'')}</span><span class="i">${esc(x.item||'')}</span><span class="a">${fmt(x.amount)}</span>${/^(fabric|mat):/.test(String(x.note||''))?'<span class="x">▫</span>':`<button type="button" class="x" onclick="Cases.delCost('${esc(String(x.id))}')" title="削除">✕</button>`}</div>`).join('')
         +`<div class="ce-cost total"><span class="d"></span><span class="k" style="background:none">合計</span><span class="v"></span><span class="i"></span><span class="a">${fmt(total)}</span><span></span></div>`;
     }
     // 原価の確認（2026-10-19 iller「何の材料が足りてないかのチェック欄」）：区分ごとに、行があれば金額、無ければ「なし（0 円）」のチェック。未チェックは未確認
@@ -10414,7 +10488,7 @@ const Cases = (function(){
     $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value='';
     const id=_editId; setTimeout(()=>{ if(_editId===id) loadCosts(id); },8000);
   }
-  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地の行は在庫の「生地」で戻してください',true); return; } if(!confirm('この行を削除しますか？'))return;
+  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地の行は在庫の「生地」で戻してください',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で消してください',true); return; } if(!confirm('この行を削除しますか？'))return;
     _costBusy=true; setTimeout(()=>{_costBusy=false},1500);
     _costs=_costs.filter(r=>String(r.id)!==String(id)); renderCosts();
     if(!String(id).startsWith('tmp_')) fireAndForget({dept:'cases',action:'delete_cost',id});
