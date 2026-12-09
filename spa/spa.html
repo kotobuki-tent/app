@@ -5437,8 +5437,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-07 18:12';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1456;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-09 12:11';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1457;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5455,7 +5455,7 @@ const API='https://script.google.com/macros/s/AKfycbwD5F1rJcdg7pl1lnVXzyY0vttcO8
    認証で拒否されたら控えを全部捨てる（鍵を外した端末に古いデータを見せ続けない）。IndexedDB が使えない端末は今までどおり。 */
 const DataCache=(function(){
   const DBN='sl-data', ST='get', MAX_AGE=14*24*3600*1000;
-  let db=null, depth=0, hits=0, nput=0;
+  let db=null, depth=0, hits=0, nput=0, nmiss=0;
   const ready=new Promise(res=>{ try{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>{ try{ r.result.createObjectStore(ST); }catch(e){} }; r.onsuccess=()=>{ db=r.result; res(true); prune(); }; r.onerror=()=>res(false); r.onblocked=()=>res(false); }catch(e){ res(false); } });
   function prune(){ try{ const lim=Date.now()-MAX_AGE; const c=db.transaction(ST,'readwrite').objectStore(ST).openCursor(); c.onsuccess=()=>{ const cur=c.result; if(!cur)return; if(!cur.value||!(cur.value.t>lim)) cur.delete(); cur.continue(); }; }catch(e){} }
   function key(u){ try{ return String(u).slice(API.length); }catch(e){ return ''; } }
@@ -5466,7 +5466,7 @@ const DataCache=(function(){
   // begin〜end の間に出た読み取りは控えを先に見る。end は「控えを1つでも使ったか」を返す
   function begin(){ if(depth===0) hits=0; depth++; }
   function end(){ depth=Math.max(0,depth-1); return hits>0; }
-  return {key,get,put,clear,begin,end,reading:()=>depth>0,puts:()=>nput};
+  return {key,get,put,clear,begin,end,reading:()=>depth>0,puts:()=>nput,miss:()=>{nmiss++},misses:()=>nmiss};
 })();
 /* GAS への身分証（2026-09-17）。fetch を一か所で包み、API 宛の呼び出し全部に自動で添える（各画面の apiGet/apiPost は触らない）：
    tok = LINE WORKS（WOFF）のアクセストークン（woffBoot で取得）／key = 端末に1回入れる合言葉（?k=… で開くと localStorage に保存）／cid = 端末の印。
@@ -5519,7 +5519,21 @@ const DataCache=(function(){
     const go=async(retried)=>{
       if(ck&&!retried&&DataCache.reading()){ const hit=await DataCache.get(ck); if(hit!=null) return new Response(hit,{status:200,headers:{'Content-Type':'application/json'}}); }
       const [u1,o1]=decorate(u0,o0);
-      const res=await _f.call(window,u1,o1);
+      /* 読み取り（GET）が弾かれた時（Google の 429・回線の瞬断）は、間を置いて 2 回までやり直す。40 秒返事が無ければ打ち切る＝裏の取り直しが止まったままにならない。
+         それでも駄目なら DataCache.miss() に数える＝App が「読めていない」と知って 30 秒ほどで取り直す（2026-12-09、事務所の回線が Google に弾かれて企画制作が 0 件のまま残った） */
+      let res=null;
+      if(ck){
+        const WAIT=[1500,4000];
+        for(let n=0;;n++){
+          const t0=Date.now(); let tm=0, o2=o1, err=null;
+          try{ if(typeof AbortController!=='undefined'&&!(o1&&o1.signal)){ const ac=new AbortController(); tm=setTimeout(()=>{ try{ ac.abort(); }catch(e){} },40000); o2=Object.assign({},o1||{},{signal:ac.signal}); } }catch(e){}
+          try{ res=await _f.call(window,u1,o2); }catch(e){ err=e; res=null; }
+          clearTimeout(tm);
+          if(res&&res.ok) break;
+          if(n>=WAIT.length||Date.now()-t0>8000){ DataCache.miss(); if(err) throw err; break; }
+          await new Promise(r=>setTimeout(r,WAIT[n]));
+        }
+      }else res=await _f.call(window,u1,o1);
       // 返事が読める（GET）時だけ検査。POST は no-cors で読めない
       try{
         if(res&&res.ok&&res.type!=='opaque'&&/json/i.test(res.headers.get('content-type')||'')){
@@ -12640,7 +12654,7 @@ const App = {
         if(this.current!=='portal')break;
         if(this._loaded[key]||this._loading[key]||!this._allowed(key))continue;
         const app=this.reg(key).ns(); this._loading[key]=true; let fromCache=false;
-        try{ DataCache.begin(); try{ await app.loadAll(); }finally{ fromCache=DataCache.end(); } this._loaded[key]=true; this._loadedAt[key]=fromCache?0:Date.now(); if(fromCache)this._stale[key]=true; }
+        try{ const m0=DataCache.misses(); DataCache.begin(); try{ await app.loadAll(); }finally{ fromCache=DataCache.end(); } this._loaded[key]=true; this._loadedAt[key]=(fromCache||DataCache.misses()>m0)?0:Date.now(); if(fromCache)this._stale[key]=true; }
         catch(e){}
         finally{ this._loading[key]=false; }
         if(this.current==='portal')this.portalStatus();
@@ -12711,9 +12725,10 @@ const App = {
       $('loader').classList.remove('hidden');
       let fromCache=false;
       try{
+        const m0=DataCache.misses();
         DataCache.begin();
         try{ await app.loadAll(); }finally{ fromCache=DataCache.end(); }
-        this._loaded[name]=true; this._loadedAt[name]=fromCache?0:Date.now();   // 控えで描いた時は「古い」扱いにして、すぐ裏で取り直す
+        this._loaded[name]=true; this._loadedAt[name]=(fromCache||DataCache.misses()>m0)?0:Date.now();   // 読めなかった読み取りがあった時も「古い」扱い＝次の見回り（30 秒以内）で取り直す（12/9）   // 控えで描いた時は「古い」扱いにして、すぐ裏で取り直す
       }catch(e){
         toast('データ取得エラー',true);
       }finally{
@@ -12741,8 +12756,8 @@ const App = {
     const ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='button')return;
     if(document.querySelector('.mo-bg.show'))return;
     _bgBusy=true;
-    const app=this.reg(name).ns(), n0=DataCache.puts();
-    Promise.resolve(app.loadAll()).then(()=>{this._loadedAt[name]=Date.now(); if(DataCache.puts()>n0) this._stale[name]=false;   /* ネットから1件も取れなかった時は「前回のデータ」の表示を残す */}).catch(()=>{}).finally(()=>{_bgBusy=false; this.staleNote();});
+    const app=this.reg(name).ns(), n0=DataCache.puts(), m0=DataCache.misses();
+    Promise.resolve(app.loadAll()).then(()=>{this._loadedAt[name]=DataCache.misses()>m0?Date.now()-this.STALE_MS+30000:Date.now();   /* 読めなかった時は 30 秒後にもう一度 */ if(DataCache.puts()>n0) this._stale[name]=false;   /* ネットから1件も取れなかった時は「前回のデータ」の表示を残す */}).catch(()=>{}).finally(()=>{_bgBusy=false; this.staleNote();});
   },
   /* 「前回のデータを表示中」の小さな表示。控えで描いた画面が、裏の取り直しで最新になるまで出す（古い数字を最新だと思わせない） */
   _stale:{},
