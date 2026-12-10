@@ -3937,7 +3937,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <!-- 現場登録/編集モーダル -->
   <div class="mo-bg fm" id="projMoBg">
   <div class="mo" style="max-width:640px">
-    <h2 id="projMoTitle"><span id="projMoTitleText">現場登録</span><button class="del-link hidden" id="xfDel" onclick="Proj.delProj($('xf_id').value)">削除</button></h2>
+    <h2 id="projMoTitle"><span id="projMoTitleText">案件登録</span><button class="del-link hidden" id="xfDel" onclick="Proj.delProj($('xf_id').value)">削除</button></h2>
     <input type="hidden" id="xf_id">
     <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="xf_client"></div><div class="mo-field f3"><label>窓口</label><input id="xf_person"></div></div>
     <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="xf_project"></div></div>
@@ -3991,7 +3991,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <!-- 現場詳細モーダル -->
   <div class="mo-bg dv" id="projViewBg">
   <div class="mo" style="max-width:640px">
-    <h2 id="projViewTitle">現場詳細</h2>
+    <h2 id="projViewTitle">案件詳細</h2>
     <div id="projViewContent"></div>
     <div class="mo-foot"><button class="cancel" onclick="$('projViewBg').classList.remove('show')">閉じる</button></div>
   </div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:25';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1461;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:27';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1462;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6880,7 +6880,7 @@ const Proj = (function(){
 
   // ガント表の構築（現場/レンタル共用）
   function buildGanttTable(items,dates,emptyMsg,sectionLabel){
-    let h='<div class="gantt-wrap sched-gantt"><div class="gantt"><div class="gantt-header"><div class="gantt-label-hd">現場名</div><div class="gantt-dates">';
+    let h='<div class="gantt-wrap sched-gantt"><div class="gantt"><div class="gantt-header"><div class="gantt-label-hd">案件名</div><div class="gantt-dates">';
     h+=ganttDateHeaders(dates);
     h+='</div></div>';
     if(!items.length){h+=`<div style="padding:24px;text-align:center;color:var(--text-dim);font-size:13px">${emptyMsg}</div>`;h+='</div></div>';}
@@ -6928,7 +6928,7 @@ const Proj = (function(){
         const dateRange=allDates.length?`${allDates[0].getMonth()+1}/${allDates[0].getDate()}〜${allDates[allDates.length-1].getMonth()+1}/${allDates[allDates.length-1].getDate()}`:'日程未定';
         h+=`<div class="prj-card" data-id="${d.id}" style="border-left-color:${sc[0]}">
           <div class="pc-top">
-            <div class="pc-name">${esc(dispName(d.client,d.project)||'(現場名なし)')}</div>
+            <div class="pc-name">${esc(dispName(d.client,d.project)||'(案件名なし)')}</div>
             <span class="pc-status" style="color:${sc[0]};background:${sc[1]}">${esc(d.status)}</span>${QuoteAge.forChild(d)}
           </div>
           <div class="pc-meta">
@@ -6967,11 +6967,11 @@ const Proj = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した現場（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
-    if(!items.length)h+='<tr><td colspan="9" class="empty-msg">該当する現場はありません</td></tr>';
+    if(!items.length)h+='<tr><td colspan="9" class="empty-msg">該当する案件はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
       const chk=String(d.invoiced||'').toUpperCase()==='TRUE';
@@ -6990,11 +6990,11 @@ const Proj = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み現場（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
-    if(!items.length)h+='<tr><td colspan="9" class="empty-msg">アーカイブ済みの現場はありません</td></tr>';
+    if(!items.length)h+='<tr><td colspan="9" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
       const chk=String(d.invoiced||'').toUpperCase()==='TRUE';
@@ -7005,7 +7005,7 @@ const Proj = (function(){
   let _busyArch=false;
   function archiveProj(id){
     if(_busyArch)return;
-    if(!confirm('この現場をアーカイブに送りますか？'))return;
+    if(!confirm('この案件をアーカイブに送りますか？'))return;
     _busyArch=true;
     const d=projData.find(x=>String(x.id)===String(id));if(d)d.archived='TRUE';
     fireAndForget({dept:'project',action:'archive',id:id});
@@ -7018,7 +7018,7 @@ const Proj = (function(){
   }
   function unarchiveProj(id){
     if(_busyArch)return;
-    if(!confirm('この現場をアーカイブから戻しますか？'))return;
+    if(!confirm('この案件をアーカイブから戻しますか？'))return;
     _busyArch=true;
     const d=projData.find(x=>String(x.id)===String(id));if(d)d.archived='';
     fireAndForget({dept:'project',action:'unarchive',id:id});
@@ -7107,12 +7107,12 @@ const Proj = (function(){
     const ptgl=$('projStToggle'),popts=$('projStOpts');
     if(ptgl&&popts)ptgl.onclick=()=>{ptgl.classList.toggle('open');popts.classList.toggle('open')};
     $('projViewContent').querySelectorAll('.st-opt').forEach(btn=>{btn.onclick=()=>{if(_changingStatus)return;const newSt=btn.dataset.st;if(d.status===newSt){ptgl.classList.remove('open');popts.classList.remove('open');return}applyProjStatus(d,id,newSt)}});
-    {const _t=$('projViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'現場詳細';}$('projViewBg').classList.add('show');
+    {const _t=$('projViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';}$('projViewBg').classList.add('show');
 
     requestAnimationFrame(()=>{$('projViewBg').scrollTop=0;const _mo=$('projViewBg').querySelector('.mo');if(_mo)_mo.scrollTop=0;})}
 
   // ===== モーダル操作 =====
-  function openProjMo(d){$('projMoTitleText').textContent=d?'現場編集':'現場登録';
+  function openProjMo(d){$('projMoTitleText').textContent=d?'案件編集':'案件登録';
     $('xf_id').value=d?d.id:'';
     $('xf_project').value=d?d.project:'';
     $('xf_our_person').value=d?d.our_person||'':'';
@@ -7259,7 +7259,7 @@ const Proj = (function(){
   // ===== 削除（楽観的更新） =====
   function delProj(id){
     if(_busyDel)return;
-    if(!confirm('この現場を削除しますか？'))return;
+    if(!confirm('この案件を削除しますか？'))return;
     _busyDel=true;
     projData=projData.filter(x=>x.id!==id);
     fireAndForget({dept:'project',action:'delete',id:id});
