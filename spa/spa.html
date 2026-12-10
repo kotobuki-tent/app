@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:31';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1513;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1514;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5582,7 +5582,7 @@ function rowStale(d, dept){
   if((st==='見積中'||st==='受注') && startD && startD<today) f.push('着手遅れ');
   return f.length ? f : null;
 }
-function staleBadge(d, dept){ const f=rowStale(d,dept); return f?`<span class="stale-badge" title="${esc(f.join(' / '))}">要更新</span>`:''; }
+function staleBadge(d, dept){ const f=rowStale(d,dept); return f?`<span class="stale-badge" title="${esc(f.join('／'))}">要更新</span>`:''; }
 // 見積の経過バッジ（2026-09-24 iller）。うちの見積書の有効期限は最長1ヶ月。見積中のまま受付（案件の created_at）から
 // 14日で「見積2週」・21日で「見積3週」・31日で「見積期限切れ」。受注か見送りにした時にだけ消える（自動では消さない・自動で見送りにもしない）。
 // 企画制作の行には受付日が無いので、案件の受付日を case_id で引く（Cases が読めていなければ一度だけ cases を読む）。
@@ -9244,7 +9244,7 @@ const Sales = (function(){
   function delEntry(id){
     if(_busyDel)return;
     const e=allEntries.find(x=>String(x.id)===String(id));if(!e)return;
-    if(!confirm('この案件を削除しますか？\n'+(e.client||'')+' / '+(e.project||'')))return;
+    if(!confirm('この案件を削除しますか？\n'+(e.client||'')+'／'+(e.project||'')))return;
     _busyDel=true;
     allEntries=allEntries.filter(x=>String(x.id)!==String(id));
     _setCache('sales',{entries:allEntries});
@@ -10885,7 +10885,7 @@ const Cases = (function(){
     const groups=DEPTS.map(d=>[d.k,d.n,Object.keys(C_RANK[d.k])]);
     const opt=(v,l)=>`<option value="${v}"${_childf===v?' selected':''}>${l}</option>`;
     let h=`<select class="child-flt" onchange="Cases.setChildf(this.value)">`;
-    h+=opt('','子の状態：すべて')+opt('__term','◆ 終端のみ（出荷済/完了/納品済）')+opt('__active','◇ 進行中の子あり');
+    h+=opt('','子の状態：すべて')+opt('__term','◆ 終端のみ（出荷済／完了／納品済）')+opt('__active','◇ 進行中の子あり');
     groups.forEach(g=>{ h+=`<optgroup label="${g[1]}">`+g[2].map(s=>opt(g[0]+':'+s,g[1]+'：'+s)).join('')+`</optgroup>`; });
     return h+`</select>`;
   }
