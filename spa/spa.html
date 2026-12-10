@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:44';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1470;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:46';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1471;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9813,11 +9813,11 @@ const Daily = (function(){
   }
   function unmarkAbsent(absId){
     if(_busyAbsence)return;
-    if(!confirm('休み設定を取り削除しますか？'))return;
+    if(!confirm('休み設定を取り消しますか？'))return;
     _busyAbsence=true;
     absenceList=absenceList.filter(a=>String(a.id)!==String(absId));renderViewContent();
     if(!String(absId).startsWith('abs_tmp_'))fireAndForget({dept:'daily',action:'delete_absence',id:absId});
-    toast('取削除しました');
+    toast('取り消しました');
     const date=dateStr(viewingDate);
     setTimeout(async()=>{await loadAbsenceList(date);renderViewContent()},2500);
     setTimeout(()=>{_busyAbsence=false},1500);
@@ -11236,7 +11236,7 @@ const Cases = (function(){
     const projectName=$('cf_project').value.trim();
     if(!projectName){ toast('案件名を入力してください',true); return; }
     const useProd=$('cf_useProd').checked, useProj=$('cf_useProj').checked, useSales=$('cf_useSales').checked;
-    if(!useProd && !useProj && !useSales){ toast('生産・企画制作・販売のどれかにチェックを入力してください',true); return; }
+    if(!useProd && !useProj && !useSales){ toast('生産・企画制作・販売のどれかにチェックを入れてください',true); return; }
     const status=$('cf_status').value;
 
     // レンタル品の行（企画制作に入る時だけ登録）。未入力の行があれば案件ごと止める
@@ -12129,11 +12129,11 @@ function delById(id){
   const r=records.find(x=>String(x.id)===String(id));
   if(!r)return;
   if(String(id).indexOf('tmp_')===0){toast('同期中です。しばらくしてから操作してください',false);return;}
-  if(!confirm(`${r.driver}・${r.phase}（${fmtTime(r.time)}）の記録を取り削除しますか？`))return;
+  if(!confirm(`${r.driver}・${r.phase}（${fmtTime(r.time)}）の記録を取り消しますか？`))return;
   if(busy)return;busy=true;setTimeout(()=>busy=false,1500);
   apiPost({action:'delete',id:r.id});
   records=records.filter(x=>x.id!==r.id);
-  renderDrivers();renderToday();toast('取り削除しました');
+  renderDrivers();renderToday();toast('取り消しました');
   setTimeout(()=>loadDay($('f_date').value,true),3000);
 }
 function delRecord(){
@@ -12390,10 +12390,10 @@ function renderDayList(){
 function delById(id){
   const r=records.find(x=>String(x.id)===String(id));if(!r)return;
   if(String(id).indexOf('tmp_')===0){toast('同期中です。しばらくしてから操作してください',false);return;}
-  if(!confirm(`${r.machine}（${r.inspector||''}）の点検記録を取り削除しますか？`))return;
+  if(!confirm(`${r.machine}（${r.inspector||''}）の点検記録を取り消しますか？`))return;
   if(busy)return;busy=true;setTimeout(()=>busy=false,1500);
   apiPost({action:'delete',id:r.id});
-  records=records.filter(x=>x.id!==r.id);renderDayList();toast('取り削除しました');
+  records=records.filter(x=>x.id!==r.id);renderDayList();toast('取り消しました');
   setTimeout(()=>loadDay($('fk_f_date').value,true),3000);
 }
 
