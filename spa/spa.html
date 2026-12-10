@@ -449,7 +449,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #prodArchive td::before{font-size:11px;font-weight:500;color:var(--text-dim);min-width:72px;flex-shrink:0}
   #prodArchive td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #prodArchive td:nth-of-type(1)::before{display:none}
-  #prodArchive td:nth-of-type(2)::before{content:'担当'}
+  #prodArchive td:nth-of-type(2)::before{content:'担当者'}
   #prodArchive td:nth-of-type(3)::before{content:'受注／見積'}
   #prodArchive td:nth-of-type(4)::before{content:'得意先'}
   #prodArchive td:nth-of-type(5)::before{content:'窓口'}
@@ -473,7 +473,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #prodArchived td::before{font-size:11px;font-weight:500;color:var(--text-dim);min-width:72px;flex-shrink:0}
   #prodArchived td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #prodArchived td:nth-of-type(1)::before{display:none}
-  #prodArchived td:nth-of-type(2)::before{content:'担当'}
+  #prodArchived td:nth-of-type(2)::before{content:'担当者'}
   #prodArchived td:nth-of-type(3)::before{content:'受注／見積'}
   #prodArchived td:nth-of-type(4)::before{content:'得意先'}
   #prodArchived td:nth-of-type(5)::before{content:'窓口'}
@@ -704,7 +704,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projDoneView td::before{font-size:11px;font-weight:500;color:var(--text-dim);min-width:72px;flex-shrink:0}
   #projDoneView td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #projDoneView td:nth-of-type(1)::before{display:none}
-  #projDoneView td:nth-of-type(2)::before{content:'担当'}
+  #projDoneView td:nth-of-type(2)::before{content:'担当者'}
   #projDoneView td:nth-of-type(3)::before{content:'受注／見積'}
   #projDoneView td:nth-of-type(4)::before{content:'得意先'}
   #projDoneView td:nth-of-type(5)::before{content:'窓口'}
@@ -727,7 +727,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projArchivedView td::before{font-size:11px;font-weight:500;color:var(--text-dim);min-width:72px;flex-shrink:0}
   #projArchivedView td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #projArchivedView td:nth-of-type(1)::before{display:none}
-  #projArchivedView td:nth-of-type(2)::before{content:'担当'}
+  #projArchivedView td:nth-of-type(2)::before{content:'担当者'}
   #projArchivedView td:nth-of-type(3)::before{content:'受注／見積'}
   #projArchivedView td:nth-of-type(4)::before{content:'得意先'}
   #projArchivedView td:nth-of-type(5)::before{content:'窓口'}
@@ -1156,7 +1156,7 @@ html.in-woff #v_gantt .gt .hd{top:0}
   #adminView td:nth-of-type(1),#archiveView,#salesArchivedView td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #adminView td:nth-of-type(1)::before,#archiveView,#salesArchivedView td:nth-of-type(1)::before{display:none}
   /* 列ラベル（販売：物件名/担当者/受注／見積/得意先/窓口/仕入先/金額/納期/状態/経理/操作） */
-  #adminView td:nth-of-type(2)::before,#archiveView,#salesArchivedView td:nth-of-type(2)::before{content:'担当'}
+  #adminView td:nth-of-type(2)::before,#archiveView,#salesArchivedView td:nth-of-type(2)::before{content:'担当者'}
   #adminView td:nth-of-type(3)::before,#archiveView,#salesArchivedView td:nth-of-type(3)::before{content:'受注／見積'}
   #adminView td:nth-of-type(4)::before,#archiveView,#salesArchivedView td:nth-of-type(4)::before{content:'得意先'}
   #adminView td:nth-of-type(5)::before,#archiveView,#salesArchivedView td:nth-of-type(5)::before{content:'窓口'}
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 09:48';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1475;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1476;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10809,7 +10809,7 @@ const Cases = (function(){
     const tabs=[['list','一覧'],['todo','要対応'+(_tc?' '+_tc:'')],['cal','カレンダー'],['saisan','採算'],['done','完了'],['kill','見送り'],['stop','中止'],['arch','アーカイブ'],['manage','管理']];
     // 大見出し：名前・検索（名前はポータルと同じ。日付は出さない＝10/16 揃え）
     const head=`<div class="scr-head"><h1>案件</h1>`
-      +`<input class="scr-search" id="casesSearch" placeholder="案件名・得意先・担当で検索" value="${esc(_q)}" oninput="Cases.search(this.value)">`
+      +`<input class="scr-search" id="casesSearch" placeholder="案件名・得意先・担当者で検索" value="${esc(_q)}" oninput="Cases.search(this.value)">`
       +`</div>`;
     const bar=`<div class="sub-tabs">`
       +tabs.map(([k,l])=>`<button class="sub-tab${_tab===k?' on':''}${k==='todo'&&_tc?' has-todo':''}" onclick="Cases.tab('${k}')">${l}</button>`).join('')
@@ -11784,7 +11784,7 @@ const Est=(function(){
     const el=$('estBody'); if(!el)return;
     const rows=_list.slice().sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
     if(!rows.length){ el.innerHTML='<div class="est-empty">まだありません</div>'; return; }
-    let h='<table class="est-tbl"><thead><tr><th>見積番号</th><th>得意先／案件名</th><th>担当</th><th>日付</th><th class="n">原価</th><th class="n">売価</th><th class="n">粗利</th><th class="n">粗利率</th><th></th></tr></thead><tbody>';
+    let h='<table class="est-tbl"><thead><tr><th>見積番号</th><th>得意先／案件名</th><th>担当者</th><th>日付</th><th class="n">原価</th><th class="n">売価</th><th class="n">粗利</th><th class="n">粗利率</th><th></th></tr></thead><tbody>';
     rows.forEach(e=>{ const t=tot(itemsOf(e));
       h+=`<tr data-t="${esc([e.est_no,e.client,e.contact,e.name,e.our_person].join(' '))}" onclick="Est.edit('${esc(e.id)}')"><td>${esc(e.est_no||'')}</td><td class="wrap">${esc(dispName(e.client,e.name)||'')}</td><td>${esc(e.our_person||'')}</td><td>${md(e.date)}</td><td class="n">${yen(t.c)}</td><td class="n">${t.p?yen(t.p):''}</td><td class="n">${t.p?yen(t.p-t.c):''}</td><td class="n est-r ${rcls(t.c,t.p)}">${rate(t.c,t.p)}</td><td class="n">${e.est_no?`<button type="button" class="est-b" onclick="event.stopPropagation();Est.print('${esc(e.id)}')">見積書</button>`:''}</td></tr>`; });
     el.innerHTML=h+'</tbody></table>';
@@ -11799,7 +11799,7 @@ const Est=(function(){
     const clients=[...new Set(_list.map(x=>String(x.client||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));
     const staff=_staff.slice(); if(e.our_person&&staff.indexOf(e.our_person)<0) staff.unshift(e.our_person);
     let h=`<div class="mo-row">${f('得意先',`<input id="este_client" list="estClientList" autocomplete="off" value="${esc(e.client)}"><datalist id="estClientList">${clients.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`,'f7')}${f('窓口',`<input id="este_contact" value="${esc(e.contact)}">`,'f3')}</div>`;
-    h+=`<div class="mo-row">${f('案件名',`<input id="este_name" value="${esc(e.name)}">`,'f7')}${f('担当',`<select id="este_person"><option value=""></option>${staff.map(s=>`<option${s===e.our_person?' selected':''}>${esc(s)}</option>`).join('')}</select>`)}${f('日付',`<input type="date" id="este_date" value="${esc(e.date)}">`)}</div>`;
+    h+=`<div class="mo-row">${f('案件名',`<input id="este_name" value="${esc(e.name)}">`,'f7')}${f('担当者',`<select id="este_person"><option value=""></option>${staff.map(s=>`<option${s===e.our_person?' selected':''}>${esc(s)}</option>`).join('')}</select>`)}${f('日付',`<input type="date" id="este_date" value="${esc(e.date)}">`)}</div>`;
     h+=`<div class="est-scroll"><table class="est-rows"><colgroup><col style="width:24%"><col style="width:11%"><col style="width:7%"><col style="width:6%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:8%"><col style="width:4%"></colgroup><thead><tr><th>品名</th><th>規格</th><th class="n">数量</th><th>単位</th><th class="n">原価単価</th><th class="n">原価金額</th><th class="n">売価単価</th><th class="n">売価金額</th><th class="n">粗利率 %</th><th></th></tr></thead><tbody id="estRows"></tbody></table></div>`;
     h+=`<div class="est-ctl"><button type="button" class="est-b" onclick="Est.add('row')">＋ 行を追加</button><button type="button" class="est-b" onclick="Est.add('sub')">＋ 小計を追加</button><span class="est-fill"><label for="este_rate">粗利率</label><input id="este_rate" type="number" min="0" max="90" step="1" value="35"><span>%</span><button type="button" class="est-b ac" onclick="Est.fill()">売価を入れる</button></span></div>`;
     h+=`<div class="est-tot"><div><span>原価</span><b id="estT_c"></b></div><div><span>売価</span><b id="estT_p"></b></div><div><span>粗利</span><b id="estT_g"></b></div><div><span>粗利率</span><b id="estT_r"></b></div></div>`;
