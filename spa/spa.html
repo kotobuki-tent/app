@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:46';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1472;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1473;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6099,10 +6099,10 @@ const Prod = (function(){
     matUses=[{...row,_wait:1},...matUses]; renderMat(); $('mu_qty').value=''; if(free)$('mu_free').value='';
     toast(`${row.item} ${matQ(row.qty)}${row.unit} を記録しました`); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
   }
-  function matDel(id){ if(matBusy)return; const u=matUses.find(x=>String(x.id)===String(id)); if(!u)return; if(!confirm(`${u.item} ${matQ(u.qty)}${u.unit||''} を消しますか？`))return;
+  function matDel(id){ if(matBusy)return; const u=matUses.find(x=>String(x.id)===String(id)); if(!u)return; if(!confirm(`${u.item} ${matQ(u.qty)}${u.unit||''} を削除しますか？`))return;
     matBusy=true; setTimeout(()=>{matBusy=false},1500); const orderId=matFor, body={dept:'mat',action:'delete_use',id:String(id)};
     matPend[String(id)]={row:{...u,order_id:orderId},body,ts:Date.now(),retried:false,del:true}; Pending.touch(); _matPost(body);
-    matUses=matUses.filter(x=>String(x.id)!==String(id)); renderMat(); toast('消しました'); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
+    matUses=matUses.filter(x=>String(x.id)!==String(id)); renderMat(); toast('削除しました'); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
   }
 
   // --- 材料：品と単価を直す（「材料」タブ、PC。2026-12-07）。カードの「使った材料」で選ぶ一覧＝シート materials ---
@@ -8139,7 +8139,7 @@ const Inv = (function(){
     const r=rentals.find(x=>x.id===id);if(!r)return;
     const n=Number(r.qty)||0;
     const it=items.find(i=>i.category===r.category&&i.item_name===r.item_name);
-    let msg='「'+r.item_name+'」×'+n+' の廃棄を確定しますか？\n\n・台帳からこの行を消します';
+    let msg='「'+r.item_name+'」×'+n+' の廃棄を確定しますか？\n\n・台帳からこの行を削除します';
     if(it){const cur=Number(it.total_qty)||0;const next=Math.max(0,cur-n);msg+='\n・保有数を '+cur+' → '+next+' に減らします';}
     else{msg+='\n・商品台帳に同名の商品が見つからないため保有数はそのままです';}
     msg+='\n\n※元に戻せません';
@@ -11013,7 +11013,7 @@ const Cases = (function(){
     $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value='';
     const id=_editId; setTimeout(()=>{ if(_editId===id) loadCosts(id); },8000);
   }
-  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地の行は在庫の「生地」で戻してください',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で消してください',true); return; } if(!confirm('この行を削除しますか？'))return;
+  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地の行は在庫の「生地」で戻してください',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で削除してください',true); return; } if(!confirm('この行を削除しますか？'))return;
     _costBusy=true; setTimeout(()=>{_costBusy=false},1500);
     _costs=_costs.filter(r=>String(r.id)!==String(id)); renderCosts();
     if(!String(id).startsWith('tmp_')) fireAndForget({dept:'cases',action:'delete_cost',id});
@@ -11683,7 +11683,7 @@ const Claim=(function(){
     h+=`<div class="cl-sec"><div class="cl-sec-hd">写真</div><div class="cl-photos" id="cle_photos"></div><label class="cl-add">写真を足す<input type="file" accept="image/*" multiple onchange="Claim.addPhotos(this)" hidden></label></div>`;
     if(!e.isNew){
       const ns=notesOf(e.id);
-      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'名前なし')}<span>${md2(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">消す</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
+      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'名前なし')}<span>${md2(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
         <div class="cl-note-new"><textarea id="cle_note" rows="2"></textarea><div class="cl-note-row"><select id="cle_note_name"><option value="">名前なし</option>${staff.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button type="button" class="cl-note-btn" onclick="Claim.addNote()">意見を書く</button></div></div></div>`;
     }
     h+=`<div class="mo-foot">${e.isNew?'':`<span class="left"><button type="button" class="cancel" onclick="Claim.del()">削除</button></span>`}<button type="button" class="cancel" onclick="Claim.close()">閉じる</button><button type="button" class="save" onclick="Claim.save()">${e.isNew?'書く':'保存'}</button></div>`;
@@ -11722,7 +11722,7 @@ const Claim=(function(){
     if(n) keepMe(n); const row={id:uid('N'),claim_id:_edit.id,name:n,text:t,created_at:new Date().toISOString()};
     send(Object.assign({dept:'claim',action:'note'},row)); _pendN[row.id]={row,at:Date.now()}; _notes.push(row); draw();
   }
-  function delNote(id){ if(guard())return; if(!confirm('この意見を消しますか？'))return; keep(); send({dept:'claim',action:'delete_note',id}); _pendN[id]={del:true,at:Date.now()}; _notes=_notes.filter(n=>n.id!==id); draw(); }
+  function delNote(id){ if(guard())return; if(!confirm('この意見を削除しますか？'))return; keep(); send({dept:'claim',action:'delete_note',id}); _pendN[id]={del:true,at:Date.now()}; _notes=_notes.filter(n=>n.id!==id); draw(); }
   // ---- 写真 ----
   function shrink(file){ return new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const M=1600, s=Math.min(1,M/Math.max(im.width,im.height)); const cv=document.createElement('canvas'); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); res(cv.toDataURL('image/jpeg',0.82)); }; im.onerror=()=>res(null); im.src=fr.result; }; fr.onerror=()=>res(null); fr.readAsDataURL(file); }); }
   async function addPhotos(inp){
@@ -11740,7 +11740,7 @@ const Claim=(function(){
     const srv=photosOf(e).map(fid=>_photo[fid]?`<div class="cl-ph"><img src="${_photo[fid]}" onclick="Claim.zoom(this.src)"><button type="button" onclick="Claim.rmPhoto('${esc(fid)}')">✕</button></div>`:`<div class="cl-ph ld"></div>`);
     const loc=((_local[e.id]||{}).urls||[]).map(u=>`<div class="cl-ph"><img src="${u}" onclick="Claim.zoom(this.src)"></div>`);
     el.innerHTML=srv.concat(loc).join(''); }
-  function rmPhoto(fid){ if(!_edit||guard())return; if(!confirm('この写真を消しますか？'))return; keep(); send({dept:'claim',action:'remove_photo',claim_id:_edit.id,file_id:fid}); _edit.photos=photosOf(_edit).filter(x=>x!==fid).join(','); const c=_list.find(x=>x.id===_edit.id); if(c) c.photos=_edit.photos; drawPhotos(); }
+  function rmPhoto(fid){ if(!_edit||guard())return; if(!confirm('この写真を削除しますか？'))return; keep(); send({dept:'claim',action:'remove_photo',claim_id:_edit.id,file_id:fid}); _edit.photos=photosOf(_edit).filter(x=>x!==fid).join(','); const c=_list.find(x=>x.id===_edit.id); if(c) c.photos=_edit.photos; drawPhotos(); }
   function zoom(src){ const z=$('claimZoom'); z.querySelector('img').src=src; z.classList.add('show'); }
   function init(){}
   return { loadAll, render, init, search, kind, st, newClaim, open, close, save, del, stChg, addNote, delNote, addPhotos, rmPhoto, zoom };
@@ -11812,9 +11812,9 @@ const Est=(function(){
   function drawRows(focus){
     const its=_edit.items; let h='';
     its.forEach((r,i)=>{
-      if(r.t==='sub'){ h+=`<tr class="sub"><td colspan="5">小計</td><td class="n" id="estS_c${i}"></td><td></td><td class="n" id="estS_p${i}"></td><td class="n est-r" id="estS_r${i}"></td><td class="n"><button type="button" class="est-x" aria-label="この小計を外す" onclick="Est.rm(${i})">✕</button></td></tr>`; return; }
+      if(r.t==='sub'){ h+=`<tr class="sub"><td colspan="5">小計</td><td class="n" id="estS_c${i}"></td><td></td><td class="n" id="estS_p${i}"></td><td class="n est-r" id="estS_r${i}"></td><td class="n"><button type="button" class="est-x" aria-label="この小計を削除" onclick="Est.rm(${i})">✕</button></td></tr>`; return; }
       const v=k=>num(r[k])?String(num(r[k])):'';
-      h+=`<tr><td><input value="${esc(r.n)}" oninput="Est.set(${i},'n',this.value)"></td><td><input value="${esc(r.s)}" oninput="Est.set(${i},'s',this.value)"></td><td><input class="n" inputmode="decimal" value="${v('q')}" oninput="Est.set(${i},'q',this.value)"></td><td><input value="${esc(r.u)}" oninput="Est.set(${i},'u',this.value)"></td><td><input class="n" inputmode="numeric" value="${v('c')}" oninput="Est.set(${i},'c',this.value)"></td><td class="n" id="estR_c${i}"></td><td><input class="n" inputmode="numeric" value="${v('p')}" oninput="Est.set(${i},'p',this.value)"></td><td class="n" id="estR_p${i}"></td><td><input class="n est-r" id="estR_r${i}" inputmode="decimal" aria-label="粗利率" oninput="Est.setRate(${i},this.value)" onblur="Est.recalc()"></td><td class="n"><button type="button" class="est-x" aria-label="この行を消す" onclick="Est.rm(${i})">✕</button></td></tr>`;
+      h+=`<tr><td><input value="${esc(r.n)}" oninput="Est.set(${i},'n',this.value)"></td><td><input value="${esc(r.s)}" oninput="Est.set(${i},'s',this.value)"></td><td><input class="n" inputmode="decimal" value="${v('q')}" oninput="Est.set(${i},'q',this.value)"></td><td><input value="${esc(r.u)}" oninput="Est.set(${i},'u',this.value)"></td><td><input class="n" inputmode="numeric" value="${v('c')}" oninput="Est.set(${i},'c',this.value)"></td><td class="n" id="estR_c${i}"></td><td><input class="n" inputmode="numeric" value="${v('p')}" oninput="Est.set(${i},'p',this.value)"></td><td class="n" id="estR_p${i}"></td><td><input class="n est-r" id="estR_r${i}" inputmode="decimal" aria-label="粗利率" oninput="Est.setRate(${i},this.value)" onblur="Est.recalc()"></td><td class="n"><button type="button" class="est-x" aria-label="この行を削除" onclick="Est.rm(${i})">✕</button></td></tr>`;
     });
     $('estRows').innerHTML=h; calc();
     if(focus!=null){ const tr=$('estRows').children[focus]; const inp=tr&&tr.querySelector('input'); if(inp)inp.focus(); }
@@ -11852,9 +11852,9 @@ const Est=(function(){
     setTimeout(loadAll,4000); setTimeout(loadAll,12000);   // 見積番号と案件は GAS が付ける
   }
   function del(){
-    if(!_edit||_edit.isNew)return; if(!confirm('この原価計算を消します。案件は残ります。')) return; if(guard())return;
+    if(!_edit||_edit.isNew)return; if(!confirm('この原価計算を削除しますか？\n案件は残ります。')) return; if(guard())return;
     const id=_edit.id; _pend[id]={at:Date.now(),del:true}; _list=_list.filter(x=>String(x.id)!==String(id));
-    send({dept:'est',action:'delete',id}); close(); render(); toast('消しました'); setTimeout(loadAll,4000);
+    send({dept:'est',action:'delete',id}); close(); render(); toast('削除しました'); setTimeout(loadAll,4000);
   }
   function close(){ $('estBg').classList.remove('show'); _edit=null; }
   // ---- 見積書（A4。売価の側だけ。原価は出さない）----
