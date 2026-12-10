@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:10';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1500;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:11';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1501;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7552,7 +7552,7 @@ const Proj = (function(){
   function sendMaint(id){
     const d=projData.find(x=>x.id===id);if(!d||_busyMaint)return;
     const targets=maintTargets(d);if(!targets.length){toast('メンテナンスへ送る品がありません',true);return}
-    const list=targets.map(r=>esc(r.item_name)+'×'+r.qty).join('、');
+    const list=targets.map(r=>esc(r.item_name)+' × '+r.qty).join('、');
     const bg=document.createElement('div');
     bg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
     bg.innerHTML='<div style="background:var(--surface);border-radius:14px;max-width:480px;width:100%;padding:22px 24px;font-size:14px;line-height:1.7;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
@@ -8088,7 +8088,7 @@ const Inv = (function(){
     if(n>=total){
       r.status=st;
       fireAndForget({action:'save_rental',...r});
-      toast(`${r.item_name} ×${total} を${st}にしました`);
+      toast(`${r.item_name} × ${total} を${st}にしました`);
     }else{
       r.qty=total-n;
       fireAndForget({action:'save_rental',...r});
@@ -8116,7 +8116,7 @@ const Inv = (function(){
   function toDiscardList(id){
     if(_busyToDiscard)return;
     const r=rentals.find(x=>x.id===id);if(!r)return;
-    if(!confirm('「'+r.item_name+'」×'+(Number(r.qty)||0)+' を廃棄リストへ入れますか？\n\nまだ廃棄はされません（保有数もそのまま）。\n廃棄タブから「戻す」で戻せます。'))return;
+    if(!confirm('「'+r.item_name+' × '+(Number(r.qty)||0)+'」を廃棄リストへ入れますか？\n\nまだ廃棄はされません（保有数もそのまま）。\n廃棄タブから「戻す」で戻せます。'))return;
     _busyToDiscard=true;
     r.status='廃棄予定';
     fireAndForget({action:'save_rental',...r});
@@ -8141,7 +8141,7 @@ const Inv = (function(){
     const r=rentals.find(x=>x.id===id);if(!r)return;
     const n=Number(r.qty)||0;
     const it=items.find(i=>i.category===r.category&&i.item_name===r.item_name);
-    let msg='「'+r.item_name+'」×'+n+' の廃棄を確定しますか？\n\n・台帳からこの行を削除します';
+    let msg='「'+r.item_name+' × '+n+'」の廃棄を確定しますか？\n\n・台帳からこの行を削除します';
     if(it){const cur=Number(it.total_qty)||0;const next=Math.max(0,cur-n);msg+='\n・保有数を '+cur+' → '+next+' に減らします';}
     else{msg+='\n・商品台帳に同名の商品が見つからないため保有数はそのままです';}
     msg+='\n\n※元に戻せません';
@@ -11355,7 +11355,7 @@ const Po = (function(){
   const yen=v=>'¥'+Math.round(Number(v)||0).toLocaleString('ja-JP');
   const d8=v=>fmtDay(v);   // 日付だけ（10/23 iller「時間までいらんだろ」）
   const total=p=>(p.items||[]).reduce((s,it)=>s+(Number(it.qty)||0)*(Number(it.price)||0),0);
-  const itemsTxt=p=>(p.items||[]).map(it=>esc(it.name)+(it.qty?' ×'+esc(it.qty)+esc(it.unit||''):'')).join('、');
+  const itemsTxt=p=>(p.items||[]).map(it=>esc(it.name)+(it.qty?' × '+esc(it.qty)+esc(it.unit||''):'')).join('、');
   function send(body){ Pending.touch(); fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}); }
   function guard(){ if(_busy)return true; _busy=true; setTimeout(()=>{_busy=false},1500); return false; }
   async function loadAll(){
@@ -11571,7 +11571,7 @@ const PoReq = (function(){
   const yen=n=>'¥'+Math.round(n||0).toLocaleString('ja-JP');
   const total=p=>(p.items||[]).reduce((s,it)=>s+(Number(it.qty)||0)*(Number(it.price)||0),0);
   const d8=v=>fmtDay(v);
-  const itemsTxt=p=>(p.items||[]).filter(it=>String(it.name||'').trim()).map(it=>esc(it.name)+(it.qty?` ×${esc(it.qty)}${esc(it.unit||'')}`:'')).join('、');
+  const itemsTxt=p=>(p.items||[]).filter(it=>String(it.name||'').trim()).map(it=>esc(it.name)+(it.qty?` × ${esc(it.qty)}${esc(it.unit||'')}`:'')).join('、');
   const STAGE={'依頼':['req','依頼'],'未発注':['req','依頼'],'発注書':['doc','発注書'],'発注済':['sent','発注済'],'取消':['','取消']};
   async function loadAll(){ await Po.loadAll(); render(); }
   // 書く欄は一度作ったら触らない（描き直しで書きかけが消えないように。工場のタブレットで途中で離れても残る）。一覧だけ描き直す
