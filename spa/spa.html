@@ -3739,7 +3739,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
           <input type="number" id="cc_amount" min="0" step="1" placeholder="金額（税抜）">
           <input id="cc_vendor" placeholder="仕入先">
           <input id="cc_item" placeholder="内容">
-          <button type="button" class="btn gray" onclick="Cases.addCost()">＋ 追加</button>
+          <button type="button" class="btn gray" onclick="Cases.addCost()">＋ 行を追加</button>
         </div>
       </div>
       </div></div>
@@ -4255,7 +4255,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2 id="vViewTitle">車両詳細</h2>
     <div id="vViewContent"></div>
     <div class="maint-section">
-      <h3>メンテナンス履歴 <button onclick="Veh.toggleMaintAdd()">＋ 追加</button></h3>
+      <h3>メンテナンス履歴 <button onclick="Veh.toggleMaintAdd()">＋ 履歴を追加</button></h3>
       <div id="maintAddArea" class="maint-add hidden">
         <div class="ma-field"><label>日付</label><input id="ma_date" type="date"></div>
         <div class="ma-field"><label>種別</label>
@@ -4526,10 +4526,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="mo">
       <h3>従業員管理</h3>
       <div class="mo-row full"><div class="mo-field">
-        <label>氏名を追加</label>
+        <label>氏名</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="newStaffName" placeholder="氏名を入力" style="flex:1">
-          <button class="av-add" onclick="Ot.addStaff()" style="flex-shrink:0">追加</button>
+          <button class="av-add" onclick="Ot.addStaff()" style="flex-shrink:0">＋ 氏名を追加</button>
         </div>
       </div></div>
       <div id="staffListItems"></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1528;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1529;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11682,7 +11682,7 @@ const Claim=(function(){
     h+=`<div class="mo-row full">${f('fix','対策',`<textarea id="cle_fix" rows="3">${esc(e.fix)}</textarea>`)}</div>`;
     h+=`<div class="mo-row pair">${f('status','状態',sel('status',STS,false))}${f('reporter','報告者',e.isNew?sel('reporter',staff,true):`<input id="cle_reporter" value="${esc(e.reporter)}" disabled>`)}</div>`;
     h+=`<div class="mo-row full" id="cle_donebox"${e.status==='対策済み'?'':' style="display:none"'}>${f('done_note','対策でやったこと',`<textarea id="cle_done_note" rows="2">${esc(e.done_note)}</textarea>`)}</div>`;
-    h+=`<div class="cl-sec"><div class="cl-sec-hd">写真</div><div class="cl-photos" id="cle_photos"></div><label class="cl-add">写真を足す<input type="file" accept="image/*" multiple onchange="Claim.addPhotos(this)" hidden></label></div>`;
+    h+=`<div class="cl-sec"><div class="cl-sec-hd">写真</div><div class="cl-photos" id="cle_photos"></div><label class="cl-add">＋ 写真を追加<input type="file" accept="image/*" multiple onchange="Claim.addPhotos(this)" hidden></label></div>`;
     if(!e.isNew){
       const ns=notesOf(e.id);
       h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'氏名なし')}<span>${fmtDay(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
