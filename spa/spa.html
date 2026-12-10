@@ -4828,7 +4828,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <div id="wbPickModal" class="wb-modal hidden">
   <div class="wb-mcard">
     <div class="wb-mhead"><span>氏名を追加</span><button class="wb-mx" onclick="Wb.closePick()">✕</button></div>
-    <div class="wb-mrow col"><span class="wb-mlab">staffから選ぶ（追加後、氏名タップで表記を短くできます）</span><div id="wbPickList" class="wb-picklist"></div></div>
+    <div class="wb-mrow col"><span class="wb-mlab">従業員から選択（追加後、氏名タップで表記を短くできます）</span><div id="wbPickList" class="wb-picklist"></div></div>
     <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closePick()">閉じる</button></div>
   </div>
 </div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1493;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:06';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1494;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10370,7 +10370,7 @@ const Wb = (function(){
     const cand=WB_FIXED_NAMES.concat(boardNames, staff.filter(n=>!boardNames.includes(n)));   // 先頭は固定行（会社予定・生産部・企画制作部）
     document.getElementById('wbnNames').innerHTML=cand.length
       ? cand.map(n=>`<button type="button" class="wb-pick" data-n="${esc(n)}" onclick="Wb.newToggle('${esc(n)}')">${esc(n)}</button>`).join('')
-      : '<div class="wb-pick-empty">候補がありません（staff未取得）</div>';
+      : '<div class="wb-pick-empty">候補はありません</div>';
     const t=ymd(new Date());
     document.getElementById('wbnFrom').value=t; document.getElementById('wbnTo').value=t;
     document.getElementById('wbnCats').innerHTML=CATS.map(c=>`<button type="button" class="wb-mcat${c.k===_newCat?' on':''}" data-k="${c.k}" style="--cbg:${c.bg};--cfg:${c.fg}" onclick="Wb.setNewCat('${c.k}')">${c.k}</button>`).join('');
@@ -10449,7 +10449,7 @@ const Wb = (function(){
     const list=document.getElementById('wbPickList');
     list.innerHTML = avail.length
       ? avail.map(n=>`<button type="button" class="wb-pick" onclick="Wb.pickPerson('${esc(n)}')">${esc(n)}</button>`).join('')
-      : '<div class="wb-pick-empty">追加できるstaffがいません（全員追加済み／staffシート未取得）</div>';
+      : '<div class="wb-pick-empty">追加できる従業員はいません</div>';
     m.classList.remove('hidden');
   }
   function closePick(){ const m=document.getElementById('wbPickModal'); if(m)m.classList.add('hidden'); }
@@ -10618,10 +10618,10 @@ const Cases = (function(){
     kids.forEach(k=>{ if(k.status==='見送り'||k.status==='中止')return; const term=cRank(k)===4;
       const dd=_childDoneDate(k); if(!term && dd && dd<t) doneOverdue=true;
       const sd=_childStartDate(k); if((k.status==='見積中'||k.status==='受注') && sd && sd<t) notStarted=true; });
-    if(doneOverdue && !terminal) out.push({lv:'hi',t:'予定日経過・未完了',d:'本番/納期を過ぎてるのに完了になってない'});
-    if(notStarted && !terminal) out.push({lv:'mid',t:'着手遅れ',d:'着手予定を過ぎても見積中/受注のまま'});
+    if(doneOverdue && !terminal) out.push({lv:'hi',t:'予定日経過・未完了',d:'本番／納期を過ぎているのに完了になっていない'});
+    if(notStarted && !terminal) out.push({lv:'mid',t:'着手遅れ',d:'着手予定を過ぎても見積中／受注のまま'});
     const td=parseD(String(c.target_date||'').slice(0,10));
-    if(td && td<t && !terminal && !doneOverdue) out.push({lv:'mid',t:'社内納期超過',d:'社内の目標日(仮)を過ぎてる。納品/完了したか確認'});
+    if(td && td<t && !terminal && !doneOverdue) out.push({lv:'mid',t:'社内納期超過',d:'社内の目標日（仮）を過ぎている。納品／完了したか確認'});
     return out;
   }
   function todoCount(){ return _cases.filter(c=>caseFlags(c).length>0).length+_unm.length; }   // ＋予定にあるが案件なし（10/30）
