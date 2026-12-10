@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1525;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1526;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7312,7 +7312,7 @@ const Proj = (function(){
       const dates=row.querySelectorAll('.ra-date');
       const start=dates[0]?.value||'';
       const end=dates[1]?.value||'';
-      if(!cat||!item||!start||!end){toast('カテゴリ・商品・日付を全て入力してください',true);return}
+      if(!cat||!item||!start||!end){toast('カテゴリ・商品・日付を入力してください',true);return}
       const rental={id:'RNTC-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),category:cat,item_name:item,qty:qty,date_start:start,date_end:end,status:initSt,client_name:projectName,notes:''};
       items.push(rental);
       rentalsData.push({...rental});
@@ -7577,7 +7577,7 @@ const Proj = (function(){
   function setRentalQty(id,el){
     const r=rentalsData.find(x=>String(x.id)===String(id));if(!r||_busyQty)return;
     const q=parseInt(el.value,10);
-    if(!(q>0)){el.value=r.qty;toast('数量は 1 以上',true);return}
+    if(!(q>0)){el.value=r.qty;toast('数量を入力してください',true);return}
     if(String(q)===String(r.qty))return;
     _busyQty=true;setTimeout(()=>{_busyQty=false},1500);
     r.qty=q;fireAndForget({dept:'inventory',action:'save_rental',...r});
