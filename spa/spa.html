@@ -4470,7 +4470,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
           </div>
           <div class="af-btns">
             <button class="af-cancel" onclick="Daily.closeAddForm()">閉じる</button>
-            <button class="af-save" onclick="Daily.addOneEntry()">追加</button>
+            <button class="af-save" onclick="Daily.addOneEntry()">保存</button>
           </div>
         </div>
         <button id="openAddBtn" class="entry-add-btn" onclick="Daily.openAddForm()">＋ 作業を記録</button>
@@ -4840,7 +4840,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="wb-mrow col"><span class="wb-mlab">分類</span><div id="wbnCats" class="wb-cats"></div></div>
     <div class="wb-mrow col"><span class="wb-mlab">見出し（案件・板に表示）<b class="wb-req">*</b></span><input type="text" id="wbnHead" class="wb-head"></div>
     <div class="wb-mrow col"><span class="wb-mlab">メモ（詳細・タップで表示）</span><textarea id="wbnText" class="wb-ta" rows="3"></textarea></div>
-    <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeNew()">閉じる</button><button class="wb-save" onclick="Wb.saveNew()">登録</button></div>
+    <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeNew()">閉じる</button><button class="wb-save" onclick="Wb.saveNew()">保存</button></div>
   </div>
 </div>
 </section>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:02';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1488;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1489;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9664,7 +9664,7 @@ const Daily = (function(){
     const w=getWho();if(!w){toast('先に氏名を選択してください',true);return}
     editingId=null;
     $('addForm').classList.remove('hidden');$('openAddBtn').classList.add('hidden');
-    const saveBtn=$('writeView').querySelector('.af-save');if(saveBtn)saveBtn.textContent='追加';
+    const saveBtn=$('writeView').querySelector('.af-save');if(saveBtn)saveBtn.textContent='保存';
     $('afProj').value='';syncAfProjBtn();$('afProjCustom').value='';$('afProjCustomWrap').classList.add('hidden');
     buildAfWorkOptions(null);$('afWork').value='';$('afWorkCustom').value='';$('afWorkCustomWrap').classList.add('hidden');
     $('afMinutes').value='';
@@ -11170,7 +11170,7 @@ const Cases = (function(){
         </div>
       </div>
 
-      <div class="cases-foot"><button class="save" onclick="Cases.save()">案件を登録</button></div>`;
+      <div class="cases-foot"><button class="save" onclick="Cases.save()">保存</button></div>`;
     // 車両チェックを各フェーズに展開
     JVH.forEach(ph=>{ const el=$('cf_vh_'+ph); if(el) el.innerHTML=VEHICLES.map(v=>`<label><input type="checkbox" value="${v}">${v}</label>`).join(''); });
     Proj.renderBlock('cfBlockHost',null,'_cf',{addLedger:'Cases.addRentalRow()'});
@@ -11688,7 +11688,7 @@ const Claim=(function(){
       h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'氏名なし')}<span>${fmtDay(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
         <div class="cl-note-new"><textarea id="cle_note" rows="2"></textarea><div class="cl-note-row"><select id="cle_note_name"><option value="">氏名なし</option>${staff.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button type="button" class="cl-note-btn" onclick="Claim.addNote()">意見を書く</button></div></div></div>`;
     }
-    h+=`<div class="mo-foot">${e.isNew?'':`<span class="left"><button type="button" class="cancel" onclick="Claim.del()">削除</button></span>`}<button type="button" class="cancel" onclick="Claim.close()">閉じる</button><button type="button" class="save" onclick="Claim.save()">${e.isNew?'書く':'保存'}</button></div>`;
+    h+=`<div class="mo-foot">${e.isNew?'':`<span class="left"><button type="button" class="cancel" onclick="Claim.del()">削除</button></span>`}<button type="button" class="cancel" onclick="Claim.close()">閉じる</button><button type="button" class="save" onclick="Claim.save()">保存</button></div>`;
     $('claimTitle').textContent=e.isNew?'不適合を書く':'不適合';
     $('claimEdit').innerHTML=h; drawPhotos();
   }
