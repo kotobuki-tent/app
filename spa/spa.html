@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:11';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1501;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1502;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7083,10 +7083,10 @@ const Proj = (function(){
     if(d.date_out||d.date_in){const oi=defaultDatesFromProj(d);h+=vr('倉庫にない期間',(oi[0]?fmtDates(oi[0]):'')+'〜'+(oi[1]?fmtDates(oi[1]):''))}
     h+='</div>';
     if(d.people_load_in||d.people_setup||d.people_event||d.people_teardown){h+='<div class="view-section"><h3>人数（予定）</h3>';
-    if(d.people_load_in)h+=vr('搬入',d.people_load_in+'人');
-    if(d.people_setup)h+=vr('設営',d.people_setup+'人');
-    if(d.people_event)h+=vr('本番',d.people_event+'人');
-    if(d.people_teardown)h+=vr('撤去',d.people_teardown+'人');
+    if(d.people_load_in)h+=vr('搬入',d.people_load_in+' 人');
+    if(d.people_setup)h+=vr('設営',d.people_setup+' 人');
+    if(d.people_event)h+=vr('本番',d.people_event+' 人');
+    if(d.people_teardown)h+=vr('撤去',d.people_teardown+' 人');
     h+='</div>'}const hasVh=d.vehicles_load_in||d.vehicles_setup||d.vehicles_event||d.vehicles_teardown||d.vehicles_rental_out||d.vehicles_rental_return;
     if(hasVh){h+='<div class="view-section"><h3>車両</h3>';
     if(d.vehicles_load_in)h+=vr('搬入',d.vehicles_load_in);
@@ -8483,7 +8483,7 @@ const Veh = (function(){
       h+=`</div></div>`;
     }
     if(persons.length&&!dashFilter){
-      h+=`<div class="alert-section"><div class="alert-section-hd">人が持っているカード　${persons.length}人</div><div class="vlist-grid">`;
+      h+=`<div class="alert-section"><div class="alert-section-hd">人が持っているカード　${persons.length} 人</div><div class="vlist-grid">`;
       persons.forEach(v=>{h+=`<div class="v-card v-person" data-id="${v.id}"><div class="v-top"><span class="v-name">${esc(v.name)}</span></div>${cardChips(v)}${v.notes?`<div style="font-size:12px;color:var(--text-dim);margin-top:6px">${esc(v.notes)}</div>`:''}</div>`});
       h+=`</div></div>`;
     }
@@ -9373,7 +9373,7 @@ const Labor = (function(){
         <td class="ct-no"><div class="ct-main">${esc(j.order_no||'')}</div><div class="ct-sub">${esc(j.estimate_no||'')}</div></td>
         <td>${fmtDay(j.deadline)}</td>
         <td class="num"><strong>${fmtMin(j.total_minutes)}</strong></td>
-        <td class="num">${j.people_count||0}人</td>
+        <td class="num">${j.people_count||0} 人</td>
         <td><span class="st-badge st-${esc(j.status)}">${esc(j.status)}</span></td>
         ${(isArchive||isLaborArc)?`<td onclick="event.stopPropagation()"><button class="act-btn" onclick="event.stopPropagation();Labor.setArchive('${esc(j.id)}',${isLaborArc?'false':'true'})">${isLaborArc?'アーカイブ解除':'アーカイブへ'}</button></td>`:''}
       </tr>`;
@@ -9394,7 +9394,7 @@ const Labor = (function(){
         </div>
         <div class="jc-foot">
           <span class="jc-mins">${fmtMin(j.total_minutes)}<small>延べ工数</small></span>
-          <span class="jc-ppl">${j.people_count||0}人</span>
+          <span class="jc-ppl">${j.people_count||0} 人</span>
         </div>
       </div>`;
     });
@@ -9771,12 +9771,12 @@ const Daily = (function(){
     const me=getWho();const viewIsOffDay=isOffDay(viewingDate);
     let h='';
     if(notWritten.length>0&&!viewIsOffDay){
-      h+=`<div class="card status-section status-notwritten"><h3 style="margin:0 0 10px 0;color:var(--red);font-size:15px;display:flex;align-items:center;gap:8px"><span>未記入</span><span style="background:var(--surface);color:var(--red);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px">${notWritten.length}人</span><span style="color:var(--text-faint);font-size:11px;font-weight:400">（50音順）</span></h3><div class="status-list">`;
+      h+=`<div class="card status-section status-notwritten"><h3 style="margin:0 0 10px 0;color:var(--red);font-size:15px;display:flex;align-items:center;gap:8px"><span>未記入</span><span style="background:var(--surface);color:var(--red);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px">${notWritten.length} 人</span><span style="color:var(--text-faint);font-size:11px;font-weight:400">（50音順）</span></h3><div class="status-list">`;
       notWritten.forEach(s=>{h+=`<div class="status-item"><span class="si-name">${esc(s.name)}</span><span class="si-dept">${esc(s.dept||'')}</span><button class="act-btn" onclick="Daily.markAbsent('${esc(s.employee_no)}','${esc(s.name)}')">欠勤にする</button></div>`});
       h+=`</div></div>`;
     }
     if(absenceList.length>0){
-      h+=`<div class="card status-section status-absent"><h3 style="margin:0 0 10px 0;color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:8px"><span>休み</span><span style="background:var(--text-dim);color:var(--surface);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px">${absenceList.length}人</span></h3><div class="status-list">`;
+      h+=`<div class="card status-section status-absent"><h3 style="margin:0 0 10px 0;color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:8px"><span>休み</span><span style="background:var(--text-dim);color:var(--surface);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px">${absenceList.length} 人</span></h3><div class="status-list">`;
       absenceList.forEach(a=>{const s=staffList.find(x=>String(x.employee_no)===String(a.employee_no));const name=s?s.name:('社員'+a.employee_no);const dept=s?s.dept:'';h+=`<div class="status-item"><span class="si-name">${esc(name)}</span><span class="si-dept">${esc(dept)}</span><button class="act-btn" onclick="Daily.unmarkAbsent('${esc(a.id)}')">取消</button></div>`});
       h+=`</div></div>`;
     }
