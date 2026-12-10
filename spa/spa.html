@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1511;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1512;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11015,7 +11015,7 @@ const Cases = (function(){
     $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value='';
     const id=_editId; setTimeout(()=>{ if(_editId===id) loadCosts(id); },8000);
   }
-  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地の行は在庫の「生地」で戻してください',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で削除してください',true); return; } if(!confirm('この行を削除しますか？'))return;
+  function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地台帳の行は削除できません',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で削除してください',true); return; } if(!confirm('この行を削除しますか？'))return;
     _costBusy=true; setTimeout(()=>{_costBusy=false},1500);
     _costs=_costs.filter(r=>String(r.id)!==String(id)); renderCosts();
     if(!String(id).startsWith('tmp_')) fireAndForget({dept:'cases',action:'delete_cost',id});
