@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 09:46';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1471;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1472;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7852,7 +7852,7 @@ const Inv = (function(){
     if(_savingItem) return;
     const cat=$('xf_item_newcat').value.trim()||$('xf_item_cat').value;
     const name=$('xf_item_name').value.trim();
-    if(!cat||!name){toast('カテゴリと商品名は必須です',false);return}
+    if(!cat||!name){toast('カテゴリと商品名を入力してください',false);return}
     const existingId=$('xf_item_id').value;const id=existingId||'tmp_'+Date.now();
     const qty=$('xf_item_qty').value;const notes=$('xf_item_notes').value.trim();
     fireAndForget({action:'save_item',id:existingId||undefined,category:cat,item_name:name,total_qty:qty,notes});
@@ -8034,7 +8034,7 @@ const Inv = (function(){
       itemName=newName;toast('商品「'+newName+'」を追加しました');
       populateCategoryFilters();renderItems();
     }
-    if(!cat||!itemName||!start||!end){toast('カテゴリ・商品名・開始日・終了日は必須です',false);return}
+    if(!cat||!itemName||!start||!end){toast('カテゴリ・商品名・開始日・終了日を入力してください',false);return}
     const existingId=$('xf_r_id').value;const id=existingId||('RNTC-'+Date.now()+'-'+Math.random().toString(36).slice(2,6));
     const qtyVal=$('xf_r_qty').value;const status=$('xf_r_status').value;
     const clientName=$('xf_r_client').value.trim();const notes=$('xf_r_notes').value.trim();
@@ -11693,12 +11693,12 @@ const Claim=(function(){
   function stChg(){ const v=$('cle_status').value; $('cle_donebox').style.display=v==='対策済み'?'':'none'; }
   function save(){
     if(!_edit||guard())return; keep(); const e=_edit;
-    if(!e.date){ toast('日付を入れてください',true); return; }
-    e.kind=String(e.kind||'').trim(); if(!e.kind){ toast('分類を入れてください',true); return; }
-    if(!String(e.content).trim()){ toast('内容を書いてください',true); return; }
-    if(e.isNew&&!e.reporter){ toast('報告者を選んでください',true); return; }
-    if(e.status!=='考え中'&&!String(e.fix).trim()){ toast('対策を書いてください',true); return; }   // 担当・期限は外した（11/19 iller「外して」）
-    if(e.status==='対策済み'&&!String(e.done_note).trim()){ toast('対策でやったことを書いてください',true); return; }
+    if(!e.date){ toast('日付を入力してください',true); return; }
+    e.kind=String(e.kind||'').trim(); if(!e.kind){ toast('分類を入力してください',true); return; }
+    if(!String(e.content).trim()){ toast('内容を入力してください',true); return; }
+    if(e.isNew&&!e.reporter){ toast('報告者を選択してください',true); return; }
+    if(e.status!=='考え中'&&!String(e.fix).trim()){ toast('対策を入力してください',true); return; }   // 担当・期限は外した（11/19 iller「外して」）
+    if(e.status==='対策済み'&&!String(e.done_note).trim()){ toast('対策でやったことを入力してください',true); return; }
     const now=new Date().toISOString();
     const row={id:e.id,date:e.date,client:String(e.client).trim(),kind:e.kind,content:String(e.content).trim(),cause:String(e.cause).trim(),fix:String(e.fix).trim(),status:e.status,done_note:e.status==='対策済み'?String(e.done_note).trim():'',updated_at:now};
     if(e.isNew){ row.reporter=e.reporter; row.created_at=now; row.photos=''; keepMe(e.reporter); }
@@ -11718,7 +11718,7 @@ const Claim=(function(){
   function addNote(){
     if(!_edit||guard())return; keep();
     const t=String($('cle_note').value||'').trim(), n=$('cle_note_name').value;
-    if(!t){ toast('意見を書いてください',true); return; }   // 名前は空でもよい（11/19 iller「意見は名無しでもいい」）
+    if(!t){ toast('意見を入力してください',true); return; }   // 名前は空でもよい（11/19 iller「意見は名無しでもいい」）
     if(n) keepMe(n); const row={id:uid('N'),claim_id:_edit.id,name:n,text:t,created_at:new Date().toISOString()};
     send(Object.assign({dept:'claim',action:'note'},row)); _pendN[row.id]={row,at:Date.now()}; _notes.push(row); draw();
   }
@@ -11835,12 +11835,12 @@ const Est=(function(){
   function recalc(){ if(_edit) calc(); }
   function add(t){ _edit.items.push(t==='sub'?{t:'sub'}:{t:'row',n:'',s:'',q:1,u:'',c:0,p:0}); drawRows(t==='sub'?null:_edit.items.length-1); }
   function rm(i){ _edit.items.splice(i,1); if(!_edit.items.some(r=>r.t!=='sub')) _edit.items.push({t:'row',n:'',s:'',q:1,u:'',c:0,p:0}); drawRows(); }
-  function fill(){ const el=$('este_rate'), r=parseFloat(el.value); if(!isFinite(r)||r<0||r>=100){ toast('粗利率を 0〜99 で入れてください',true); return; } _edit.items.forEach(x=>{ if(x.t!=='sub'&&num(x.c)) x.p=Math.ceil(num(x.c)/(1-r/100)/10)*10; }); drawRows(); }   // 10 円単位に切り上げ
+  function fill(){ const el=$('este_rate'), r=parseFloat(el.value); if(!isFinite(r)||r<0||r>=100){ toast('粗利率を 0〜99 で入力してください',true); return; } _edit.items.forEach(x=>{ if(x.t!=='sub'&&num(x.c)) x.p=Math.ceil(num(x.c)/(1-r/100)/10)*10; }); drawRows(); }   // 10 円単位に切り上げ
   function read(){ const e=_edit, g=id=>{ const el=$(id); return el?String(el.value||'').trim():''; }; e.client=g('este_client'); e.contact=g('este_contact'); e.name=g('este_name'); e.our_person=g('este_person'); e.date=g('este_date'); e.note=g('este_note'); return e; }
   const clean=items=>items.filter(r=>r.t==='sub'||String(r.n||'').trim()||String(r.s||'').trim()||num(r.c)||num(r.p)).map(r=>r.t==='sub'?{t:'sub'}:{t:'row',n:String(r.n||'').trim(),s:String(r.s||'').trim(),q:num(r.q),u:String(r.u||'').trim(),c:num(r.c),p:num(r.p)});
   function save(){
     if(!_edit)return; const e=read();
-    if(!e.client&&!e.name){ toast('得意先か案件名を入れてください',true); return; }
+    if(!e.client&&!e.name){ toast('得意先か案件名を入力してください',true); return; }
     const items=clean(e.items), t=tot(items), now=new Date().toISOString();
     if(t.p>0&&(t.p-t.c)/t.p*100<35&&!confirm('粗利率が 35% を切っています（'+rate(t.c,t.p)+'）。このまま保存しますか')) return;   // 35% は守る線（11/24 iller「基本35%は死守しろ」）。売価がまだ無い時は聞かない
     if(guard())return;
