@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:32';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1516;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:33';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1517;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -12055,7 +12055,7 @@ function renderToday(){
       <span class="rc-k">${label}</span>
       <span class="rc-v">${esc(fmtTime(r.time)||'✓')}</span>
       <span class="rc-st">酒気${esc(r.alcohol||'無')}</span>
-      <button class="rc-del" onclick="event.stopPropagation();Alc.delById('${r.id}')">取消</button>
+      <button class="rc-del" onclick="event.stopPropagation();Alc.delById('${r.id}')">削除</button>
     </div>`;
   };
   el.innerHTML=`<div class="rec-grid">${
@@ -12131,11 +12131,11 @@ function delById(id){
   const r=records.find(x=>String(x.id)===String(id));
   if(!r)return;
   if(String(id).indexOf('tmp_')===0){toast('保存中です。しばらくしてから操作してください',false);return;}
-  if(!confirm(`${r.driver}・${r.phase}（${fmtTime(r.time)}）の記録を取り消しますか？`))return;
+  if(!confirm(`${r.driver}・${r.phase}（${fmtTime(r.time)}）の記録を削除しますか？`))return;
   if(busy)return;busy=true;setTimeout(()=>busy=false,1500);
   apiPost({action:'delete',id:r.id});
   records=records.filter(x=>x.id!==r.id);
-  renderDrivers();renderToday();toast('取り消しました');
+  renderDrivers();renderToday();toast('削除しました');
   setTimeout(()=>loadDay($('f_date').value,true),3000);
 }
 function delRecord(){
@@ -12383,7 +12383,7 @@ function renderDayList(){
     const isNg=r.status==='否';
     const ngLine=isNg&&ng.length?`<div class="frc-ng">否：${ng.map(x=>esc(x.label)+(x.memo?'（'+esc(x.memo)+'）':'')).join('／')}</div>`:'';
     return `<div class="frec-card${isNg?' ng':''}${r._optimistic?' optimistic':''}">
-        <div class="frc-top"><span class="frc-mc">${esc(r.machine)}</span><span class="frc-jd ${isNg?'ng':'ok'}">${isNg?'否あり':'良'}</span><button class="frc-del" onclick="Fork.delById('${r.id}')">取消</button></div>
+        <div class="frc-top"><span class="frc-mc">${esc(r.machine)}</span><span class="frc-jd ${isNg?'ng':'ok'}">${isNg?'否あり':'良'}</span><button class="frc-del" onclick="Fork.delById('${r.id}')">削除</button></div>
         <div class="frc-meta">点検者 ${esc(r.inspector||'')}${r.time?' ・ '+esc(r.time):''}</div>
         ${ngLine}
       </div>`;
@@ -12392,10 +12392,10 @@ function renderDayList(){
 function delById(id){
   const r=records.find(x=>String(x.id)===String(id));if(!r)return;
   if(String(id).indexOf('tmp_')===0){toast('保存中です。しばらくしてから操作してください',false);return;}
-  if(!confirm(`${r.machine}（${r.inspector||''}）の点検記録を取り消しますか？`))return;
+  if(!confirm(`${r.machine}（${r.inspector||''}）の点検記録を削除しますか？`))return;
   if(busy)return;busy=true;setTimeout(()=>busy=false,1500);
   apiPost({action:'delete',id:r.id});
-  records=records.filter(x=>x.id!==r.id);renderDayList();toast('取り消しました');
+  records=records.filter(x=>x.id!==r.id);renderDayList();toast('削除しました');
   setTimeout(()=>loadDay($('fk_f_date').value,true),3000);
 }
 
