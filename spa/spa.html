@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1540;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:51';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1541;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5592,7 +5592,7 @@ const QuoteAge={
   ensure(){ if(Object.keys(QuoteAge._c).length || (typeof App!=='undefined'&&App.denied.indexOf('cases')>=0)) return Promise.resolve();   /* 案件を見られない人（LINE WORKS）は GAS も返さないので取りに行かない */ if(!QuoteAge._p) QuoteAge._p=fetch(API+'?dept=cases&action=read').then(r=>r.json()).then(j=>QuoteAge.set((j&&j.data)||[])).catch(()=>{}).then(()=>{QuoteAge._p=null;}); return QuoteAge._p; },
   days(created){ const s=String(created||'').slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; const d=new Date(s+'T00:00:00'); if(isNaN(d)) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.floor((t-d)/86400000); },
   tier(days){ if(days==null) return ''; return days>=31?'exp':days>=21?'3w':days>=14?'2w':''; },
-  badge(status, created){ if(status!=='見積中') return ''; const d=QuoteAge.days(created), t=QuoteAge.tier(d); if(!t) return ''; const L={'2w':'見積 2 週','3w':'見積 3 週','exp':'見積期限切れ'}; return `<span class="qa-badge qa-${t}" title="受付から${d}日">${L[t]}</span>`; },
+  badge(status, created){ if(status!=='見積中') return ''; const d=QuoteAge.days(created), t=QuoteAge.tier(d); if(!t) return ''; const L={'2w':'見積 2 週','3w':'見積 3 週','exp':'見積期限切れ'}; return `<span class="qa-badge qa-${t}" title="受付から ${d} 日">${L[t]}</span>`; },
   forCase(c){ return c?QuoteAge.badge(c.status, c.created_at):''; },
   forChild(k){ return k?QuoteAge.badge(k.status, k.created_at||QuoteAge._c[String(k.case_id||'')]):''; }
 };
@@ -6291,7 +6291,7 @@ const Prod = (function(){
       g.items.forEach(d=>{const dl=parseD(d.deadline);
       const diff=dl?diffDays(dl,today):null;
       const cls=d._urgN<=0?'urgent':d._urgN===1?'thisweek':'twoweeks';
-      const dlStr=dl?`納期 ${fmtDay(dl)}`:'納期 未定';
+      const dlStr=dl?`納期 ${fmtDay(dl)}`:'納期未定';
       const left=diff===null?'—':diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日';
       const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中...</span>':'';
       const dupBadge=dupCnt[dupKey(d)]>1?'<span class="badge dup">重複？</span>':'';
@@ -8204,7 +8204,7 @@ const Inv = (function(){
       const od={};rows.forEach(r=>{if(gtOverdue(r))od[r.status]=(od[r.status]||0)+(Number(r.qty)||0)});
       const odTxt=Object.keys(od).map(k=>k+' '+od[k]).join('・');
       const H=4+Math.max(1,lanes.length)*22+15;
-      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎて状態がそのままの数。戻っていれば貸出／予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'未'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
+      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎて状態がそのままの数。戻っていれば貸出／予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'—'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
       bars.forEach(r=>{const st=String(r.date_start||'').slice(0,10),en=String(r.date_end||'').slice(0,10);
         const s=Math.max(0,dstr.indexOf(st)<0?(st<dstr[0]?0:N):dstr.indexOf(st));
         const bad=en<st;let e=bad?s:dstr.indexOf(en);if(e<0)e=en>dstr[N-1]?N-1:0;if(e<s)e=s;
@@ -8255,7 +8255,7 @@ const Veh = (function(){
   const isPerson=v=>String(v.kind||'')==='person';   // 人が持っているカード（vehicles シート kind=person。点呼の車両一覧からは GAS 側で除外）
   const CHIP_ORDER=['card_etc','card_ams','card_nbiz'];   // 一覧のカード内の並び（iller 2026-11-30 ETC・AMS・Nbiz の順）
   const cardChips=v=>`<div class="v-cards">`+CHIP_ORDER.map(k=>v[k]?`<span class="v-cardno"><b>${CARD_LABEL[k].replace('カード','')}</b>${esc(String(v[k]))}</span>`:`<span class="v-cardno none"><b>${CARD_LABEL[k].replace('カード','')}</b>なし</span>`).join('')+`</div>`;
-  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'氏名':'車種';$('vMoTitleText').textContent=($('vf_id').value?'編集':'登録')+($('vf_person').checked?'（人のカード）':'')}
+  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'氏名':'車種';$('vMoTitleText').textContent=($('vf_person').checked?'カード':'車両')+($('vf_id').value?'編集':'登録')}
   const VLOG_KEY='vehicle_status_snapshot';
   const VLOG_LIST_KEY='vehicle_status_log';
   const VLOG_UNREAD_KEY='vehicle_status_unread';
@@ -10463,7 +10463,7 @@ const Wb = (function(){
   }
   function editPerson(pid){
     const p=people.find(x=>x.id===pid); if(!p)return;
-    const nn=prompt('氏名を変更（空欄にすると この行を削除）', p.name);
+    const nn=prompt('氏名を変更（空欄にするとこの行を削除）', p.name);
     if(nn===null)return;
     const name=nn.trim();
     if(!name){
@@ -12339,7 +12339,7 @@ function ngList(){return Object.keys(itemState).filter(n=>itemState[n].status===
 function updateSummary(){
   const ng=ngList();
   const s=$('fk_summary');
-  if(ng.length){s.classList.add('ng');$('fk_sumTxt').textContent='否 '+ng.length+' 件 ／ 不具合は使用中止してサービス窓口へ';}
+  if(ng.length){s.classList.add('ng');$('fk_sumTxt').textContent='否 '+ng.length+' 件／不具合は使用中止してサービス窓口へ';}
   else{s.classList.remove('ng');$('fk_sumTxt').textContent='すべて良';}
   $('fk_btnRec').textContent=ng.length?('否ありで記録（'+ng.length+' 件）'):'点検を記録';
   $('fk_btnRec').classList.toggle('ng',ng.length>0);
