@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:56';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1543;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:58';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1544;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6099,9 +6099,9 @@ const Prod = (function(){
     const body={dept:'mat',action:'save_use',...row};
     matPend[id]={row,body,ts:Date.now(),retried:false,del:false}; Pending.touch(); _matPost(body);
     matUses=[{...row,_wait:1},...matUses]; renderMat(); $('mu_qty').value=''; if(free)$('mu_free').value='';
-    toast(`${row.item} ${matQ(row.qty)}${row.unit} を記録しました`); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
+    toast(`${row.item} ${matQ(row.qty)} ${row.unit} を記録しました`); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
   }
-  function matDel(id){ if(matBusy)return; const u=matUses.find(x=>String(x.id)===String(id)); if(!u)return; if(!confirm(`${u.item} ${matQ(u.qty)}${u.unit||''} を削除しますか？`))return;
+  function matDel(id){ if(matBusy)return; const u=matUses.find(x=>String(x.id)===String(id)); if(!u)return; if(!confirm(`${u.item} ${matQ(u.qty)} ${u.unit||''} を削除しますか？`))return;
     matBusy=true; setTimeout(()=>{matBusy=false},1500); const orderId=matFor, body={dept:'mat',action:'delete_use',id:String(id)};
     matPend[String(id)]={row:{...u,order_id:orderId},body,ts:Date.now(),retried:false,del:true}; Pending.touch(); _matPost(body);
     matUses=matUses.filter(x=>String(x.id)!==String(id)); renderMat(); toast('削除しました'); setTimeout(()=>matLoad(orderId),4000); setTimeout(()=>matLoad(orderId),17000);
@@ -8095,7 +8095,7 @@ const Inv = (function(){
       const nr={...r,id:'RNTC-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),qty:n,status:st};
       rentals.push(nr);
       fireAndForget({action:'save_rental',...nr});
-      toast(`${r.item_name}：${n} を${st}へ、${total-n} は${r.status}のまま`);
+      toast(`${r.item_name} × ${n} を${st}に変更しました（${total-n} は${r.status}のまま）`);
     }
     _setCache('inventory',{items:items,rentals:rentals,projects:projects,projStatus:projStatus,projClient:projClient});
     closeSplitMo();renderRentals();renderMaint();renderGantt();renderDiscard();
@@ -11299,7 +11299,7 @@ const Cases = (function(){
     posts.forEach((b,i)=>setTimeout(()=>fireAndForget(b), i*300));
     _cases.unshift(parent);
     if(rRows.length){ try{ Proj.saveProjectRentals(projectName,'_cf',true); }catch(e){} }
-    toast(`案件を登録しました（${posts.length} 件／${case_id}）${rRows.length?`＋レンタル品 ${rRows.length} 件`:''}`); setTimeout(moneyFetch,8000);
+    toast('保存しました'); setTimeout(moneyFetch,8000);
     App._loaded['prod']=false; App._loaded['proj']=false; App._loaded['sales']=false;
     _tab='list'; render();
     setTimeout(loadAll,8000);
