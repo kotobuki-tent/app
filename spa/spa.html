@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1527;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1528;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7533,7 +7533,7 @@ const Proj = (function(){
     if(!targets.length)return;
     targets.forEach(r=>{r.status='貸出中';fireAndForget({dept:'inventory',action:'save_rental',...r})});
     _setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});
-    toast('レンタル品 '+targets.length+' 件を貸出中にしました');
+    toast('レンタル品 '+targets.length+' 件を貸出中に変更しました');
   }
   // ステータス変更の実行部
   function applyProjStatus(d,id,newSt){
@@ -8088,7 +8088,7 @@ const Inv = (function(){
     if(n>=total){
       r.status=st;
       fireAndForget({action:'save_rental',...r});
-      toast(`${r.item_name} × ${total} を${st}にしました`);
+      toast(`${r.item_name} × ${total} を${st}に変更しました`);
     }else{
       r.qty=total-n;
       fireAndForget({action:'save_rental',...r});
@@ -11426,7 +11426,7 @@ const Po = (function(){
     const me=String(p.sender||'').trim(); if(!me) return '発注者を選択してください';
     if(guard())return 'busy'; p.kind='材料';
     p.status='発注済'; p.sent_at=new Date().toISOString(); p.sent_by=me;
-    send({dept:'po',action:'send',id,sent_by:me,case_id:p.case_id||'',case_name:p.case_name||'',order_no:p.order_no||'',kind:'材料'}); toast('発注済にしました'); render();
+    send({dept:'po',action:'send',id,sent_by:me,case_id:p.case_id||'',case_name:p.case_name||'',order_no:p.order_no||'',kind:'材料'}); toast('発注済に変更しました'); render();
     setTimeout(loadAll,8000); return 'ok'; }
   function cancel(id){ if(_busy)return; const p=_pos.find(x=>String(x.id)===String(id)); if(!p)return; if(String(id).startsWith('tmp_')){ toast('保存中です。しばらくしてから操作してください',true); return; } if(!confirm('この発注書を削除しますか？\n元には戻せません'))return; if(guard())return;
     _pos=_pos.filter(x=>String(x.id)!==String(id)); send({dept:'po',action:'delete',id}); toast('削除しました'); render(); setTimeout(loadAll,8000); }
@@ -11508,7 +11508,7 @@ const Po = (function(){
     if(guard())return; try{ localStorage.setItem('po_person',body.person); if(body.sender) localStorage.setItem('po_sender',body.sender); }catch(err){}
     body.id=e.id; body.status=st; send(body);
     const p=_pos.find(x=>String(x.id)===String(e.id)); if(p){ eApply(p,body); p.status=st; }
-    eClose(); toast(st==='発注書'?'発注書にしました':'依頼に戻しました'); render(); setTimeout(loadAll,8000); }
+    eClose(); toast(st==='発注書'?'発注書に変更しました':'依頼に戻しました'); render(); setTimeout(loadAll,8000); }
   // 発注書の表の「発注した」（開かずに出す。保存済みの中身のまま）
   function sentNow(id){ const r=markSent(id); if(r!=='ok'&&r!=='busy') toast(r,true); }
   // 「発注した」：直した中身と一緒に 1 回で送る（GAS v139 の sendPo が中身も書く）。発注者が空なら押せない
@@ -11517,7 +11517,7 @@ const Po = (function(){
     if(guard())return; try{ localStorage.setItem('po_person',body.person); localStorage.setItem('po_sender',body.sender); }catch(err){}
     body.id=e.id; body.action='send'; body.sent_by=body.sender; send(body);
     const p=_pos.find(x=>String(x.id)===String(e.id)); if(p){ eApply(p,body); p.status='発注済'; p.sent_at=new Date().toISOString(); p.sent_by=body.sender; }
-    eClose(); toast('発注済にしました'); render(); setTimeout(loadAll,8000); }
+    eClose(); toast('発注済に変更しました'); render(); setTimeout(loadAll,8000); }
   function reload(){ loadAll(); }
   // 発注書を別窓で（A4、印刷か PDF）。紙の 発注書.pdf と同じ形。注文番号＝案件を付けていれば受注番号、無ければ発注書の番号
   function print(id){ const p=_pos.find(x=>String(x.id)===String(id)); if(!p)return;
