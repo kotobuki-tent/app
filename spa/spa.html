@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1533;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:17';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1534;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10705,7 +10705,7 @@ const Cases = (function(){
     let h=`<div class="fv-sum">${deptChips()}</div>`;
     const cEnd=new Date(_calStart);cEnd.setDate(cEnd.getDate()+_calDays-1);
     h+=`<div class="cal-controls"><div class="cal-nav"><button onclick="Cases.calMove(-7)">◀</button><span class="cal-range">${_calStart.getFullYear()}年 ${_calStart.getMonth()+1}/${_calStart.getDate()}〜${cEnd.getMonth()+1}/${cEnd.getDate()}</span><button onclick="Cases.calMove(7)">▶</button><button onclick="Cases.calToday()">今日</button></div>`;
-    h+=`<select class="cal-period" onchange="Cases.calSetDays(this.value)"><option value="7"${_calDays===7?' selected':''}>1週</option><option value="14"${_calDays===14?' selected':''}>2週</option><option value="21"${_calDays===21?' selected':''}>3週</option></select></div>`;
+    h+=`<select class="cal-period" onchange="Cases.calSetDays(this.value)"><option value="7"${_calDays===7?' selected':''}>1 週間</option><option value="14"${_calDays===14?' selected':''}>2 週間</option><option value="21"${_calDays===21?' selected':''}>3 週間</option></select></div>`;
     h+=`<div class="cal-scroll"><div class="cal-grid" style="grid-template-columns:190px repeat(${_calDays},minmax(46px,1fr))">`;
     h+='<div class="cal-corner"></div>';
     dates.forEach(d=>{ const wd=d.getDay(), dn=d.getDate(), hol=JP_HOL[dateStr(d)]; h+=`<div class="cal-dhd${calCls(d)}"><b>${dn===1?(d.getMonth()+1)+'/1':dn}</b><i>${hol?esc(hol):wlbl[wd]}</i></div>`; });
