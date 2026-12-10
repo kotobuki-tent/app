@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1538;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1539;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6294,7 +6294,7 @@ const Prod = (function(){
       const dlStr=dl?`納期 ${fmtDay(dl)}`:'納期 未定';
       const left=diff===null?'—':diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日';
       const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中...</span>':'';
-      const dupBadge=dupCnt[dupKey(d)]>1?'<span class="badge dup">重複?</span>':'';
+      const dupBadge=dupCnt[dupKey(d)]>1?'<span class="badge dup">重複？</span>':'';
       // 見出しは「得意先／物件名」（iller 10/15「TSP太陽／ぼうさい国体 こう見たい」）。名前に「／」が既にあればそのまま、無ければ得意先を頭に付けて表示（データは触らない）
       const title=dispName(d.client,d.project);
       const nf=getLinkedFileIds(d).length; const figBadge=nf?`<span class="badge fig" title="製作図 ${nf} 枚">製作図あり</span>`:'';   // 製作図ありの目印＝右上に青の札（10/15 iller。小さい札は「見にくい」）
@@ -6452,7 +6452,7 @@ requestAnimationFrame(()=>{$('prodViewBg').scrollTop=0;const _mo=$('prodViewBg')
     ids.forEach(fid=>{
       const f=driveFiles.find(x=>x.id===fid);
       if(f){h+=`<div class="file-item" onclick="window.open('${f.url}','_blank')"><div class="f-icon">${fileIcon(f.type)}</div><span class="f-name">${esc(f.name)}</span><span class="f-date">${f.updated||''}</span><button class="f-unlink" onclick="event.stopPropagation();Prod.unlinkFile('${fid}')">解除</button></div>`}
-      else{h+=`<div class="file-item"><div class="f-icon">?</div><span class="f-name" style="color:var(--text-faint)">ファイルが見つかりません (${fid})</span><button class="f-unlink" onclick="event.stopPropagation();Prod.unlinkFile('${fid}')">解除</button></div>`}
+      else{h+=`<div class="file-item"><div class="f-icon">?</div><span class="f-name" style="color:var(--text-faint)">ファイルが見つかりません（${fid}）</span><button class="f-unlink" onclick="event.stopPropagation();Prod.unlinkFile('${fid}')">解除</button></div>`}
     });
     el.innerHTML=h;
   }
@@ -12270,7 +12270,7 @@ function renderHistory(){
   const rows=days.map(x=>{const ds=fmtD(x),off=isOff(x),hn=(window.jpHolName&&window.jpHolName(x))||'';
     const cells=ids.map(id=>{const r=by[ds+'|'+id];if(!r)return `<td class="${off?'':'no'}">${off?'':'未点検'}</td>`;const ng=r.status==='否';return `<td class="${ng?'ng':'ok'}">${ng?'否':'良'} <span style="color:var(--text-dim);font-weight:400">${esc(r.inspector||'')}</span></td>`;}).join('');
     return `<tr class="${off?'off':''}"><td class="d">${x.getMonth()+1}/${x.getDate()}（${'日月火水木金土'[x.getDay()]}）${hn?' '+esc(hn):''}</td>${cells}</tr>`;}).join('');
-  el.innerHTML=`<div class="fk-sum">${ids.map(id=>`<span>${esc(id.replace('フォークリフト',''))}：<b>${cnt[id]}</b> / 平日 ${wd} 日</span>`).join('')}</div><table class="fk-hist"><thead><tr><th>日付</th>${ids.map(id=>`<th>${esc(id.replace('フォークリフト',''))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  el.innerHTML=`<div class="fk-sum">${ids.map(id=>`<span>${esc(id.replace('フォークリフト',''))}：<b>${cnt[id]}</b>／平日 ${wd} 日</span>`).join('')}</div><table class="fk-hist"><thead><tr><th>日付</th>${ids.map(id=>`<th>${esc(id.replace('フォークリフト',''))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 function fmt(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());}
 
