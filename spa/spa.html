@@ -5103,7 +5103,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 
   <!-- ===== 右：本日の状況 ===== -->
   <div class="pane">
-    <h2>本日の点呼状況 <span class="daydate" id="alDayLabel"></span><span class="almgr" id="alMgrLabel"></span></h2>
+    <h2>今日の点呼状況 <span class="daydate" id="alDayLabel"></span><span class="almgr" id="alMgrLabel"></span></h2>
     <input type="hidden" id="f_date">
     <div id="dayMtx"><div class="empty">読み込み中...</div></div>
 
@@ -5360,7 +5360,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 
   <!-- 右：当日状況 -->
   <div class="pane">
-    <h2>本日の点検 <span class="daydate" id="fkDayLabel"></span></h2>
+    <h2>今日の点検 <span class="daydate" id="fkDayLabel"></span></h2>
     <input type="hidden" id="fk_f_date">
     <div id="fk_dayList"><div class="empty">読み込み中...</div></div>
     <div class="divider"></div>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:34';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1519;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1520;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
