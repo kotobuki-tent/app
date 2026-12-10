@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:31';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1515;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:32';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1516;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9772,7 +9772,7 @@ const Daily = (function(){
     let h='';
     if(notWritten.length>0&&!viewIsOffDay){
       h+=`<div class="card status-section status-notwritten"><h3 style="margin:0 0 10px 0;color:var(--red);font-size:15px;display:flex;align-items:center;gap:8px"><span>未記入</span><span style="background:var(--surface);color:var(--red);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px">${notWritten.length} 人</span><span style="color:var(--text-faint);font-size:11px;font-weight:400">（50音順）</span></h3><div class="status-list">`;
-      notWritten.forEach(s=>{h+=`<div class="status-item"><span class="si-name">${esc(s.name)}</span><span class="si-dept">${esc(s.dept||'')}</span><button class="act-btn" onclick="Daily.markAbsent('${esc(s.employee_no)}','${esc(s.name)}')">欠勤にする</button></div>`});
+      notWritten.forEach(s=>{h+=`<div class="status-item"><span class="si-name">${esc(s.name)}</span><span class="si-dept">${esc(s.dept||'')}</span><button class="act-btn" onclick="Daily.markAbsent('${esc(s.employee_no)}','${esc(s.name)}')">休みにする</button></div>`});
       h+=`</div></div>`;
     }
     if(absenceList.length>0){
@@ -9805,17 +9805,17 @@ const Daily = (function(){
   }
   function markAbsent(empNo,name){
     if(_busyAbsence)return;
-    if(!confirm(`${name} を欠勤にしますか？`))return;
+    if(!confirm(`${name} を休みにしますか？`))return;
     _busyAbsence=true;
     const date=dateStr(viewingDate);const tmpId='abs_tmp_'+Date.now();
     absenceList.push({id:tmpId,date:date,employee_no:empNo});renderViewContent();
-    fireAndForget({dept:'daily',action:'save_absence',date:date,employee_no:empNo});toast('休みに設定しました');
+    fireAndForget({dept:'daily',action:'save_absence',date:date,employee_no:empNo});toast('休みにしました');
     setTimeout(async()=>{await loadAbsenceList(date);renderViewContent()},2500);
     setTimeout(()=>{_busyAbsence=false},1500);
   }
   function unmarkAbsent(absId){
     if(_busyAbsence)return;
-    if(!confirm('休み設定を取り消しますか？'))return;
+    if(!confirm('休みを取り消しますか？'))return;
     _busyAbsence=true;
     absenceList=absenceList.filter(a=>String(a.id)!==String(absId));renderViewContent();
     if(!String(absId).startsWith('abs_tmp_'))fireAndForget({dept:'daily',action:'delete_absence',id:absId});
