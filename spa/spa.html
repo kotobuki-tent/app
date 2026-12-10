@@ -4451,7 +4451,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
             <select id="afProj" class="hidden" onchange="Daily.onAfProjChange()"><option value="">選択</option></select>
           </div>
           <div class="af-field hidden" id="afProjCustomWrap">
-            <label>案件名（自由記述）</label>
+            <label>案件名</label>
             <input type="text" id="afProjCustom">
           </div>
           <div class="af-row">
@@ -4465,7 +4465,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
             </div>
           </div>
           <div class="af-field hidden" id="afWorkCustomWrap">
-            <label>作業内容（自由記述）</label>
+            <label>その他の作業内容</label>
             <input type="text" id="afWorkCustom">
           </div>
           <div class="af-btns">
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:26';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1506;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:27';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1507;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9553,7 +9553,7 @@ const Daily = (function(){
   function setWriteDateToday(){writeDate=new Date();writeDate.setHours(0,0,0,0);renderWrite()}
   function buildAfProjOptions(){
     const sel=$('afProj');if(!sel)return;
-    let h='<option value="">選択</option><option value="other">その他（自由記述）</option>';
+    let h='<option value="">選択</option><option value="other">その他</option>';
     const w=getWho();const me=staffList.find(s=>String(s.employee_no)===String(w));const myDept=me?me.dept:'';
     const PROD_ST_ORDER={'製作中':0,'完成':1,'受注':2,'見積中':3};
     const PROJ_ST_ORDER={'進行中':0,'現場中':0,'レンタル中':1,'メンテ中':1.5,'準備中':2,'受注':3,'見積中':4};   // 古い言葉は日報の案件一覧（GAS が返す生の値）用に残す
@@ -9640,7 +9640,7 @@ const Daily = (function(){
     const sel=$('afWork');
     if(!projType){sel.innerHTML='<option value="">先に案件を選択</option>';sel.disabled=true;return}
     sel.disabled=false;
-    let h='<option value="">選択</option><option value="__other__">その他（自由記述）</option>';
+    let h='<option value="">選択</option><option value="__other__">その他</option>';
     const og=(label,arr)=>{let s='<optgroup label="'+label+'">';arr.forEach(w=>s+=`<option value="${esc(w)}">${esc(w)}</option>`);return s+'</optgroup>'};
     if(projType==='prod')h+=og('生産部作業',WORK_PRODUCTION)+og('共通',WORK_COMMON)+og('企画制作部作業',WORK_PROJECT);
     else if(projType==='proj')h+=og('企画制作部作業',WORK_PROJECT)+og('共通',WORK_COMMON)+og('生産部作業',WORK_PRODUCTION);
