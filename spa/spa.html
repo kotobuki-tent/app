@@ -4096,7 +4096,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mo-row full"><div class="mo-field"><label>保有数</label><input id="xf_item_qty" type="number" min="0" value="0"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>備考</label><textarea id="xf_item_notes"></textarea></div></div>
       <div class="mo-foot">
-        <button class="cancel" onclick="Inv.closeItemMo()">キャンセル</button>
+        <button class="cancel" onclick="Inv.closeItemMo()">閉じる</button>
         <button class="save" onclick="Inv.saveItem()">保存</button>
       </div>
     </div>
@@ -4128,7 +4128,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div></div>
       <div class="mo-row full"><div class="mo-field"><label>備考</label><textarea id="xf_r_notes"></textarea></div></div>
       <div class="mo-foot">
-        <button class="cancel" onclick="Inv.closeRentalMo()">キャンセル</button>
+        <button class="cancel" onclick="Inv.closeRentalMo()">閉じる</button>
         <button class="save" onclick="Inv.saveRental()">保存</button>
       </div>
     </div>
@@ -4144,7 +4144,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div class="mo-field"><label>数量</label><input id="md_qty" type="number" inputmode="numeric" min="1" value="1"></div>
       </div>
       <div class="mo-foot">
-        <button class="cancel" onclick="Inv.closeMaintDone()">キャンセル</button>
+        <button class="cancel" onclick="Inv.closeMaintDone()">閉じる</button>
         <button class="save" onclick="Inv.doMaintDone()">済み</button>
       </div>
     </div>
@@ -4160,7 +4160,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div>
       <div style="font-size:12px;color:var(--text-faint);margin-top:-4px">残りは現在の状態のまま。全数の場合は数量を変えずに状態だけ選択。</div>
       <div class="mo-foot">
-        <button class="cancel" onclick="Inv.closeSplitMo()">キャンセル</button>
+        <button class="cancel" onclick="Inv.closeSplitMo()">閉じる</button>
         <button class="save" onclick="Inv.doSplit()">分割</button>
       </div>
     </div>
@@ -4469,7 +4469,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
             <input type="text" id="afWorkCustom">
           </div>
           <div class="af-btns">
-            <button class="af-cancel" onclick="Daily.closeAddForm()">キャンセル</button>
+            <button class="af-cancel" onclick="Daily.closeAddForm()">閉じる</button>
             <button class="af-save" onclick="Daily.addOneEntry()">追加</button>
           </div>
         </div>
@@ -4547,7 +4547,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <textarea id="reqMessage"></textarea>
       </div></div>
       <div class="mo-foot">
-        <button class="cancel" onclick="Ot.closeReqModal()">キャンセル</button>
+        <button class="cancel" onclick="Ot.closeReqModal()">閉じる</button>
         <button class="save" onclick="Ot.submitRequest()">募集する</button>
       </div>
     </div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:36';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1466;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:40';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1467;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7558,7 +7558,7 @@ const Proj = (function(){
       +'<div style="color:var(--text-dim);font-size:12.5px;margin-bottom:4px">レンタル品：'+list+'</div>'
       +'<div style="color:var(--text-dim);font-size:12.5px;margin-bottom:14px">→ 在庫の「メンテ中」に移動します（現場の状態は変わりません）</div>'
       +'<button id="mcSend" style="display:block;width:100%;margin-bottom:8px;padding:12px;border:none;border-radius:9px;background:var(--accent-dim);color:var(--accent);font-size:14px;font-weight:500;cursor:pointer">メンテナンスへ送る</button>'
-      +'<button id="mcNo" style="display:block;width:100%;padding:11px;border:none;border-radius:9px;background:transparent;color:var(--text-faint);font-size:13px;cursor:pointer">キャンセル</button></div>';
+      +'<button id="mcNo" style="display:block;width:100%;padding:11px;border:none;border-radius:9px;background:transparent;color:var(--text-faint);font-size:13px;cursor:pointer">閉じる</button></div>';
     document.body.appendChild(bg);
     bg.querySelector('#mcSend').onclick=()=>{bg.remove();_busyMaint=true;
       targets.forEach(r=>{r.status='メンテ中';fireAndForget({dept:'inventory',action:'save_rental',...r})});
