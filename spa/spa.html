@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:04';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1491;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1492;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5948,7 +5948,7 @@ const Prod = (function(){
   function openSlog(){
     const el=$('prodSlogList');
     if(!slog.length){
-      el.innerHTML='<div class="empty-msg">変更履歴はまだありません</div>';
+      el.innerHTML='<div class="empty-msg">変更履歴はありません</div>';
     }else{
       let h='';
       slog.forEach(e=>{
@@ -5981,7 +5981,7 @@ const Prod = (function(){
     localStorage.setItem(SLOG_LIST_KEY,'[]');
     localStorage.setItem(SLOG_UNREAD_KEY,'0');
     updateSlogBtn();
-    $('prodSlogList').innerHTML='<div class="empty-msg">変更履歴はまだありません</div>';
+    $('prodSlogList').innerHTML='<div class="empty-msg">変更履歴はありません</div>';
     if(curProdView==='factory')renderFactory();
   }
 
@@ -6214,7 +6214,7 @@ const Prod = (function(){
     renderFabric(); closeFabMo('fabOutBg'); toast(foMode==='裁断'?`${item} ${fabM(m)}m を記録しました`+(case_name?'（'+case_name+'）':''):`${item} ${fabM(m)}m を戻しました`); setTimeout(()=>loadFabric(true),8000);
   }
   // --- 棚卸 ---
-  async function openFabAdj(){ $('fa_date').value=dateStr(new Date()); $('faRows').innerHTML=fab.map(x=>`<div class="fab-adj-row" data-item="${esc(x.item)}"><span>${esc(x.item)}</span><span class="cur">${fabM(x.meters)}m</span><input type="number" min="0" step="0.1" placeholder="実測"></div>`).join('')||'<div class="fab-empty">品番がありません</div>';
+  async function openFabAdj(){ $('fa_date').value=dateStr(new Date()); $('faRows').innerHTML=fab.map(x=>`<div class="fab-adj-row" data-item="${esc(x.item)}"><span>${esc(x.item)}</span><span class="cur">${fabM(x.meters)}m</span><input type="number" min="0" step="0.1" placeholder="実測"></div>`).join('')||'<div class="fab-empty">品番はありません</div>';
     $('fabAdjBg').classList.add('show'); const staff=await fabEnsureStaff(); const ps=$('fa_person'); const keep=localStorage.getItem('fab_person')||''; ps.innerHTML='<option value="">氏名を選択</option>'+staff.map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join(''); }
   function saveFabAdj(){ if(fabBusy)return; const rows=[...document.querySelectorAll('#faRows .fab-adj-row')].map(r=>({item:r.dataset.item,v:r.querySelector('input').value})).filter(r=>r.v!=='').map(r=>({item:r.item,actual:Number(r.v)}));
     const changed=rows.filter(r=>{ const x=fab.find(f=>f.item===r.item); return !x||Math.abs(x.meters-r.actual)>=0.005; });
@@ -6232,7 +6232,7 @@ const Prod = (function(){
     const kcls=k=>k==='入荷'||k==='期首'?'in':k==='裁断'?'cut':'';
     fabHistRows=rows; fabHistItem=item;
     $('fhList').innerHTML=(st?`<div class="fab-h stock"><span class="d"></span><span class="k" style="background:none">残り</span><span class="w">${fabM(st.meters)}m　平均単価 ${fabY(st.avg)}</span><span class="r up"></span><span class="r">${fabY(st.amount)}</span><span></span></div>`:'')
-      +(rows.length?rows.map(x=>`<div class="fab-h ${kcls(x.kind)}" data-id="${esc(String(x.id))}"><span class="d">${esc(String(x.date||'').slice(5).replace('-','/'))}</span><span class="k">${esc(x.kind)}</span><span class="w">${esc(x.ref||'')}${x.who?'　'+esc(x.who):''}</span><span class="r up">${x.kind==='調整'?(x.meters>0?'+':'')+fabM(x.meters)+'m':fabM(x.meters)+'m × '+fabY(x.unit_price)}</span><span class="r">${fabY(x.amount)}</span>${x.kind==='調整'?'<span></span>':`<button type="button" class="x" title="この記録を削除" onclick="Prod.delFabRow('${esc(String(x.id))}','${x.t}')">✕</button>`}</div>`).join(''):'<div class="fab-empty">記録がありません</div>');
+      +(rows.length?rows.map(x=>`<div class="fab-h ${kcls(x.kind)}" data-id="${esc(String(x.id))}"><span class="d">${esc(String(x.date||'').slice(5).replace('-','/'))}</span><span class="k">${esc(x.kind)}</span><span class="w">${esc(x.ref||'')}${x.who?'　'+esc(x.who):''}</span><span class="r up">${x.kind==='調整'?(x.meters>0?'+':'')+fabM(x.meters)+'m':fabM(x.meters)+'m × '+fabY(x.unit_price)}</span><span class="r">${fabY(x.amount)}</span>${x.kind==='調整'?'<span></span>':`<button type="button" class="x" title="この記録を削除" onclick="Prod.delFabRow('${esc(String(x.id))}','${x.t}')">✕</button>`}</div>`).join(''):'<div class="fab-empty">記録はありません</div>');
   }
   let fabHistRows=[], fabHistItem='';
   // 間違えた記録を消す（戻しは使わない＝iller 10/17「戻すことはない」）。裁断を消すと案件に入った材料の行も一緒に消える（GAS delete_out）
@@ -6446,7 +6446,7 @@ requestAnimationFrame(()=>{$('prodViewBg').scrollTop=0;const _mo=$('prodViewBg')
   function fileIcon(type){if(type&&type.includes('pdf'))return'PDF';if(type&&type.includes('image'))return'IMG';return'FILE'}
   function renderLinkedFiles(d){
     const el=$('linkedFiles');const ids=getLinkedFileIds(d);
-    if(!ids.length){el.innerHTML='<div class="empty-msg">ファイルが紐づけられていません</div>';return}
+    if(!ids.length){el.innerHTML='<div class="empty-msg">ファイルはありません</div>';return}
     if(!driveFiles){el.innerHTML='<div class="empty-msg">読み込み中...</div>';loadDriveFiles().then(()=>renderLinkedFiles(d));return}
     let h='';
     ids.forEach(fid=>{
@@ -6469,7 +6469,7 @@ requestAnimationFrame(()=>{$('prodViewBg').scrollTop=0;const _mo=$('prodViewBg')
       $('filePickerLoading').classList.add('hidden');
       const d=prodData.find(x=>String(x.id)===String(currentViewId));
       const linked=d?getLinkedFileIds(d):[];
-      if(!driveFiles||!driveFiles.length){$('filePickerList').innerHTML='<div class="empty-msg">Driveフォルダにファイルがありません</div>';return}
+      if(!driveFiles||!driveFiles.length){$('filePickerList').innerHTML='<div class="empty-msg">Drive フォルダにファイルはありません</div>';return}
       let h='';
       driveFiles.forEach(f=>{
         const already=linked.includes(f.id);
@@ -6696,7 +6696,7 @@ const Proj = (function(){
   function openSlog(){
     const el=$('projSlogList');
     if(!slog.length){
-      el.innerHTML='<div class="empty-msg">変更履歴はまだありません</div>';
+      el.innerHTML='<div class="empty-msg">変更履歴はありません</div>';
     }else{
       let h='';
       slog.forEach(e=>{
@@ -6729,7 +6729,7 @@ const Proj = (function(){
     localStorage.setItem(SLOG_LIST_KEY,'[]');
     localStorage.setItem(SLOG_UNREAD_KEY,'0');
     updateSlogBtn();
-    $('projSlogList').innerHTML='<div class="empty-msg">変更履歴はまだありません</div>';
+    $('projSlogList').innerHTML='<div class="empty-msg">変更履歴はありません</div>';
     if(curProjView==='gantt')renderGantt();
   }
 
@@ -7384,7 +7384,7 @@ const Proj = (function(){
     h+='<div class="rb-h">台帳のレンタル品</div>';
     if(live){const list=rentalsData.filter(r=>r.client_name===d.project);
       if(list.length)list.forEach(r=>{h+='<div class="rental-existing"><span class="re-info">'+esc(r.category)+' '+esc(r.item_name)+' × <input type="number" class="re-qty" min="1" inputmode="numeric" value="'+esc(r.qty)+'" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onchange="Proj.setRentalQty(\''+esc(r.id)+'\',this)">　'+md(r.date_start)+'〜'+md(r.date_end)+'　<span class="st-'+esc(r.status)+'" style="font-size:11px;padding:2px 8px;border-radius:999px">'+esc(r.status)+'</span></span><button type="button" class="re-del" onclick="Proj.deleteProjectRental(\''+esc(r.id)+'\',\''+pfx+'\')">削除</button></div>'});
-      else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">まだ登録されていません</div>';}
+      else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">レンタル品はありません</div>';}
     h+='<div id="rentalAddRows'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="'+esc(addFn)+'">＋ 台帳から追加</button>';
     h+='<div class="rb-h">台帳外の品（1行に1品）</div><div id="rbExtras'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.blockAddExtra(\''+pfx+'\')">＋ 台帳外の品を追加</button>';
     h+='<div id="rbLegacy'+pfx+'Wrap" class="hidden"><div class="rb-h">以前のメモ（台帳外の品は上の行に移していく）</div><textarea id="rbLegacy'+pfx+'" class="rb-legacy"></textarea></div>';
@@ -7512,7 +7512,7 @@ const Proj = (function(){
     const md=v=>{if(!v)return'';const t=new Date(v+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()};
     let h='';
     if(list.length){list.forEach(r=>{h+='<div class="rental-existing"><span class="re-info">'+esc(r.category)+' '+esc(r.item_name)+' × <input type="number" class="re-qty" min="1" inputmode="numeric" value="'+esc(r.qty)+'" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onchange="Proj.setRentalQty(\''+esc(r.id)+'\',this)">　'+md(r.date_start)+'〜'+md(r.date_end)+'　<span class="st-'+esc(r.status)+'" style="font-size:11px;padding:2px 8px;border-radius:999px">'+esc(r.status)+'</span></span><button type="button" class="re-del" onclick="Proj.deleteProjectRental(\''+esc(r.id)+'\',\''+pfx+'\')">削除</button></div>'})}
-    else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">まだ登録されていません</div>';
+    else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">レンタル品はありません</div>';
     h+='<div id="rentalAddRows'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.addRentalRow(\''+esc(q)+'\',\''+pfx+'\')">＋ レンタル品を追加</button>';
     h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden"><button type="button" class="rental-save-btn" onclick="Proj.saveProjectRentals(\''+esc(q)+'\',\''+pfx+'\')">一括登録</button></div>';
     return h;
@@ -7684,7 +7684,7 @@ const Inv = (function(){
   function updateSlogBtn(){const b=$('invSlogBtn');if(b)b.classList.toggle('has-new',islogUnread>0)}
   function openSlog(){
     const el=$('invSlogList');
-    if(!islog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はまだありません</div>'}
+    if(!islog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はありません</div>'}
     else{
       let h='';
       islog.forEach(e=>{
@@ -7709,7 +7709,7 @@ const Inv = (function(){
     if(!confirm('ログをすべて削除しますか？'))return;
     islog=[];islogUnread=0;
     localStorage.setItem(ILOG_LIST_KEY,'[]');localStorage.setItem(ILOG_UNREAD_KEY,'0');
-    $('invSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はまだありません</div>';
+    $('invSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はありません</div>';
     updateSlogBtn();
   }
 
@@ -7823,7 +7823,7 @@ const Inv = (function(){
     });
     ['category','item_name','total_qty'].forEach(c=>{const el=document.getElementById('item_sort_'+c);if(el)el.textContent=itemSort.col===c?(itemSort.asc?'▲':'▼'):''});
     const tb=$('items_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="5" class="empty-msg">商品が登録されていません</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="5" class="empty-msg">商品はありません</td></tr>';return}
     tb.innerHTML=f.map(i=>`<tr>
       <td><span class="cat-tag">${esc(i.category)}</span></td>
       <td><strong>${esc(i.item_name)}</strong></td>
@@ -7969,7 +7969,7 @@ const Inv = (function(){
       return true;
     }));updateRentalSortArrows();
     const tb=$('rentals_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">貸出／予約データがありません</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">貸出／予約はありません</td></tr>';return}
     const now=todayStr();
     tb.innerHTML=f.map(r=>{
       const isOverdue=r.date_end&&r.date_end<now&&r.status==='貸出中';
@@ -8307,7 +8307,7 @@ const Veh = (function(){
   }
   function openSlog(){
     const el=$('vSlogList');
-    if(!vslog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center;color:var(--text-faint)">変更履歴はまだありません</div>'}
+    if(!vslog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center;color:var(--text-faint)">変更履歴はありません</div>'}
     else{
       let h='';
       vslog.forEach(e=>{
@@ -8332,7 +8332,7 @@ const Veh = (function(){
     if(!confirm('ログをすべて削除しますか？'))return;
     vslog=[];vslogUnread=0;
     localStorage.setItem(VLOG_LIST_KEY,'[]');localStorage.setItem(VLOG_UNREAD_KEY,'0');
-    $('vSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center;color:var(--text-faint)">変更履歴はまだありません</div>';
+    $('vSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center;color:var(--text-faint)">変更履歴はありません</div>';
     updateSlogBtn();
   }
 
@@ -8845,7 +8845,7 @@ const Sales = (function(){
   function updateSlogBtn(){const b=$('salesSlogBtn');if(b)b.classList.toggle('has-new',slogUnread>0)}
   function openSlog(){
     const el=$('salesSlogList');
-    if(!slog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はまだありません</div>'}
+    if(!slog.length){el.innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はありません</div>'}
     else{
       let h='';
       slog.forEach(e=>{
@@ -8870,7 +8870,7 @@ const Sales = (function(){
     if(!confirm('ログをすべて削除しますか？'))return;
     slog=[];slogUnread=0;
     localStorage.setItem(SLOG_LIST_KEY,'[]');localStorage.setItem(SLOG_UNREAD_KEY,'0');
-    $('salesSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はまだありません</div>';
+    $('salesSlogList').innerHTML='<div class="empty-msg" style="padding:20px;text-align:center">変更履歴はありません</div>';
     updateSlogBtn();
   }
 
@@ -9041,7 +9041,7 @@ const Sales = (function(){
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
-    if(items.length===0){h+='<tr><td colspan="'+(cols.length+2)+'" class="empty-msg">納品済・見送り案件はありません</td></tr>';}
+    if(items.length===0){h+='<tr><td colspan="'+(cols.length+2)+'" class="empty-msg">納品済・見送りの案件はありません</td></tr>';}
     else{items.forEach(d=>{
       h+=`<tr onclick="Sales.openMo('${esc(d.id)}')" style="cursor:pointer">`;
       cols.forEach(c=>{
@@ -9317,7 +9317,7 @@ const Labor = (function(){
   function openSlog(){
     loadSlogShared();
     const el=$('laborSlogList');
-    if(!slog.length){el.innerHTML='<div class="empty-msg">変更履歴はまだありません</div>'}
+    if(!slog.length){el.innerHTML='<div class="empty-msg">変更履歴はありません</div>'}
     else{
       let h='';
       slog.forEach(e=>{
@@ -9413,7 +9413,7 @@ const Labor = (function(){
       h+='<div class="mb-list">';
       job.by_employee.forEach(e=>{h+=`<div class="mb-row"><span class="mb-name">${esc(e.name)}</span><span class="mb-mins">${fmtMin(e.minutes)}</span></div>`});
       h+='</div>';
-    }else{h+='<div class="empty-msg">工数の記録はまだありません</div>'}
+    }else{h+='<div class="empty-msg">工数の記録はありません</div>'}
     $('dmBody').innerHTML=h;
     const _la=String(job.labor_archived||'').toUpperCase()==='TRUE';const _b=$('dmArchiveBtn');if(_b)_b.textContent=_la?'アーカイブ解除':'アーカイブへ';
     $('detailModal').classList.add('show');
@@ -9719,7 +9719,7 @@ const Daily = (function(){
     // 合計分数の計算と表示文字列
     const totalMin=entries.reduce((s,e)=>s+(parseInt(e.minutes,10)||0),0);
     const fmtTotal=(m)=>{if(!m)return'';const h=Math.floor(m/60),r=m%60;const big=`<span style="font-size:16px">${m}</span>`;const inner=h===0?(big+'分'):(big+'分 ('+h+'時間'+(r?r+'分':'')+')');return`<span style="font-size:15px;font-weight:500;color:var(--text);margin-left:12px">合計 ${inner}</span>`};
-    if(!entries.length){el.innerHTML=`<h3>${dateLabel}の記録</h3><div class="empty-msg" style="padding:20px">まだ${dateLabel}の記録はありません</div>`;return}
+    if(!entries.length){el.innerHTML=`<h3>${dateLabel}の記録</h3><div class="empty-msg" style="padding:20px">${dateLabel}の記録はありません</div>`;return}
     let h=`<h3>${dateLabel}の記録（${entries.length} 件）${fmtTotal(totalMin)}</h3>`;
     entries.forEach(e=>{
       const mins=parseInt(e.minutes,10)||0;
@@ -9781,7 +9781,7 @@ const Daily = (function(){
       h+=`</div></div>`;
     }
     if(!reports.length&&notWritten.length===0&&absenceList.length===0){
-      const msg=viewIsOffDay?'この日は休日のため、出勤した人だけが記録します':'この日の日報はまだ登録されていません';
+      const msg=viewIsOffDay?'この日は休日のため、出勤した人だけが記録します':'この日の日報はありません';
       el.innerHTML=`<div class="card"><div class="empty-msg">${msg}</div></div>`;return;
     }
     if(viewIsOffDay&&!reports.length&&absenceList.length===0){el.innerHTML='<div class="card"><div class="empty-msg">この日は休日のため、出勤した人だけが記録します</div></div>';return}
@@ -10000,7 +10000,7 @@ requestAnimationFrame(()=>{$('staffModalBg').scrollTop=0;const _mo=$('staffModal
   function closeStaffModal(){$('staffModalBg').classList.remove('show')}
   function renderStaffList(){
     const container=$('staffListItems');
-    if(staffList.length===0){container.innerHTML='<div class="empty-msg" style="padding:12px">まだ登録されていません</div>';return}
+    if(staffList.length===0){container.innerHTML='<div class="empty-msg" style="padding:12px">従業員はいません</div>';return}
     let html='';
     staffList.forEach(s=>{const name=s.name;html+=`<div class="staff-list-item"><span>${oesc(name)}</span><button class="staff-del" onclick="Ot.removeStaff('${oesc(name)}')">除外</button></div>`});
     container.innerHTML=html;
@@ -11651,7 +11651,7 @@ const Claim=(function(){
       const sub=[nn?'意見 '+nn:'',np>1?'写真 '+np:'',c.status==='対策済み'&&c.done_note?'対策 '+esc(String(c.done_note).split('\n')[0]):''].filter(Boolean).join('・');
       const t=[c.client,c.case_name,c.kind,c.content,c.cause,c.fix,c.done_note,c.owner].join(' ');
       const ph=photosOf(c)[0], lp=((_local[c.id]||{}).urls||[])[0];
-      return `<div class="cl-card" data-t="${esc(t)}" onclick="Claim.open('${esc(c.id)}')">${ph||lp?`<div class="cl-th"${ph?` data-fid="${esc(ph)}"`:''}${!ph&&lp?` style="background-image:url(${lp})"`:''}></div>`:''}<div class="cl-txt"><div class="cl-top"><span class="cl-date">${fmtDay(c.date)}</span>${c.client?`<span class="cl-client">${esc(c.client)}</span>`:''}<span class="cl-kind">${esc(c.kind||'')}</span><span class="cl-st ${STC[c.status]||''}">${esc(c.status||'')}</span></div><div class="cl-body">${esc(body(c))}</div>${sub?`<div class="cl-sub">${sub}</div>`:''}</div></div>`; }).join('')}</div>`:`<div class="cl-empty">ありません</div>`;
+      return `<div class="cl-card" data-t="${esc(t)}" onclick="Claim.open('${esc(c.id)}')">${ph||lp?`<div class="cl-th"${ph?` data-fid="${esc(ph)}"`:''}${!ph&&lp?` style="background-image:url(${lp})"`:''}></div>`:''}<div class="cl-txt"><div class="cl-top"><span class="cl-date">${fmtDay(c.date)}</span>${c.client?`<span class="cl-client">${esc(c.client)}</span>`:''}<span class="cl-kind">${esc(c.kind||'')}</span><span class="cl-st ${STC[c.status]||''}">${esc(c.status||'')}</span></div><div class="cl-body">${esc(body(c))}</div>${sub?`<div class="cl-sub">${sub}</div>`:''}</div></div>`; }).join('')}</div>`:`<div class="cl-empty">不適合はありません</div>`;
     el.innerHTML=h; search($('claimSearch')?$('claimSearch').value:''); thumbs();
   }
   // 一覧の小さい絵（11/19 iller「ここにサムネ出せるか」）：Drive のサムネイルを 3 本ずつ取って貼る。取った物は覚えておく
@@ -11785,7 +11785,7 @@ const Est=(function(){
   function render(){
     const el=$('estBody'); if(!el)return;
     const rows=_list.slice().sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
-    if(!rows.length){ el.innerHTML='<div class="est-empty">まだありません</div>'; return; }
+    if(!rows.length){ el.innerHTML='<div class="est-empty">原価計算はありません</div>'; return; }
     let h='<table class="est-tbl"><thead><tr><th>見積番号</th><th>得意先／案件名</th><th>担当者</th><th>日付</th><th class="n">原価</th><th class="n">売価</th><th class="n">粗利</th><th class="n">粗利率</th><th></th></tr></thead><tbody>';
     rows.forEach(e=>{ const t=tot(itemsOf(e));
       h+=`<tr data-t="${esc([e.est_no,e.client,e.contact,e.name,e.our_person].join(' '))}" onclick="Est.edit('${esc(e.id)}')"><td>${esc(e.est_no||'')}</td><td class="wrap">${esc(dispName(e.client,e.name)||'')}</td><td>${esc(e.our_person||'')}</td><td>${fmtDay(e.date)}</td><td class="n">${yen(t.c)}</td><td class="n">${t.p?yen(t.p):''}</td><td class="n">${t.p?yen(t.p-t.c):''}</td><td class="n est-r ${rcls(t.c,t.p)}">${rate(t.c,t.p)}</td><td class="n">${e.est_no?`<button type="button" class="est-b" onclick="event.stopPropagation();Est.print('${esc(e.id)}')">見積書</button>`:''}</td></tr>`; });
@@ -12042,7 +12042,7 @@ function clearSel(){
 
 function renderToday(){
   const el=$('dayMtx');
-  if(!records.length){el.innerHTML='<div class="empty">この日の記録はまだありません</div>';return;}
+  if(!records.length){el.innerHTML='<div class="empty">この日の記録はありません</div>';return;}
   const byD={};
   records.forEach(r=>{(byD[r.driver]=byD[r.driver]||{})[r.phase]=r;});
   // 新しい順：各運転者の最新記録時刻（運転前/後のうち遅いほう）で降順
@@ -12375,7 +12375,7 @@ async function loadDay(date,silent){
 }
 function renderDayList(){
   const el=$('fk_dayList');
-  if(!records.length){el.innerHTML='<div class="empty">この日の点検はまだありません</div>';return;}
+  if(!records.length){el.innerHTML='<div class="empty">この日の点検はありません</div>';return;}
   const order=MACHINES.map(m=>m.id);
   const sorted=[...records].sort((a,b)=>order.indexOf(a.machine)-order.indexOf(b.machine));
   el.innerHTML=`<div class="frec-grid">${sorted.map(r=>{
@@ -12565,7 +12565,7 @@ const Qual = (function(){
           +(q&&q.category?'<span class="cat '+catCls(it.qual_id)+'">'+esc(q.category)+'</span>':'')
           +'</span><button class="rm" onclick="Qual.moRemove(\''+esc(it.qual_id)+'\')">✕</button></div>';
       });
-    }else h+='<div class="mempty">まだ資格がありません。下から選んで追加してください。</div>';
+    }else h+='<div class="mempty">資格はありません。下から選んで追加してください。</div>';
     h+='<div class="madd"><select onchange="Qual.moPick(this.value)"><option value="">＋ 資格を追加...</option>';
     CATS.forEach(cat=>{
       const items=sortedQuals().filter(q=>(q.category||'その他')===cat&&!held.includes(String(q.id)));
