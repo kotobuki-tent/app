@@ -4267,7 +4267,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         </div>
         <div class="ma-field"><label>走行距離</label><input id="ma_km" type="number" placeholder="km" style="width:90px"></div>
         <div class="ma-field"><label>メモ</label><input id="ma_note" placeholder="内容" style="width:160px"></div>
-        <button onclick="Veh.addMaintEntry()">登録</button>
+        <button onclick="Veh.addMaintEntry()">保存</button>
       </div>
       <div id="maintList" class="maint-list"></div>
     </div>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1529;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1530;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7388,7 +7388,7 @@ const Proj = (function(){
     h+='<div id="rentalAddRows'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="'+esc(addFn)+'">＋ 台帳から追加</button>';
     h+='<div class="rb-h">台帳外の品（1行に1品）</div><div id="rbExtras'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.blockAddExtra(\''+pfx+'\')">＋ 台帳外の品を追加</button>';
     h+='<div id="rbLegacy'+pfx+'Wrap" class="hidden"><div class="rb-h">以前のメモ（台帳外の品は上の行に移していく）</div><textarea id="rbLegacy'+pfx+'" class="rb-legacy"></textarea></div>';
-    h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden" style="margin-top:8px">'+(live?'<button type="button" class="rental-save-btn" onclick="Proj.saveBlock(\''+pfx+'\')">レンタル品を保存</button>':'')+'</div>';
+    h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden" style="margin-top:8px">'+(live?'<button type="button" class="rental-save-btn" onclick="Proj.saveBlock(\''+pfx+'\')">保存</button>':'')+'</div>';
     return h+'</div>';
   }
   function mountBlock(pfx,d){
@@ -7514,7 +7514,7 @@ const Proj = (function(){
     if(list.length){list.forEach(r=>{h+='<div class="rental-existing"><span class="re-info">'+esc(r.category)+' '+esc(r.item_name)+' × <input type="number" class="re-qty" min="1" inputmode="numeric" value="'+esc(r.qty)+'" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onchange="Proj.setRentalQty(\''+esc(r.id)+'\',this)">　'+md(r.date_start)+'〜'+md(r.date_end)+'　<span class="st-'+esc(r.status)+'" style="font-size:11px;padding:2px 8px;border-radius:999px">'+esc(r.status)+'</span></span><button type="button" class="re-del" onclick="Proj.deleteProjectRental(\''+esc(r.id)+'\',\''+pfx+'\')">削除</button></div>'})}
     else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">レンタル品はありません</div>';
     h+='<div id="rentalAddRows'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.addRentalRow(\''+esc(q)+'\',\''+pfx+'\')">＋ レンタル品を追加</button>';
-    h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden"><button type="button" class="rental-save-btn" onclick="Proj.saveProjectRentals(\''+esc(q)+'\',\''+pfx+'\')">一括登録</button></div>';
+    h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden"><button type="button" class="rental-save-btn" onclick="Proj.saveProjectRentals(\''+esc(q)+'\',\''+pfx+'\')">保存</button></div>';
     return h;
   }
   // 現場の日程→レンタル品の日付：現場の貸出〜返却（施工は搬入〜撤去）を、その現場の全レンタル品に揃える
@@ -8616,7 +8616,7 @@ const Veh = (function(){
     renderMaintList(v);
     viewVehicle(currentViewId);
     $('ma_note').value='';
-    toast('メンテナンス履歴を追加しました');
+    toast('保存しました');
   }
   function delMaintEntry(idx){
     if(_busyDel)return;
@@ -8743,7 +8743,7 @@ const Veh = (function(){
         <div class="setting-row"><label>走行距離</label><input id="th_oil_km" type="number" value="${th.oil_km}"><span>km ごと</span></div>
         <div class="setting-row"><label>経過日数</label><input id="th_oil_days" type="number" value="${th.oil_days}"><span>日 ごと</span></div>
       </div>
-      <div style="margin-top:16px"><button class="av-add" onclick="Veh.saveSettings()">設定を保存</button></div>`;
+      <div style="margin-top:16px"><button class="av-add" onclick="Veh.saveSettings()">保存</button></div>`;
   }
   let _savingSettings=false;
   function saveSettings(){
@@ -8757,7 +8757,7 @@ const Veh = (function(){
     };
     saveThresholds(th);
     _savingSettings=true;
-    toast('設定を保存しました');
+    toast('保存しました');
     setTimeout(()=>{_savingSettings=false},1500);
   }
 
