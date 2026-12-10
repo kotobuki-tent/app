@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1474;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:48';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1475;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9203,13 +9203,13 @@ const Sales = (function(){
       const idx=allEntries.findIndex(x=>String(x.id)===String(id));
       if(idx>=0)allEntries[idx]={...allEntries[idx],...payload,id,updated_at:today};
       apiPost({action:'save',id,...payload});
-      toast('更新しました');
+      toast('保存しました');
     }else{
       const tempId='s_'+Date.now();
       allEntries.unshift({id:tempId,...payload,updated_at:today});
       apiPost({action:'save',...payload,...(_addCaseId?{case_id:_addCaseId}:{})});
       _addCaseId='';
-      toast('登録しました');
+      toast('保存しました');
       setTimeout(()=>{loadAll()},1500);
     }
     _setCache('sales',{entries:allEntries});
@@ -9701,8 +9701,8 @@ const Daily = (function(){
       const [type,id]=projVal.split(':');const list=type==='prod'?prodProjects:type==='sale'?salesProjects:type==='case'?caseProjects:projProjects;const pr=list.find(x=>String(x.id)===String(id));
       body={dept:'daily',action:'save',date:dateStr(writeDate),employee_no:w,project_type:type==='prod'?'production':type==='sale'?'sales':type==='case'?'case':'project',project_id:id,project_name:pr?pr.project:'',work:work,minutes:minutes,note:''};
     }
-    if(editingId){body.id=editingId;const idx=allReports.findIndex(e=>String(e.id)===String(editingId));if(idx>=0)allReports[idx]={...allReports[idx],...body};fireAndForget(body);toast('更新しました')}
-    else{allReports.push({...body,id:'tmp_'+Date.now()});fireAndForget(body);toast('追加しました')}
+    if(editingId){body.id=editingId;const idx=allReports.findIndex(e=>String(e.id)===String(editingId));if(idx>=0)allReports[idx]={...allReports[idx],...body};fireAndForget(body);toast('保存しました')}
+    else{allReports.push({...body,id:'tmp_'+Date.now()});fireAndForget(body);toast('保存しました')}
     _setCache('daily',{staff:staffList,reports:allReports,prodProj:prodProjects,projProj:projProjects,salesProj:salesProjects,caseProj:caseProjects,past:pastClients,absence:absenceList,absenceDate:_absenceLoadedDate});
     _savingAddOne=true;
     closeAddForm();renderSavedEntries();
@@ -11082,7 +11082,7 @@ const Cases = (function(){
     const chdr={order_no:upd.order_no, estimate_no:upd.estimate_no, client:upd.client, person:upd.contact, our_person:upd.our_person, amount:upd.amount};
     kids.forEach((k,i)=>setTimeout(()=>fireAndForget({dept:k.dept,action:'save',id:k.id,...chdr}), i*250));
     _invalidateDepts();
-    toast('案件を更新しました'); closeEdit(); render(); setTimeout(moneyFetch,8000); }
+    toast('保存しました'); closeEdit(); render(); setTimeout(moneyFetch,8000); }
 
   const JVH=['load_in','setup','event','teardown','lend','back','deliv']; // 企画制作で使う車両フェーズ
   function dateBlock(id,label){
@@ -12121,7 +12121,7 @@ function saveEdit(){
     instruction:$('m_instruction').value.trim(),note:$('m_note').value.trim()};
   apiPost({action:'save',...upd});
   Object.assign(curEdit,upd);
-  renderDrivers();renderToday();closeEdit();toast('更新しました');
+  renderDrivers();renderToday();closeEdit();toast('保存しました');
   setTimeout(()=>loadDay($('f_date').value,true),3000);
 }
 // 右マトリクスの各記録から直接取り消し
