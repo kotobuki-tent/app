@@ -4137,7 +4137,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <!-- 分けるモーダル：1行のうち N 個だけ別の状態にする（検品で 20 返却・2 メンテ・1 廃棄、のように割る） -->
   <div class="mo-bg" id="maintDoneBg">
     <div class="mo" style="max-width:420px">
-      <h3>メンテ済み</h3>
+      <h3>メンテナンス済み</h3>
       <input type="hidden" id="md_id">
       <div id="md_info" style="font-size:15px;color:var(--text);margin-bottom:12px;line-height:1.6"></div>
       <div class="mo-row">
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 09:55';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1480;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1481;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7566,7 +7566,7 @@ const Proj = (function(){
       targets.forEach(r=>{r.status='メンテ中';fireAndForget({dept:'inventory',action:'save_rental',...r})});
       _setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});
       App._loaded['inv']=false;
-      toast('レンタル品'+targets.length+'件をメンテへ送りました');
+      toast('レンタル品'+targets.length+'件をメンテナンスへ送りました');
       setTimeout(()=>{_busyMaint=false},1500);
       viewProj(id);render()};
     bg.querySelector('#mcNo').onclick=()=>bg.remove();
@@ -7931,7 +7931,7 @@ const Inv = (function(){
   function renderDiscard(){
     const f=applyRentalSort(rentals.filter(r=>r.status==='廃棄予定'));updateRentalSortArrows();
     const tb=$('discard_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の品はありません（メンテタブの「廃棄リストへ」で入れる）</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の品はありません（メンテナンスタブの「廃棄リストへ」で入れる）</td></tr>';return}
     tb.innerHTML=f.map(r=>`<tr>
       <td><span class="st st-${r.status}">${r.status}</span></td>
       <td><span class="cat-tag">${esc(r.category)}</span></td>
@@ -8616,11 +8616,11 @@ const Veh = (function(){
     renderMaintList(v);
     viewVehicle(currentViewId);
     $('ma_note').value='';
-    toast('メンテ履歴を追加しました');
+    toast('メンテナンス履歴を追加しました');
   }
   function delMaintEntry(idx){
     if(_busyDel)return;
-    if(!confirm('このメンテ履歴を削除しますか？'))return;
+    if(!confirm('このメンテナンス履歴を削除しますか？'))return;
     const v=vehicleData.find(x=>String(x.id)===String(currentViewId));if(!v)return;
     _busyDel=true;
     v._maint.splice(idx,1);
