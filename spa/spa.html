@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:37';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1523;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:04';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1524;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -8073,7 +8073,7 @@ const Inv = (function(){
   function closeMaintDone(){$('maintDoneBg').classList.remove('show')}
   function doMaintDone(){
     if(_busySplit)return;
-    const n=parseInt($('md_qty').value,10);if(!n||n<1){toast('個数を入力してください',false);return}
+    const n=parseInt($('md_qty').value,10);if(!n||n<1){toast('数量を入力してください',false);return}
     $('xf_sp_id').value=$('md_id').value;$('xf_sp_qty').value=$('md_qty').value;$('xf_sp_status').value='返却済';
     closeMaintDone();doSplit();
   }
@@ -8081,7 +8081,7 @@ const Inv = (function(){
     if(_busySplit)return;
     const id=$('xf_sp_id').value;const r=rentals.find(x=>x.id===id);if(!r){closeSplitMo();return}
     const total=Number(r.qty)||0;let n=parseInt($('xf_sp_qty').value,10);const st=$('xf_sp_status').value;
-    if(!n||n<1){toast('個数を入力してください',false);return}
+    if(!n||n<1){toast('数量を入力してください',false);return}
     if(n>total)n=total;
     if(st===r.status){toast('変更はありません',false);return}
     _busySplit=true;setTimeout(()=>{_busySplit=false},1500);
