@@ -4828,7 +4828,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <div id="wbPickModal" class="wb-modal hidden">
   <div class="wb-mcard">
     <div class="wb-mhead"><span>氏名を追加</span><button class="wb-mx" onclick="Wb.closePick()">✕</button></div>
-    <div class="wb-mrow col"><span class="wb-mlab">staffから選ぶ（追加後、名前タップで表記を短くできます）</span><div id="wbPickList" class="wb-picklist"></div></div>
+    <div class="wb-mrow col"><span class="wb-mlab">staffから選ぶ（追加後、氏名タップで表記を短くできます）</span><div id="wbPickList" class="wb-picklist"></div></div>
     <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closePick()">閉じる</button></div>
   </div>
 </div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:53';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1478;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:55';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1479;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -8255,7 +8255,7 @@ const Veh = (function(){
   const isPerson=v=>String(v.kind||'')==='person';   // 人が持っているカード（vehicles シート kind=person。点呼の車両一覧からは GAS 側で除外）
   const CHIP_ORDER=['card_etc','card_ams','card_nbiz'];   // 一覧のカード内の並び（iller 2026-11-30 ETC・AMS・Nbiz の順）
   const cardChips=v=>`<div class="v-cards">`+CHIP_ORDER.map(k=>v[k]?`<span class="v-cardno"><b>${CARD_LABEL[k].replace('カード','')}</b>${esc(String(v[k]))}</span>`:`<span class="v-cardno none"><b>${CARD_LABEL[k].replace('カード','')}</b>なし</span>`).join('')+`</div>`;
-  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'名前 *':'車種 *';$('vMoTitleText').textContent=($('vf_id').value?'編集':'登録')+($('vf_person').checked?'（人のカード）':'')}
+  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'氏名 *':'車種 *';$('vMoTitleText').textContent=($('vf_id').value?'編集':'登録')+($('vf_person').checked?'（人のカード）':'')}
   const VLOG_KEY='vehicle_status_snapshot';
   const VLOG_LIST_KEY='vehicle_status_log';
   const VLOG_UNREAD_KEY='vehicle_status_unread';
@@ -8510,7 +8510,7 @@ const Veh = (function(){
     if(adminSort.col)items.sort((a,b)=>{let va=String(a[adminSort.col]||'').toLowerCase(),vb=String(b[adminSort.col]||'').toLowerCase();return va<vb?(adminSort.asc?-1:1):va>vb?(adminSort.asc?1:-1):0});
     // 人のカード（2026-11-05、iller「人のカードって編集できないんだっけ」）：札を押すと表が人のカードに切り替わる＝行クリックで編集
     const cols=adminPersons
-      ?[{key:'name',label:'名前'}].concat(CHIP_ORDER.map(k=>({key:k,label:CARD_LABEL[k]}))).concat([{key:'notes',label:'備考'}])
+      ?[{key:'name',label:'氏名'}].concat(CHIP_ORDER.map(k=>({key:k,label:CARD_LABEL[k]}))).concat([{key:'notes',label:'備考'}])
       :[{key:'name',label:'車種'},{key:'plate',label:'ナンバー'},{key:'type',label:'名称'},{key:'length',label:'全長'},{key:'width',label:'全幅'},{key:'height',label:'全高'},{key:'shaken_date',label:'車検満了'},{key:'jibaiseki_date',label:'自賠責満了'},{key:'hoken_date',label:'任意保険満了'}];
     let h=`<div class="fv-sum"><div class="fv-si${adminPersons?'':' on'}" data-adm="veh"><div class="n">${vehs.length}</div><div class="l">全車両</div></div><div class="fv-si${adminPersons?' on':''}" data-adm="person"><div class="n">${persons.length}</div><div class="l">人のカード</div></div><button class="av-add" style="margin-left:auto" onclick="Veh.openVMo()">＋ 新規登録</button></div>`;
     h+=`<div class="tbl-wrap"><table${adminPersons?' class="tbl-person"':''}><thead><tr>`;
@@ -8547,7 +8547,7 @@ const Veh = (function(){
     const vr=(l,val)=>`<div class="view-row"><div class="vr-label">${l}</div><div class="vr-value">${val||'—'}</div></div>`;
     let h='';
     if(isPerson(v)){
-      h+=vr('名前',esc(v.name));
+      h+=vr('氏名',esc(v.name));
       CARD_KEYS.forEach(k=>{h+=vr(CARD_LABEL[k],v[k]?esc(String(v[k])):'')});
       if(v.notes)h+=vr('備考',esc(v.notes));
       $('vViewContent').innerHTML='<div class="pv-list">'+h+'</div>';
@@ -10309,7 +10309,7 @@ const Wb = (function(){
       h+=`<div class="wb-prow${idx%2?' alt':''}${p.fixed?' fixed':''}" style="height:${rowH}px">`;
       h+= p.fixed
         ? `<div class="wb-name wb-cofix"><span>${esc(p.name)}</span></div>`
-        : `<div class="wb-name"><div class="wb-reord"><button class="wb-rb" title="上へ" onclick="event.stopPropagation();Wb.movePerson('${esc(p.id)}',-1)">▲</button><button class="wb-rb" title="下へ" onclick="event.stopPropagation();Wb.movePerson('${esc(p.id)}',1)">▼</button></div><span onclick="Wb.editPerson('${esc(p.id)}')" title="${esc(p.name)}（タップで名前変更・削除）">${esc(p.name)}</span></div>`;
+        : `<div class="wb-name"><div class="wb-reord"><button class="wb-rb" title="上へ" onclick="event.stopPropagation();Wb.movePerson('${esc(p.id)}',-1)">▲</button><button class="wb-rb" title="下へ" onclick="event.stopPropagation();Wb.movePerson('${esc(p.id)}',1)">▼</button></div><span onclick="Wb.editPerson('${esc(p.id)}')" title="${esc(p.name)}（タップで氏名変更・削除）">${esc(p.name)}</span></div>`;
       h+=`<div class="wb-cells">`;
       for(let i=0;i<N;i++){
         const dt=addDays(start,i), dow=dt.getDay();
@@ -10463,7 +10463,7 @@ const Wb = (function(){
   }
   function editPerson(pid){
     const p=people.find(x=>x.id===pid); if(!p)return;
-    const nn=prompt('名前を変更（空欄にすると この行を削除）', p.name);
+    const nn=prompt('氏名を変更（空欄にすると この行を削除）', p.name);
     if(nn===null)return;
     const name=nn.trim();
     if(!name){
@@ -11685,8 +11685,8 @@ const Claim=(function(){
     h+=`<div class="cl-sec"><div class="cl-sec-hd">写真</div><div class="cl-photos" id="cle_photos"></div><label class="cl-add">写真を足す<input type="file" accept="image/*" multiple onchange="Claim.addPhotos(this)" hidden></label></div>`;
     if(!e.isNew){
       const ns=notesOf(e.id);
-      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'名前なし')}<span>${fmtDay(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
-        <div class="cl-note-new"><textarea id="cle_note" rows="2"></textarea><div class="cl-note-row"><select id="cle_note_name"><option value="">名前なし</option>${staff.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button type="button" class="cl-note-btn" onclick="Claim.addNote()">意見を書く</button></div></div></div>`;
+      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'氏名なし')}<span>${fmtDay(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
+        <div class="cl-note-new"><textarea id="cle_note" rows="2"></textarea><div class="cl-note-row"><select id="cle_note_name"><option value="">氏名なし</option>${staff.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button type="button" class="cl-note-btn" onclick="Claim.addNote()">意見を書く</button></div></div></div>`;
     }
     h+=`<div class="mo-foot">${e.isNew?'':`<span class="left"><button type="button" class="cancel" onclick="Claim.del()">削除</button></span>`}<button type="button" class="cancel" onclick="Claim.close()">閉じる</button><button type="button" class="save" onclick="Claim.save()">${e.isNew?'書く':'保存'}</button></div>`;
     $('claimTitle').textContent=e.isNew?'不適合を書く':'不適合';
