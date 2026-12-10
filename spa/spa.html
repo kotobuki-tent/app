@@ -5103,7 +5103,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 
   <!-- ===== 右：本日の状況 ===== -->
   <div class="pane">
-    <h2>今日の点呼状況 <span class="daydate" id="alDayLabel"></span><span class="almgr" id="alMgrLabel"></span></h2>
+    <h2>今日のアルコールチェック <span class="daydate" id="alDayLabel"></span><span class="almgr" id="alMgrLabel"></span></h2>
     <input type="hidden" id="f_date">
     <div id="dayMtx"><div class="empty">読み込み中...</div></div>
 
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:36';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1522;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:37';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1523;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10006,7 +10006,7 @@ requestAnimationFrame(()=>{$('staffModalBg').scrollTop=0;const _mo=$('staffModal
     container.innerHTML=html;
   }
   function addStaff(){if(_busyStaff)return;const input=$('newStaffName');const name=input.value.trim();if(!name)return;if(staffList.some(s=>s.name===name)){toast('すでに登録されています');return}_busyStaff=true;staffList.push({name:name,dept:'',employee_no:''});apiPost({action:'save_staff',name:name,active:true});input.value='';renderStaffView();renderStaffList();renderAdminView();setTimeout(()=>{_busyStaff=false},1500);}
-  function removeStaff(name){if(_busyStaff)return;if(!confirm(name+' を時間外の名簿から外しますか？\n（日報・点呼など他の画面の名簿には残ります）'))return;_busyStaff=true;staffList=staffList.filter(s=>s.name!==name);apiPost({action:'delete_staff',name:name});if(selectedStaff===name){selectedStaff='';localStorage.removeItem('ot_my_name')}renderStaffView();renderStaffList();renderAdminView();setTimeout(()=>{_busyStaff=false},1500);}
+  function removeStaff(name){if(_busyStaff)return;if(!confirm(name+' を時間外の名簿から外しますか？\n（日報・アルコールチェックなど他の画面の名簿には残ります）'))return;_busyStaff=true;staffList=staffList.filter(s=>s.name!==name);apiPost({action:'delete_staff',name:name});if(selectedStaff===name){selectedStaff='';localStorage.removeItem('ot_my_name')}renderStaffView();renderStaffList();renderAdminView();setTimeout(()=>{_busyStaff=false},1500);}
   function openRequestModal(){$('reqModalBg').classList.add('show');
 requestAnimationFrame(()=>{$('reqModalBg').scrollTop=0;const _mo=$('reqModalBg').querySelector('.mo');if(_mo)_mo.scrollTop=0;});$('reqMessage').value=currentRequest&&currentRequest.active?currentRequest.message:''}
   function closeReqModal(){$('reqModalBg').classList.remove('show')}
