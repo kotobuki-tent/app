@@ -4612,7 +4612,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <div class="po-wrap"><div id="poReqBody"><div class="po-empty">読み込み中...</div></div></div>
 </section>
 <!-- 発注書のモーダル（発注・発注依頼の両方から開く。section の外＝どちらの画面でも見える） -->
-<div class="mo-bg" id="findBg" onclick="if(event.target===this)Find.close()"><div class="mo find-mo"><input id="findInp" type="search" placeholder="案件名・得意先・番号" autocomplete="off" oninput="Find.input(this.value)" onkeydown="Find.key(event)"><div id="findList"></div></div></div>
+<div class="mo-bg" id="findBg" onclick="if(event.target===this)Find.close()"><div class="mo find-mo"><input id="findInp" type="search" placeholder="案件名・得意先・番号で検索" autocomplete="off" oninput="Find.input(this.value)" onkeydown="Find.key(event)"><div id="findList"></div></div></div>
 <!-- クレーム（2026-11-19）：全員で書いて考える -->
 <section id="view-claim" class="hidden">
   <div class="scr-head"><h1>不適合</h1><input class="scr-search" id="claimSearch" placeholder="得意先・内容で検索" oninput="Claim.search(this.value)"></div>
@@ -5067,7 +5067,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
           <button type="button" onclick="Alc.addInstr('再測定')">再測定</button>
           <button type="button" onclick="Alc.addInstr('公共交通機関で移動')">公共交通機関で移動</button>
         </div>
-        <input id="f_instruction" placeholder="自由記述（チップ＋追記も可）">
+        <input id="f_instruction">
       </div>
     </div>
 
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1498;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1499;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7335,8 +7335,8 @@ const Proj = (function(){
   function addExtraRow(containerId,name,qty){
     const wrap=$(containerId);if(!wrap)return;
     const row=document.createElement('div');row.className='rental-add-row extra-row';
-    const n=document.createElement('input');n.className='ex-name';n.placeholder='品名（例：長机）';n.value=name||'';n.style.flex='1 1 180px';
-    const q=document.createElement('input');q.className='ex-qty';q.placeholder='数量（例：10台）';q.value=qty||'';q.style.width='110px';
+    const n=document.createElement('input');n.className='ex-name';n.placeholder='品名';n.value=name||'';n.style.flex='1 1 180px';
+    const q=document.createElement('input');q.className='ex-qty';q.placeholder='数量';q.value=qty||'';q.style.width='110px';
     const rm=document.createElement('button');rm.type='button';rm.className='ra-rm';rm.textContent='✕';rm.onclick=()=>row.remove();
     row.appendChild(n);row.appendChild(q);row.appendChild(rm);wrap.appendChild(row);
     if(!name)n.focus();
