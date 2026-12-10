@@ -3762,7 +3762,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <button class="sub-tab on" data-view="factory">ボード</button>
     <button class="sub-tab" data-view="archive">出荷済</button>
     <button class="sub-tab" data-view="mat">材料</button>
-    <button class="staff-btn" id="prodStaffBtn" onclick="Prod.openStaff()">STAFF <span class="count">-</span></button>
+    <button class="staff-btn" id="prodStaffBtn" onclick="Prod.openStaff()">出勤 <span class="count">-</span></button>
     <button class="mny-btn" onclick="Prod.moneySum()">¥ 合計</button>
     <button class="slog-btn" id="prodSlogBtn" onclick="Prod.openSlog()">ステータスログ<span class="dot"></span></button>
   </div>
@@ -3909,7 +3909,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <div class="mo-bg" id="staffBg">
   <div class="mo" style="max-width:680px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h2 style="margin:0">STAFF <span id="staffCountLabel" style="font-size:14px;font-weight:500;color:var(--text-dim)"></span> <span style="font-size:11px;font-weight:400;color:var(--text-faint);margin-left:4px">（50音順）</span></h2>
+      <h2 style="margin:0">出勤 <span id="staffCountLabel" style="font-size:14px;font-weight:500;color:var(--text-dim)"></span> <span style="font-size:11px;font-weight:400;color:var(--text-faint);margin-left:4px">（50音順）</span></h2>
     </div>
     <div id="staffGrid" class="staff-grid" style="max-height:60vh;overflow-y:auto"></div>
     <div class="mo-foot"><button class="cancel" onclick="Prod.closeStaff()">閉じる</button></div>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 09:56';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1482;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1483;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6016,7 +6016,7 @@ const Prod = (function(){
     const c=staffCount();
     $('staffCountLabel').textContent=`${c.present}/${c.total}`;
     const el=$('staffGrid');
-    if(!staffList.length){el.innerHTML='<div class="empty-msg" style="grid-column:1/-1">STAFFが登録されていません</div>';return}
+    if(!staffList.length){el.innerHTML='<div class="empty-msg" style="grid-column:1/-1">従業員が登録されていません</div>';return}
     let h='';
     staffList.forEach(s=>{
       const f=attendance[s.employee_no]||'';
