@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1526;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1527;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6220,7 +6220,7 @@ const Prod = (function(){
     const changed=rows.filter(r=>{ const x=fab.find(f=>f.item===r.item); return !x||Math.abs(x.meters-r.actual)>=0.005; });
     if(!changed.length){ toast('変わった品番はありません',true); return; }
     const person=$('fa_person').value, date=$('fa_date').value||dateStr(new Date());
-    if(!confirm(`${changed.length} 品番の残りを実測に合わせます。よろしいですか？`))return;
+    if(!confirm(`${changed.length} 品番の残りを実測に合わせますか？`))return;
     fabBusy=true; setTimeout(()=>{fabBusy=false},1500);
     fabSend({action:'adjust',date,person,rows:changed});
     changed.forEach(r=>{ const x=fab.find(f=>f.item===r.item); if(x){ x.amount+= (r.actual-x.meters)*(x.avg||0); x.meters=r.actual; if(x.meters<0.004){x.meters=0;x.amount=0;} } });
@@ -6238,7 +6238,7 @@ const Prod = (function(){
   // 間違えた記録を消す（戻しは使わない＝iller 10/17「戻すことはない」）。裁断を消すと案件に入った材料の行も一緒に消える（GAS delete_out）
   function delFabRow(id,t){ if(fabBusy)return; const x=fabHistRows.find(r=>String(r.id)===String(id)); if(!x)return;
     const what=`${x.kind} ${fabM(x.meters)}m${x.ref?'（'+x.ref+'）':''}`;
-    if(!confirm(`${what} の記録を削除します。${x.kind==='裁断'&&x.case_id?'案件に入った材料の行も消えます。':''}よろしいですか？`))return;
+    if(!confirm(`${what} の記録を削除しますか？${x.kind==='裁断'&&x.case_id?'\n案件に入った材料の行も消えます。':''}`))return;
     fabBusy=true; setTimeout(()=>{fabBusy=false},1500);
     fabSend({action:t==='in'?'delete_in':'delete_out',id});
     const el=document.querySelector(`#fhList .fab-h[data-id="${CSS.escape(String(id))}"]`); if(el)el.remove();
@@ -10943,7 +10943,7 @@ const Cases = (function(){
   function archiveSettled(){
     const settled=_cases.filter(c=>!_arch(c.archived)&&c.status==='完了'&&_inv(c.invoiced));
     if(!settled.length){ toast('締め待ちはありません'); return; }
-    if(!confirm('締め待ち '+settled.length+' 件を一括でアーカイブに送ります。\n（現場が完了にした・経理済の案件を書類整理）\n\nよろしいですか？'))return;
+    if(!confirm('締め待ち '+settled.length+' 件を一括でアーカイブに送りますか？\n（現場が完了にした・経理済の案件を書類整理）'))return;
     settled.forEach((c,i)=>{ c.archived=true; setTimeout(()=>fireAndForget({dept:'cases',action:'archive',id:c.id}), i*120); });
     toast(settled.length+' 件をアーカイブに送りました'); render();
     setTimeout(loadAll, settled.length*120+8000);
@@ -10955,7 +10955,7 @@ const Cases = (function(){
     let msg='この案件を削除しますか？';
     if(kids.length){
       const lines=kids.map(k=>`・[${L[k.dept]||k.dept}] ${String(k.project||'').trim()}（${k.status||''}）`).join('\n');
-      msg=`この案件を削除します。\n紐づく明細 ${kids.length} 件も一緒に削除されます（取り消せません）：\n\n${lines}\n\nよろしいですか？`;
+      msg=`この案件を削除しますか？\n紐づく明細 ${kids.length} 件も一緒に削除されます（取り消せません）：\n\n${lines}`;
     }
     if(!confirm(msg))return;
     _cases=_cases.filter(c=>String(c.id)!==String(id));
@@ -11254,7 +11254,7 @@ const Cases = (function(){
     if(useProd)_dests.push('生産');
     if(useProj)_dests.push('企画制作');
     if(useSales)_dests.push('販売');
-    if(!confirm(`「${projectName}」を登録します。\n\n登録先：${_dests.join(' ＋ ')}${rRows.length?`\nレンタル品：${rRows.length} 件`:''}\n\nこの内容でよろしいですか？`))return;
+    if(!confirm(`「${projectName}」を登録しますか？\n\n登録先：${_dests.join(' ＋ ')}${rRows.length?`\nレンタル品：${rRows.length} 件`:''}`))return;
 
     _busy=true; setTimeout(()=>_busy=false,1500);
     const case_id=newCaseId();
