@@ -3840,7 +3840,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <div class="mo-bg" id="filePickerBg">
   <div class="mo" style="max-width:600px">
     <h2>ファイルを追加</h2>
-    <div id="filePickerLoading" class="loading"><div class="spin"></div><br>Driveを読み込み中...</div>
+    <div id="filePickerLoading" class="loading"><div class="spin"></div><br>Drive を読み込み中...</div>
     <div id="filePickerList" style="max-height:400px;overflow-y:auto"></div>
     <div class="mo-foot"><button class="cancel" onclick="Prod.closeFilePicker()">閉じる</button></div>
   </div>
@@ -5109,10 +5109,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 
     <div class="csvsec">
     <div class="divider"></div>
-    <h2>月次CSV出力</h2>
+    <h2>月次 CSV 出力</h2>
     <div class="csvbar">
       <div class="field"><label>対象月</label><input type="month" id="f_month"></div>
-      <button class="btn" onclick="Alc.exportCsv()">CSV出力</button>
+      <button class="btn" onclick="Alc.exportCsv()">CSV 出力</button>
     </div>
     </div>
   </div>
@@ -5370,7 +5370,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2>月次の記録</h2>
     <div class="csvbar">
       <div class="field"><label>対象月</label><input type="month" id="fk_f_month"></div>
-      <button class="btn" onclick="Fork.exportCsv()">Excel出力</button>
+      <button class="btn" onclick="Fork.exportCsv()">Excel 出力</button>
     </div>
   </div>
 </div>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:07';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1495;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1496;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -12164,7 +12164,7 @@ async function exportCsv(){
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='アルコールチェック_'+ym+'.csv';
   document.body.appendChild(a);a.click();a.remove();
-  toast('CSVを出力しました（'+data.length+' 件）');
+  toast('CSV を出力しました（'+data.length+' 件）');
 }
 
 function reloadAll(){boot();toast('更新しました');}
