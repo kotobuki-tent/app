@@ -3759,7 +3759,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <section id="view-prod" class="hidden">
   <div class="scr-head"><h1>生産</h1><input class="scr-search" id="prodPcSearch" placeholder="案件名・得意先・受注番号で検索"></div>
   <div class="sub-tabs" id="prodTabs">
-    <button class="sub-tab on" data-view="factory">工場ボード</button>
+    <button class="sub-tab on" data-view="factory">ボード</button>
     <button class="sub-tab" data-view="archive">出荷済</button>
     <button class="sub-tab" data-view="mat">材料</button>
     <button class="staff-btn" id="prodStaffBtn" onclick="Prod.openStaff()">STAFF <span class="count">-</span></button>
@@ -4294,7 +4294,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <section id="view-sales" class="hidden">
   <div class="scr-head"><h1>販売</h1><input class="scr-search" id="salesPcSearch" placeholder="案件名・得意先・仕入先で検索" oninput="Sales.unifiedSearch(this.value)"></div>
   <div class="sub-tabs" id="salesTabs">
-    <button class="sub-tab on" data-view="board">一覧</button>
+    <button class="sub-tab on" data-view="board">ボード</button>
     <button class="sub-tab" data-view="archive">納品済</button>
     <button class="mny-btn" onclick="Sales.moneySum()">¥ 合計</button>
     <button class="slog-btn" id="salesSlogBtn" onclick="Sales.openSlog()">ステータスログ<span class="dot"></span></button>
@@ -4378,7 +4378,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <section id="view-labor" class="hidden">
   <div class="scr-head"><h1>工数</h1><input class="scr-search" id="laborPcSearch" placeholder="案件名・得意先・受注番号で検索"></div>
   <div class="sub-tabs" id="laborTabs">
-    <button class="sub-tab on" data-view="active">工場ボード</button>
+    <button class="sub-tab on" data-view="active">ボード</button>
     <button class="sub-tab" data-view="archive">出荷済</button>
     <button class="sub-tab" data-view="archived">アーカイブ</button>
     <button class="slog-btn" id="laborSlogBtn" onclick="Labor.openSlog()">ステータスログ<span class="dot"></span></button>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:35';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1465;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:36';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1466;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
