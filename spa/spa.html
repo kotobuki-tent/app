@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:03';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1490;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:04';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1491;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5787,7 +5787,7 @@ function moneySummary(){
   const grab=d=>fetch(API+'?dept='+d+'&action=read').then(r=>r.json()).catch(()=>null);
   Promise.all([grab('cases'),grab('production'),grab('project'),grab('sales')]).then(([cs,od,pj,sl])=>{
     const el=bg.querySelector('#mnyBody');if(!el)return;
-    if(!cs||!Array.isArray(cs.data)){el.textContent='案件データの取得に失敗しました';return}
+    if(!cs||!Array.isArray(cs.data)){el.textContent='データを取得できませんでした';return}
     const isT=v=>v===true||v==='true'||v==='TRUE';
     const live=cs.data.filter(c=>!isT(c.archived)&&c.status!=='完了'&&c.status!=='見送り'&&c.status!=='中止');
     const depts={};
@@ -5889,7 +5889,7 @@ const Prod = (function(){
   const diffDays=(a,b)=>Math.round((a-b)/864e5);
 
   // ===== データ読み込み（loadAll本物化：production+attendanceの2本。driveは遅延取得のまま含めない） =====
-  async function loadProd(){try{const r=await fetch(API+'?action=read&dept=production');const j=await r.json();if(j.success){const arr=Array.isArray(j.data)?j.data.slice().reverse():[];prodData=Pending.apply('production','',mergeWithTmp(arr,prodData,r=>String(r.project||'')+'|'+String(r.order_no||'')));detectStatusChanges()}}catch(e){toast('生産部データ取得エラー',true)}}
+  async function loadProd(){try{const r=await fetch(API+'?action=read&dept=production');const j=await r.json();if(j.success){const arr=Array.isArray(j.data)?j.data.slice().reverse():[];prodData=Pending.apply('production','',mergeWithTmp(arr,prodData,r=>String(r.project||'')+'|'+String(r.order_no||'')));detectStatusChanges()}}catch(e){toast('データを取得できませんでした',true)}}
   async function loadAttendance(){
     try{
       const d=new Date();const todayStr=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -6626,7 +6626,7 @@ const Proj = (function(){
   function ganttDateHeaders(dates){let h='';dates.forEach(d=>{const ds=dateStr(d);const dn=d.getDay();const hol=HOLIDAYS[ds];const dlab=d.getDate()===1?`${d.getMonth()+1}/1`:`${d.getDate()}`;h+=`<div class="gantt-date-cell${ganttCellCls(d)}"><span class="dm">${dlab}</span><span class="dow">${hol||dow[dn]}</span></div>`});return h}
 
   // ===== データ読み込み（loadAll本物化：project+rentals+inventoryの3本。rentals/inventoryはviewProj/ganttで即使うため起動時取得） =====
-  async function loadProj(){try{const r=await fetch(API+'?action=read&dept=project');const j=await r.json();if(j.success){const arr=Norm.proj(Array.isArray(j.data)?j.data.slice().reverse():[]);projData=Pending.apply('project','',mergeWithTmp(arr,projData,r=>String(r.project||'')+'|'+String(r.estimate_no||'')));detectStatusChanges()}}catch(e){toast('企画制作データ取得エラー',true)}}
+  async function loadProj(){try{const r=await fetch(API+'?action=read&dept=project');const j=await r.json();if(j.success){const arr=Norm.proj(Array.isArray(j.data)?j.data.slice().reverse():[]);projData=Pending.apply('project','',mergeWithTmp(arr,projData,r=>String(r.project||'')+'|'+String(r.estimate_no||'')));detectStatusChanges()}}catch(e){toast('データを取得できませんでした',true)}}
   async function loadRentals(){try{const r=await fetch(API+'?dept=inventory&action=rentals');const j=await r.json();rentalsData=Pending.apply('inventory','rental',Norm.rent(j||[]))}catch(e){rentalsData=[]}}   // 数量の直しなど送信中の値を守る（10/26）
   async function loadInventoryItems(){try{const r=await fetch(API+'?dept=inventory&action=list');const j=await r.json();inventoryItems=j||[]}catch(e){inventoryItems=[]}}
   async function loadAll(){
@@ -7740,7 +7740,7 @@ const Inv = (function(){
       detectInvChanges();updateSlogBtn();
       _setCache('inventory',{items:items,rentals:rentals,projects:projects,projStatus:projStatus,projClient:projClient});
     }catch(e){
-      toast('データ取得に失敗: '+e.message,false);
+      toast('データを取得できませんでした',false);
     }
   }
 
@@ -8357,7 +8357,7 @@ const Veh = (function(){
       });
     }catch(e){
       console.error('Load error:',e);
-      toast('データの読み込みに失敗しました',true);
+      toast('データを取得できませんでした',true);
     }
     _setCache('vehicle',{data:vehicleData});
     detectVehicleChanges();
@@ -9891,7 +9891,7 @@ const Ot = (function(){
     pendingOps++;
     syncTimer=setTimeout(async()=>{
       pendingOps--;if(pendingOps>0)return;
-      try{const entryRes=await apiGet({action:'entries',week_start:fmtDate(currentWeekStart)});entries=entryRes.data||[];render()}catch(e){toast('データ同期に失敗しました',true)}
+      try{const entryRes=await apiGet({action:'entries',week_start:fmtDate(currentWeekStart)});entries=entryRes.data||[];render()}catch(e){toast('データを取得できませんでした',true)}
     },6000);
   }
 
@@ -9907,7 +9907,7 @@ const Ot = (function(){
       ]);
       staffList=sortStaff(staffRes.data||[]);entries=entryRes.data||[];currentRequest=reqRes.data||null;
       _setCache(cacheKey,{staff:staffList,entries:entries,req:currentRequest});
-    }catch(e){if(!cached){staffList=[];entries=[];currentRequest=null;toast('データ取得に失敗しました',true)}}
+    }catch(e){if(!cached){staffList=[];entries=[];currentRequest=null;toast('データを取得できませんでした',true)}}
     render();
   }
   function changeWeek(delta){const d=new Date(currentWeekStart);d.setDate(d.getDate()+7*delta);currentWeekStart=d;entries=[];render();loadAll()}
@@ -12154,7 +12154,7 @@ async function exportCsv(){
   if(!ym){toast('対象月を選択してください',false);return;}
   toast('集計中...');
   let data=[];
-  try{const r=await apiGet({action:'month',ym});data=r.data||[];}catch(e){toast('取得に失敗しました',false);return;}
+  try{const r=await apiGet({action:'month',ym});data=r.data||[];}catch(e){toast('データを取得できませんでした',false);return;}
   if(!data.length){toast('この月の記録はありません',false);return;}
   data.sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));
   const head=['日付','運転者','車両','区分','時刻','確認者','検知器の使用','確認方法','対面以外の方法','酒気帯びの有無','測定値(mg/L)','指示事項','その他'];
@@ -12405,7 +12405,7 @@ async function exportCsv(){
   // Excel（日×機体、画面の「この 1 か月の記録」と同じ見た目）。10/9 iller「見にくい」→ CSV をやめて xlsx に
   const ym=$('fk_f_month').value;if(!ym){toast('対象月を選択してください',false);return;}
   toast('集計中...');
-  let data=[];try{const [r]=await Promise.all([apiGet({action:'month',ym}),loadXlsx()]);data=r.data||[];}catch(e){toast(e&&e.message==='lib'?'Excel の部品が読めません':'取得に失敗しました',false);return;}
+  let data=[];try{const [r]=await Promise.all([apiGet({action:'month',ym}),loadXlsx()]);data=r.data||[];}catch(e){toast(e&&e.message==='lib'?'Excel の部品が読めません':'データを取得できませんでした',false);return;}
   const ids=MACHINES.map(m=>m.id), names=ids.map(id=>id.replace('フォークリフト','')), by={};
   data.forEach(r=>{by[String(r.date).slice(0,10)+'|'+r.machine]=r;});
   const [y,m]=ym.split('-').map(Number), last=new Date(y,m,0).getDate();
@@ -12736,7 +12736,7 @@ const App = {
         try{ await app.loadAll(); }finally{ fromCache=DataCache.end(); }
         this._loaded[name]=true; this._loadedAt[name]=(fromCache||DataCache.misses()>m0)?0:Date.now();   // 読めなかった読み取りがあった時も「古い」扱い＝次の見回り（30 秒以内）で取り直す（12/9）   // 控えで描いた時は「古い」扱いにして、すぐ裏で取り直す
       }catch(e){
-        toast('データ取得エラー',true);
+        toast('データを取得できませんでした',true);
       }finally{
         this._loading[name]=false;
         if(!this._loading[this.current]) $('loader').classList.add('hidden');
