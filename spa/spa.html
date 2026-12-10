@@ -1554,7 +1554,6 @@ table.jobs tr:last-child td{border-bottom:none}
 /* ===== ポータル 固有CSS ===== */
 .portal-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;min-height:calc(100vh - 120px)}
 .portal-logo{font-family:'Kosugi Maru',sans-serif;font-size:32px;font-weight:400;letter-spacing:.1em;margin-bottom:6px;color:var(--text);display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.portal-logo-mark{width:110px;height:auto;margin-bottom:14px;pointer-events:none}
 .portal-sub{font-size:14px;color:var(--text-dim);margin-bottom:40px}
 .portal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 14px;width:100%;max-width:820px}
 .portal-card{background:transparent;border:none;box-shadow:none;padding:0;text-decoration:none;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;transition:transform .12s}
@@ -2375,7 +2374,6 @@ option,optgroup{text-align:left}   /* Windows の Chrome は select の text-ali
   .portal-card-icon{width:64px;height:64px;border-radius:16px}
   .portal-card-icon svg{width:32px;height:32px}
   .portal-card-title{font-size:11px}
-  .portal-logo-mark{width:88px}
   .portal-wrap{padding:26px 16px 50px}
 }
 
@@ -2383,7 +2381,6 @@ option,optgroup{text-align:left}   /* Windows の Chrome は select の text-ali
 /* ポータル＝iOS の設定画面型のリスト（10/15 iller「ガラッとイメージ変わっていいかも」）：毎日の記録／仕事／管理 の 3 つ。携帯は縦 1 列、PC は 3 列 */
 .portal-wrap{padding:30px 16px 60px;min-height:0;justify-content:flex-start}
 .portal-logo{font-size:26px;margin-bottom:2px}
-.portal-logo-mark{width:72px;margin-bottom:10px}
 .portal-sub{font-size:12px;margin-bottom:22px}
 .portal-modeswitch{margin-bottom:28px}
 .portal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px;width:100%;max-width:1040px}
@@ -4733,7 +4730,6 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 #view-wb .wb-cats{display:flex;gap:6px;flex-wrap:wrap}
 #view-wb .wb-mcat{border:1.5px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-dim)}
 #view-wb .wb-mcat.on{background:var(--cbg);color:var(--cfg);border-color:var(--cfg)}
-#view-wb .wb-req{color:var(--t-dc2626);margin-left:3px}
 #view-wb .wb-head{border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:15px;font-family:inherit;background:var(--surface);color:var(--text);width:100%;box-sizing:border-box}
 #view-wb .wb-ta{border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:15px;font-family:inherit;background:var(--surface);color:var(--text);resize:vertical;line-height:1.5}
 #view-wb .wb-macts{display:flex;align-items:center;gap:8px;padding:16px}
@@ -5436,8 +5432,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 14:33';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1550;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 14:34';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1551;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
