@@ -1168,7 +1168,7 @@ html.in-woff #v_gantt .gt .hd{top:0}
   #adminView td:nth-of-type(7)::before,#archiveView,#salesArchivedView td:nth-of-type(7)::before{content:'仕入先'}
   #adminView td:nth-of-type(8)::before,#archiveView,#salesArchivedView td:nth-of-type(8)::before{content:'金額'}
   #adminView td:nth-of-type(9)::before,#archiveView,#salesArchivedView td:nth-of-type(9)::before{content:'納期'}
-  #adminView td:nth-of-type(10)::before,#archiveView,#salesArchivedView td:nth-of-type(10)::before{content:'ステータス'}
+  #adminView td:nth-of-type(10)::before,#archiveView,#salesArchivedView td:nth-of-type(10)::before{content:'状態'}
   #adminView td:nth-of-type(11)::before,#archiveView,#salesArchivedView td:nth-of-type(11)::before{content:'経理'}
   #adminView td:nth-of-type(12)::before,#archiveView,#salesArchivedView td:nth-of-type(12)::before{content:'操作'}
   /* 空セルは隠す */
@@ -3809,7 +3809,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="mo-row full"><div class="mo-field"><label>金額（円）</label><input type="number" id="pf_amount" min="0" step="1"></div></div>
     <div class="mo-row">
       <div class="mo-field"><label>作業場所</label><select id="pf_section"><option>未定</option><option>2F工場</option><option>1F工場</option><option>出力関係</option><option>外注</option><option>その他</option></select></div>
-      <div class="mo-field"><label>ステータス</label><select id="pf_status"><option>受注</option><option>製作中</option><option>完成</option><option>出荷済</option></select></div>
+      <div class="mo-field"><label>状態</label><select id="pf_status"><option>受注</option><option>製作中</option><option>完成</option><option>出荷済</option></select></div>
     </div>
     <div class="mo-row full"><div class="mo-field"><label>外注先</label><input id="pf_subcontractor"></div></div>
     <div class="mo-row"><div class="mo-field"><label>作業開始予定日</label><input type="date" id="pf_start_date"></div><div class="mo-field"><label>納期</label><input type="date" id="pf_deadline"></div></div>
@@ -3949,7 +3949,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     </div>
     <div class="mo-row full"><div class="mo-field"><label>担当者</label><input id="xf_our_person"></div></div>
     <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="xf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="xf_order_no"></div></div>
-    <div class="mo-row"><div class="mo-field not-make"><label>会場名</label><input id="xf_venue"></div><div class="mo-field"><label>ステータス</label><select id="xf_status"><option>受注</option><option>進行中</option><option>終了</option></select></div></div>
+    <div class="mo-row"><div class="mo-field not-make"><label>会場名</label><input id="xf_venue"></div><div class="mo-field"><label>状態</label><select id="xf_status"><option>受注</option><option>進行中</option><option>終了</option></select></div></div>
     <div class="mo-row full"><div class="mo-field"><label>金額（円）</label><input type="number" id="xf_amount" min="0" step="1"></div></div>
     <div class="mo-row full not-make"><div class="mo-field"><label>住所</label><input id="xf_address"></div></div>
     <div class="phase-hd">日程</div>
@@ -4046,7 +4046,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">ステータス <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="rentals_tbody"></tbody>
         </table>
       </div>
@@ -4057,7 +4057,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mt-cards" id="maintCards"></div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">ステータス <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="maint_tbody"></tbody>
         </table>
       </div>
@@ -4066,7 +4066,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div id="v_discard" class="hidden">
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">ステータス <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="discard_tbody"></tbody>
         </table>
       </div>
@@ -4114,7 +4114,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div>
       <div class="mo-row">
         <div class="mo-field"><label>数量 *</label><input id="xf_r_qty" type="number" min="1" value="1"></div>
-        <div class="mo-field"><label>ステータス</label><select id="xf_r_status"><option>予約</option><option>貸出中</option><option>返却済</option><option>メンテ中</option><option>廃棄予定</option></select></div>
+        <div class="mo-field"><label>状態</label><select id="xf_r_status"><option>予約</option><option>貸出中</option><option>返却済</option><option>メンテ中</option><option>廃棄予定</option></select></div>
       </div>
       <div class="mo-row">
         <div class="mo-field"><label>開始日 *</label><input id="xf_r_start" type="date"></div>
@@ -4332,7 +4332,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div class="mo-field"><label>納期</label><input type="date" id="f_deadline"></div>
       </div>
       <div class="mo-row full">
-        <div class="mo-field"><label>ステータス</label>
+        <div class="mo-field"><label>状態</label>
           <select id="f_status">
             <option value="受注">受注</option>
             <option value="発注済">発注済</option><option value="入荷済">入荷済</option>
@@ -5437,8 +5437,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:20';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1459;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:21';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1460;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6334,7 +6334,7 @@ const Prod = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">出荷済の案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">該当する案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
       const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
@@ -6357,7 +6357,7 @@ const Prod = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
       const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
@@ -6414,7 +6414,7 @@ const Prod = (function(){
 
   // ===== 案件詳細 =====
   function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${dl.getMonth()+1}/${dl.getDate()}（${dow[dl.getDay()]}）${diff!==null?(diff<0?' ⚠ '+Math.abs(diff)+'日超過':' あと'+diff+'日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?`${st.getMonth()+1}/${st.getDate()}（${dow[st.getDay()]}）`:'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+'日超過':diff===0?'今日':'あと'+diff+'日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
-    h+='<div class="st-change"><div class="st-change-label">ステータス変更</div>';
+    h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="stToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'-')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="stOpts">';
     ['受注','製作中','完成','出荷済'].forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${s}">${s}</button>`});
@@ -6969,7 +6969,7 @@ const Proj = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した現場（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
-    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">該当する現場はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
@@ -6992,7 +6992,7 @@ const Proj = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み現場（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
-    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">アーカイブ済みの現場はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
@@ -7096,7 +7096,7 @@ const Proj = (function(){
     if(d.type!=='製作')h+='<div class="rental-add-section"><h3>レンタル品</h3><div id="pvBlockHost"></div></div>';   // 製作（鉄工所）はレンタル品なし
     if(d.notes)h+='<div class="view-section"><h3>備考</h3><div class="view-row"><div class="view-val">'+esc(d.notes)+'</div></div></div>';
     {const mt=maintTargets(d);if(mt.length)h+='<div class="st-change"><div class="st-change-label">返ってきた品</div><button type="button" class="st-toggle" onclick="Proj.sendMaint(\''+esc(String(id))+'\')">メンテナンスへ（'+mt.length+'件を在庫のメンテ中へ）</button></div>'}
-    h+='<div class="st-change"><div class="st-change-label">ステータス変更</div>';
+    h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="projStToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'-')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="projStOpts">';
     ['受注','進行中','終了'].forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${s}">${s}</button>`});
@@ -8201,7 +8201,7 @@ const Inv = (function(){
       const od={};rows.forEach(r=>{if(gtOverdue(r))od[r.status]=(od[r.status]||0)+(Number(r.qty)||0)});
       const odTxt=Object.keys(od).map(k=>k+' '+od[k]).join('・');
       const H=4+Math.max(1,lanes.length)*22+15;
-      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎてステータスがそのままの数。戻っていれば貸出/予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'未'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
+      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎて状態がそのままの数。戻っていれば貸出/予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'未'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
       bars.forEach(r=>{const st=String(r.date_start||'').slice(0,10),en=String(r.date_end||'').slice(0,10);
         const s=Math.max(0,dstr.indexOf(st)<0?(st<dstr[0]?0:N):dstr.indexOf(st));
         const bad=en<st;let e=bad?s:dstr.indexOf(en);if(e<0)e=en>dstr[N-1]?N-1:0;if(e<s)e=s;
@@ -8988,7 +8988,7 @@ const Sales = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();
       return va<vb?(adminSort.asc?-1:1):va>vb?(adminSort.asc?1:-1):0;
     });
-    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'ステータス'}];
+    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'状態'}];
     const ftBtn=(label,val)=>{const on=adminStatusFilter===val?' on':'';const cnt=val?stCnt[val]||0:allEntries.filter(e=>!ARCHIVE_ST.includes(e.status)).length;return`<div class="fv-si${on}" data-st="${val||''}"><div class="n">${cnt}</div><div class="l">${label}</div></div>`};
     let h=`<div class="fv-sum">${ftBtn('すべて',null)}`;
     ACTIVE_ST.forEach(s=>{h+=ftBtn(s,s)});
@@ -9032,7 +9032,7 @@ const Sales = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();
       return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0;
     });
-    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'ステータス'}];
+    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'状態'}];
     let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">納品済・見送りの案件（${items.length}件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
@@ -9071,7 +9071,7 @@ const Sales = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();
       return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0;
     });
-    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'ステータス'}];
+    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'estimate_no',label:'見積番号'},{key:'order_no',label:'受注番号'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'状態'}];
     let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（${items.length}件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
@@ -9138,7 +9138,7 @@ const Sales = (function(){
     if(d.deadline)h+=vr('納期',fmtDateJP(d.deadline));
     if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;
     h+='</div>';
-    h+='<div class="st-change"><div class="st-change-label">ステータス変更</div>';
+    h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="salesStToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'-')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="salesStOpts">';
     SEL_ST.forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${esc(s)}">${esc(s)}</button>`});
@@ -9222,7 +9222,7 @@ const Sales = (function(){
     _setCache('sales',{entries:allEntries});
     apiPost({action:'save',id,status:newSt});
     setTimeout(moneyFetch,8000);
-    render();toast('ステータスを更新しました');
+    render();toast('状態を更新しました');
     setTimeout(()=>{_changingStatus=false},1500);
   }
   function toggleInvoiced(id,checked,el){
@@ -10924,7 +10924,7 @@ const Cases = (function(){
   }
 
   function _invalidateDepts(){ App._loaded.prod=false; App._loaded.proj=false; App._loaded.sales=false; }
-  function setStatus(id,st){ const c=_find(id); if(c){ logStatus(c,c.status,st); c.status=st; } fireAndForget({dept:'cases',action:'status',id,status:st}); _invalidateDepts(); toast('ステータスを'+st+'に変更'); render(); setTimeout(moneyFetch,8000); }
+  function setStatus(id,st){ const c=_find(id); if(c){ logStatus(c,c.status,st); c.status=st; } fireAndForget({dept:'cases',action:'status',id,status:st}); _invalidateDepts(); toast('状態を'+st+'に変更'); render(); setTimeout(moneyFetch,8000); }
   function logStatus(c,from,to){ if(from===to)return; try{ const k='cases_slog'; const a=JSON.parse(localStorage.getItem(k)||'[]'); a.unshift({name:c.name||c.id,from:from||'',to:to,ts:Date.now()}); localStorage.setItem(k,JSON.stringify(a.slice(0,100))); }catch(e){} }
   function fmtTs(ts){ try{ const d=new Date(ts); return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }catch(e){return ''} }
   function openSlog(){ let a=[]; try{a=JSON.parse(localStorage.getItem('cases_slog')||'[]')}catch(e){}
@@ -11093,7 +11093,7 @@ const Cases = (function(){
       <div class="cases-card">
         <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="cf_client"></div><div class="mo-field f3"><label>窓口</label><input id="cf_person"></div></div>
         <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="cf_project"></div></div>
-        <div class="mo-row pair"><div class="mo-field f7"><label>担当者</label><input id="cf_our_person" list="caseStaffList"></div><div class="mo-field f3"><label>ステータス</label><select id="cf_status"><option>見積中</option><option selected>受注</option><option>見送り</option></select></div></div>
+        <div class="mo-row pair"><div class="mo-field f7"><label>担当者</label><input id="cf_our_person" list="caseStaffList"></div><div class="mo-field f3"><label>状態</label><select id="cf_status"><option>見積中</option><option selected>受注</option><option>見送り</option></select></div></div>
         <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="cf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="cf_order_no"></div></div>
         <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="cf_case_amount" min="0" step="1"></div></div>
       </div>
