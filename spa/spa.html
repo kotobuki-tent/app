@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:17';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1537;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1538;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5810,7 +5810,7 @@ function moneySummary(){
       h+='<div style="display:flex;justify-content:space-between;padding:4px 0;color:var(--text)"><span>'+g.label+'（'+g.n+' 件）</span><span style="font-variant-numeric:tabular-nums">¥'+g.sum.toLocaleString()+'</span></div>';
     });
     if(!cnt)h='<div style="color:var(--text-faint)">金額が入っている案件はありません</div>';
-    h+='<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-weight:500;color:var(--text)"><span>合計（'+cnt+' 件／'+live.length+'案件中）</span><span style="font-variant-numeric:tabular-nums">¥'+total.toLocaleString()+'</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-weight:500;color:var(--text)"><span>合計（'+cnt+' 件／'+live.length+' 案件中）</span><span style="font-variant-numeric:tabular-nums">¥'+total.toLocaleString()+'</span></div>';
     if(quote.n)h+='<div style="display:flex;justify-content:space-between;padding-top:6px;color:var(--text-dim);font-size:13px"><span>見積中（'+quote.n+' 件・合計外）</span><span style="font-variant-numeric:tabular-nums">¥'+quote.sum.toLocaleString()+'</span></div>';
     el.innerHTML=h;
   });
@@ -6859,7 +6859,7 @@ const Proj = (function(){
     allForVh.forEach(d=>{const projVehDates={};[{vk:'vehicles_load_in',dk:'date_load_in'},{vk:'vehicles_setup',dk:'date_setup'},{vk:'vehicles_event',dk:'date_event'},{vk:'vehicles_teardown',dk:'date_teardown'},{vk:'vehicles_rental_out',dk:'date_rental_out'},{vk:'vehicles_rental_out',dk:'date_delivery'},{vk:'vehicles_rental_return',dk:'date_rental_return'}].forEach(p=>{if(!d[p.vk])return;const vehs=d[p.vk].split(',').map(s=>s.trim()).filter(Boolean);const dts=parseDates(d[p.dk]);vehs.forEach(v=>{if(!projVehDates[v])projVehDates[v]=new Set();dts.forEach(dt=>projVehDates[v].add(dateStr(dt)))})});Object.entries(projVehDates).forEach(([v,dates])=>{if(!usage[v])usage[v]={};dates.forEach(ds=>{usage[v][ds]=(usage[v][ds]||0)+1})})});
     let hasConflict=false;VEHICLES.forEach(v=>{Object.values(usage[v]).forEach(c=>{if(c>=2)hasConflict=true})});
     let hasV=false;VEHICLES.forEach(v=>{if(Object.keys(usage[v]).length)hasV=true});
-    if(hasV){h+='<div class="vehicle-summary"><h3>車両バッティング確認</h3><div class="vh-desc">同じ日に同じ車両を2件以上使う場合、赤く表示されます</div>';
+    if(hasV){h+='<div class="vehicle-summary"><h3>車両バッティング確認</h3><div class="vh-desc">同じ日に同じ車両を 2 件以上使う場合、赤く表示されます</div>';
       if(!hasConflict)h+='<div class="vh-no-conflict">✓ バッティングなし</div>';
       else{h+='<div class="gantt-wrap" style="margin-top:10px"><div class="gantt"><div class="gantt-header"><div class="gantt-label-hd" style="font-size:11px">車両</div><div class="gantt-dates">';
       h+=ganttDateHeaders(dates);
@@ -9408,7 +9408,7 @@ const Labor = (function(){
     const no=job.order_no||job.estimate_no;
     $('dmTitle').textContent=(no?'#'+no+' ':'')+dispName(job.client,job.project);
     $('dmSub').innerHTML=`<span class="st-badge st-${esc(job.status)}">${esc(job.status)}</span>${job.deadline?' 　納期 '+esc(job.deadline):''}`;
-    let h=`<div class="mb-total"><div class="tt-label">延べ工数</div><div class="tt-val">${fmtMin(job.total_minutes)}<small>${job.people_count||0}人が関与</small></div></div>`;
+    let h=`<div class="mb-total"><div class="tt-label">延べ工数</div><div class="tt-val">${fmtMin(job.total_minutes)}<small>${job.people_count||0} 人が関与</small></div></div>`;
     if(job.by_employee&&job.by_employee.length){
       h+='<div class="mb-list">';
       job.by_employee.forEach(e=>{h+=`<div class="mb-row"><span class="mb-name">${esc(e.name)}</span><span class="mb-mins">${fmtMin(e.minutes)}</span></div>`});
