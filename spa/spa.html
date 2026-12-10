@@ -3955,12 +3955,12 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
     <div class="date-phase-block setup-only"><label class="date-phase-label">搬入日</label><div class="date-list" id="xf_dates_load_in"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_load_in')">＋ 日付を追加</button></div>
     <div class="date-phase-block setup-only"><label class="date-phase-label">設営日</label><div class="date-list" id="xf_dates_setup"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_setup')">＋ 日付を追加</button></div>
-    <div class="date-phase-block setup-only"><label class="date-phase-label">本番</label><div class="date-list" id="xf_dates_event"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_event')">＋ 日付を追加</button></div>
+    <div class="date-phase-block setup-only"><label class="date-phase-label">本番日</label><div class="date-list" id="xf_dates_event"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_event')">＋ 日付を追加</button></div>
     <div class="date-phase-block setup-only"><label class="date-phase-label">撤去日</label><div class="date-list" id="xf_dates_teardown"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_teardown')">＋ 日付を追加</button></div>
     <div class="date-phase-block"><label class="date-phase-label">貸出日</label><div class="date-list" id="xf_dates_rental_out"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_out')">＋ 日付を追加</button></div>
     <div class="date-phase-block"><label class="date-phase-label">返却日</label><div class="date-list" id="xf_dates_rental_return"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_return')">＋ 日付を追加</button></div>
-    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">作業開始</label><div class="date-list" id="xf_dates_make_start"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_start')">＋ 日付を追加</button></div>
-    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">完成</label><div class="date-list" id="xf_dates_make_end"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_end')">＋ 日付を追加</button></div>
+    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">作業開始日</label><div class="date-list" id="xf_dates_make_start"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_start')">＋ 日付を追加</button></div>
+    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">完成日</label><div class="date-list" id="xf_dates_make_end"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_end')">＋ 日付を追加</button></div>
     </div>
     <div class="phase-hd not-make">レンタル品が倉庫にない期間 <span style="font-weight:400;font-size:11px;color:var(--text-faint)">空欄なら搬入日〜撤去日（レンタルは貸出日〜返却日）。積み込みや戻り検品で前後に伸びる時に入れる</span></div>
     <div class="mo-row pair not-make"><div class="mo-field"><label>出庫日</label><input type="date" id="xf_date_out"></div><div class="mo-field"><label>入庫日</label><input type="date" id="xf_date_in"></div></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:08';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1497;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1498;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11129,7 +11129,7 @@ const Cases = (function(){
           <div id="cf_jt_va"><div class="mo-row pair"><div class="mo-field f7"><label>会場名</label><input id="cf_venue"></div><div class="mo-field f3"><label>住所</label><input id="cf_address"></div></div></div>
           <div id="cf_jt_sekou">
             <div class="phase-hd">日程</div>
-            <div class="cf-grid2">${dateBlock('load_in','搬入日')}${dateBlock('setup','設営日')}${dateBlock('event','本番')}${dateBlock('teardown','撤去日')}</div>
+            <div class="cf-grid2">${dateBlock('load_in','搬入日')}${dateBlock('setup','設営日')}${dateBlock('event','本番日')}${dateBlock('teardown','撤去日')}</div>
             <div class="phase-hd hidden">人数（予定）</div><!-- 人数は使わないので非表示（09-14 iller） -->
             <div class="phase-grid hidden">
               <div class="mo-field"><label>搬入</label><input type="number" id="cf_p_load_in" min="0" placeholder="0"></div>
@@ -11150,7 +11150,7 @@ const Cases = (function(){
           </div>
           <div id="cf_jt_make" class="cf-hide">
             <div class="phase-hd">製作（鉄工所で切る・溶接する・削る）</div>
-            <div class="cf-grid2">${dateBlock('make_start','作業開始')}${dateBlock('make_end','完成')}</div>
+            <div class="cf-grid2">${dateBlock('make_start','作業開始日')}${dateBlock('make_end','完成日')}</div>
           </div>
           <div id="cf_jt_stock"><div class="phase-hd">レンタル品が倉庫にない期間 <span style="font-weight:400;font-size:11px;color:var(--text-faint)">空欄なら搬入日〜撤去日（レンタルは貸出日〜返却日）。積み込みや戻り検品で前後に伸びる時に入れる</span></div>
           <div class="mo-row pair"><div class="mo-field"><label>出庫日</label><input type="date" id="cf_date_out"></div><div class="mo-field"><label>入庫日</label><input type="date" id="cf_date_in"></div></div></div>
