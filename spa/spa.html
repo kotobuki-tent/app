@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:34';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1518;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1519;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6930,7 +6930,7 @@ const Proj = (function(){
         const dateRange=allDates.length?`${allDates[0].getMonth()+1}/${allDates[0].getDate()}〜${allDates[allDates.length-1].getMonth()+1}/${allDates[allDates.length-1].getDate()}`:'日程未定';
         h+=`<div class="prj-card" data-id="${d.id}" style="border-left-color:${sc[0]}">
           <div class="pc-top">
-            <div class="pc-name">${esc(dispName(d.client,d.project)||'(案件名なし)')}</div>
+            <div class="pc-name">${esc(dispName(d.client,d.project)||'（案件名なし）')}</div>
             <span class="pc-status" style="color:${sc[0]};background:${sc[1]}">${esc(d.status)}</span>${QuoteAge.forChild(d)}
           </div>
           <div class="pc-meta">
@@ -9385,7 +9385,7 @@ const Labor = (function(){
       const no=j.order_no||j.estimate_no||'';
       h+=`<div class="job-card" onclick="Labor.showDetail('${esc(j.id)}')">
         <div class="jc-top">
-          <div class="jc-name">${esc(dispName(j.client,j.project)||'(案件名なし)')}</div>
+          <div class="jc-name">${esc(dispName(j.client,j.project)||'（案件名なし）')}</div>
           <span class="st-badge st-${esc(j.status)}">${esc(j.status)}</span>
         </div>
         <div class="jc-meta">
@@ -9483,7 +9483,7 @@ const Daily = (function(){
   // 記録の案件名も「得意先／案件名」で見せる（一覧と同じ dispName）。得意先は案件の一覧から、もう一覧に無い物（出荷済・終了）は GAS が返す past から引く。記録の project_name は触らない（2026-11-24 iller「みんなの日報の方もだぞ」、GAS v155）
   let pastClients={};
   function entryName(e){
-    const n=e.project_name||'';if(!n)return '(案件不明)';
+    const n=e.project_name||'';if(!n)return '（案件不明）';
     const t=e.project_type,list=t==='production'?prodProjects:t==='project'?projProjects:t==='sales'?salesProjects:null;if(!list)return n;
     const p=list.find(x=>String(x.id)===String(e.project_id));
     return dispName(p?p.client:((pastClients[t]||{})[String(e.project_id)]||''),n);
@@ -10641,7 +10641,7 @@ const Cases = (function(){
         ? `<button class="todo-btn arch" onclick="Cases.archive('${id}')">アーカイブへ</button>`
         : chase;
       h+=`<div class="todo-card">
-        <div class="todo-name" onclick="Cases.openEdit('${id}')">${esc(c.name||'(無題)')}</div>
+        <div class="todo-name" onclick="Cases.openEdit('${id}')">${esc(c.name||'（無題）')}</div>
         <div class="todo-meta">${esc(c.client||'')}${c.order_no?' ・ '+esc(c.order_no):''}</div>
         <div class="todo-chips">${chips}</div>
         <div class="todo-flags">${fb}</div>
@@ -10683,7 +10683,7 @@ const Cases = (function(){
     let h=`<div class="cal-undated"><div class="cal-und-hd" onclick="Cases.toggleUnd()"><span class="cal-und-caret">${_undOpen?'▼':'▶'}</span> 日程未定 <b>${und.length} 件</b></div>`;
     if(_undOpen){ h+='<div class="cal-und-list">';
       und.forEach(c=>{
-        h+=`<button class="cal-und-card" onclick="Cases.openEdit('${esc(c.id)}')">${deptBadges(c.id)}<span class="cal-und-name">${esc(c.name||'(無題)')}</span><span class="cal-und-st">${esc(c.status||'')}</span></button>`; });
+        h+=`<button class="cal-und-card" onclick="Cases.openEdit('${esc(c.id)}')">${deptBadges(c.id)}<span class="cal-und-name">${esc(c.name||'（無題）')}</span><span class="cal-und-st">${esc(c.status||'')}</span></button>`; });
       h+='</div>'; }
     return h+'</div>';
   }
@@ -10711,7 +10711,7 @@ const Cases = (function(){
     dates.forEach(d=>{ const wd=d.getDay(), dn=d.getDate(), hol=JP_HOL[dateStr(d)]; h+=`<div class="cal-dhd${calCls(d)}"><b>${dn===1?(d.getMonth()+1)+'/1':dn}</b><i>${hol?esc(hol):wlbl[wd]}</i></div>`; });
     if(!rows.length){ h+='<div class="cal-empty" style="grid-column:1/-1">この期間に動く案件はありません</div>'; }
     rows.forEach(r=>{ const id=esc(r.c.id);
-      h+=`<div class="cal-rlabel" onclick="Cases.openEdit('${id}')">${deptBadges(r.c.id)}<span class="cal-rname">${esc(r.c.name||'(無題)')}</span></div>`;
+      h+=`<div class="cal-rlabel" onclick="Cases.openEdit('${id}')">${deptBadges(r.c.id)}<span class="cal-rname">${esc(r.c.name||'（無題）')}</span></div>`;
       dates.forEach(d=>{ const ds=dateStr(d); const isT=ds===dateStr(today); const evs=r.evs.filter(e=>dateStr(e.date)===ds);
         h+=`<div class="cal-cell${calCls(d)}" onclick="Cases.openEdit('${id}')">`;
         evs.forEach(e=>{ h+=`<span class="cal-ev${e.tentative?' tentative':''}" style="background:${tint(e.c)};color:${ink(e.c)}">${e.t}</span>`; });   // 10/29 薄い地＋色文字（iller「この death な色」）
@@ -11043,7 +11043,7 @@ const Cases = (function(){
     $('ce_estimate_no').value=c.estimate_no||''; $('ce_order_no').value=c.order_no||''; Norm.setSel($('ce_status'),c.status||'受注'); renderCancel(c); $('ce_qa').innerHTML=QuoteAge.forCase(c); $('ce_note').value=c.note||''; $('ce_target_date').value=String(c.target_date||'').slice(0,10); $('ce_amount').value=(c.amount===''||c.amount==null)?'':c.amount;
     const kids=_children[String(id)]||[];
     $('ce_children').innerHTML = kids.length
-      ? kids.map(k=>`<button type="button" class="ce-child" onclick="Cases.jumpChild('${k.dept}','${esc(String(k.id))}')"><span class="ce-cdept ce-${k.dept}">${DEPT[k.dept]?DEPT[k.dept].n:k.dept}</span><span class="ce-cname">${esc(k.project||'(無題)')}</span><span class="ce-cst">${esc(k.status||'')}</span><span class="ce-cgo">開く →</span></button>`).join('')
+      ? kids.map(k=>`<button type="button" class="ce-child" onclick="Cases.jumpChild('${k.dept}','${esc(String(k.id))}')"><span class="ce-cdept ce-${k.dept}">${DEPT[k.dept]?DEPT[k.dept].n:k.dept}</span><span class="ce-cname">${esc(k.project||'（無題）')}</span><span class="ce-cst">${esc(k.status||'')}</span><span class="ce-cgo">開く →</span></button>`).join('')
       : '<div class="ce-nochild">紐付く明細はありません</div>';
     const present=caseDepts(id);
     const addable=DEPTS.filter(d=>!present[d.k]);
