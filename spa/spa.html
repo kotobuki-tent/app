@@ -3802,7 +3802,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2 id="prodMoTitle"><span id="prodMoTitleText">案件登録</span><button class="del-link hidden" id="pfDel" onclick="Prod.delProd($('pf_id').value)">削除</button></h2>
     <input type="hidden" id="pf_id">
     <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="pf_client"></div><div class="mo-field f3"><label>窓口</label><input id="pf_person"></div></div>
-    <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="pf_project"></div></div>
+    <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="pf_project"></div></div>
     <div class="mo-row full"><div class="mo-field"><label>担当者</label><input id="pf_our_person"></div></div>
     <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="pf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="pf_order_no"></div></div>
     <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="pf_amount" min="0" step="1"></div></div>
@@ -3940,7 +3940,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2 id="projMoTitle"><span id="projMoTitleText">案件登録</span><button class="del-link hidden" id="xfDel" onclick="Proj.delProj($('xf_id').value)">削除</button></h2>
     <input type="hidden" id="xf_id">
     <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="xf_client"></div><div class="mo-field f3"><label>窓口</label><input id="xf_person"></div></div>
-    <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="xf_project"></div></div>
+    <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="xf_project"></div></div>
     <div class="type-toggle">
       <input type="checkbox" class="sw" id="xf_is_rental" onclick="Proj.toggleProjType()">
       <label>レンタル</label>
@@ -4089,10 +4089,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <h3 id="itemMoTitle">商品登録</h3>
       <input type="hidden" id="xf_item_id">
       <div class="mo-row">
-        <div class="mo-field"><label>カテゴリ *</label><select id="xf_item_cat"><option value="">選択</option></select></div>
+        <div class="mo-field"><label>カテゴリ</label><select id="xf_item_cat"><option value="">選択</option></select></div>
         <div class="mo-field"><label>新規カテゴリ（上にない場合）</label><input id="xf_item_newcat"></div>
       </div>
-      <div class="mo-row full"><div class="mo-field"><label>商品名 *</label><input id="xf_item_name"></div></div>
+      <div class="mo-row full"><div class="mo-field"><label>商品名</label><input id="xf_item_name"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>保有数</label><input id="xf_item_qty" type="number" min="0" value="0"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>備考</label><textarea id="xf_item_notes"></textarea></div></div>
       <div class="mo-foot">
@@ -4108,16 +4108,16 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <h3 id="rentalMoTitle">貸出／予約登録</h3>
       <input type="hidden" id="xf_r_id">
       <div class="mo-row">
-        <div class="mo-field"><label>カテゴリ *</label><select id="xf_r_cat" onchange="Inv.populateItemSelect()"><option value="">選択</option></select></div>
-        <div class="mo-field"><label>商品名 *</label><select id="xf_r_item"><option value="">先にカテゴリを選択</option></select></div>
+        <div class="mo-field"><label>カテゴリ</label><select id="xf_r_cat" onchange="Inv.populateItemSelect()"><option value="">選択</option></select></div>
+        <div class="mo-field"><label>商品名</label><select id="xf_r_item"><option value="">先にカテゴリを選択</option></select></div>
       </div>
       <div class="mo-row">
-        <div class="mo-field"><label>数量 *</label><input id="xf_r_qty" type="number" min="1" value="1"></div>
+        <div class="mo-field"><label>数量</label><input id="xf_r_qty" type="number" min="1" value="1"></div>
         <div class="mo-field"><label>状態</label><select id="xf_r_status"><option>予約</option><option>貸出中</option><option>返却済</option><option>メンテ中</option><option>廃棄予定</option></select></div>
       </div>
       <div class="mo-row">
-        <div class="mo-field"><label>開始日 *</label><input id="xf_r_start" type="date"></div>
-        <div class="mo-field"><label>終了日 *</label><input id="xf_r_end" type="date"></div>
+        <div class="mo-field"><label>開始日</label><input id="xf_r_start" type="date"></div>
+        <div class="mo-field"><label>終了日</label><input id="xf_r_end" type="date"></div>
       </div>
       <div class="mo-row full"><div class="mo-field">
         <label>案件／得意先</label>
@@ -4201,7 +4201,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2 id="vMoTitle"><span id="vMoTitleText">車両登録</span><button class="del-link hidden" id="vfDel" onclick="Veh.delVehicle($('vf_id').value)">削除</button></h2>
     <input type="hidden" id="vf_id">
     <div class="mo-row">
-      <div class="mo-field"><label id="vf_name_lbl">車種 *</label><input id="vf_name"></div>
+      <div class="mo-field"><label id="vf_name_lbl">車種</label><input id="vf_name"></div>
       <div class="mo-field veh-only"><label>名称</label><input id="vf_type"></div>
     </div>
     <div class="mo-row full">
@@ -4316,7 +4316,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div class="mo-field f7"><label>得意先</label><input id="f_client" list="salesCustomerList"></div>
         <div class="mo-field f3"><label>窓口</label><input id="f_person"></div>
       </div>
-      <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="f_project"></div></div>
+      <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="f_project"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>担当者</label><input id="f_our_person"></div></div>
       <div class="mo-row pair">
         <div class="mo-field"><label>見積番号</label><input id="f_estimate_no"></div>
@@ -4327,7 +4327,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="f_amount" min="0" step="1"></div>
       </div>
       <div class="mo-row">
-        <div class="mo-field"><label>受付日 *</label><input type="date" id="f_created_at"></div>
+        <div class="mo-field"><label>受付日</label><input type="date" id="f_created_at"></div>
         <div class="mo-field"><label>納期</label><input type="date" id="f_deadline"></div>
       </div>
       <div class="mo-row full">
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1532;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1533;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -8255,7 +8255,7 @@ const Veh = (function(){
   const isPerson=v=>String(v.kind||'')==='person';   // 人が持っているカード（vehicles シート kind=person。点呼の車両一覧からは GAS 側で除外）
   const CHIP_ORDER=['card_etc','card_ams','card_nbiz'];   // 一覧のカード内の並び（iller 2026-11-30 ETC・AMS・Nbiz の順）
   const cardChips=v=>`<div class="v-cards">`+CHIP_ORDER.map(k=>v[k]?`<span class="v-cardno"><b>${CARD_LABEL[k].replace('カード','')}</b>${esc(String(v[k]))}</span>`:`<span class="v-cardno none"><b>${CARD_LABEL[k].replace('カード','')}</b>なし</span>`).join('')+`</div>`;
-  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'氏名 *':'車種 *';$('vMoTitleText').textContent=($('vf_id').value?'編集':'登録')+($('vf_person').checked?'（人のカード）':'')}
+  function togglePerson(){$('vMoBg').classList.toggle('is-person',$('vf_person').checked);$('vf_name_lbl').textContent=$('vf_person').checked?'氏名':'車種';$('vMoTitleText').textContent=($('vf_id').value?'編集':'登録')+($('vf_person').checked?'（人のカード）':'')}
   const VLOG_KEY='vehicle_status_snapshot';
   const VLOG_LIST_KEY='vehicle_status_log';
   const VLOG_UNREAD_KEY='vehicle_status_unread';
@@ -11098,7 +11098,7 @@ const Cases = (function(){
     $('casesPane').innerHTML=`
       <div class="cases-card">
         <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="cf_client"></div><div class="mo-field f3"><label>窓口</label><input id="cf_person"></div></div>
-        <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="cf_project"></div></div>
+        <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="cf_project"></div></div>
         <div class="mo-row pair"><div class="mo-field f7"><label>担当者</label><input id="cf_our_person" list="caseStaffList"></div><div class="mo-field f3"><label>状態</label><select id="cf_status"><option>見積中</option><option selected>受注</option><option>見送り</option></select></div></div>
         <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="cf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="cf_order_no"></div></div>
         <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="cf_case_amount" min="0" step="1"></div></div>
