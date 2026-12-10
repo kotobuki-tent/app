@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:14';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1503;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:26';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1504;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11405,7 +11405,7 @@ const Po = (function(){
     if(_tab==='doc'){
       const sum=doc.reduce((s,p)=>s+total(p),0);
       h+=`<div class="po-panel"><div class="po-panel-hd"><b>発注書</b><span class="ct-sub">${doc.length} 件　合計 ${yen(sum)}</span><button type="button" class="act-btn" onclick="Po.reload()">更新</button></div>`;
-      h+=doc.length?`<div class="po-tblwrap"><table class="po-tbl"><thead><tr><th>仕入先・件名</th><th>記入者</th><th>発注者</th><th>明細</th><th class="num">合計（税抜）</th><th></th></tr></thead><tbody>${doc.map(docRow).join('')}</tbody></table></div>`:'<div class="po-empty">発注書はありません</div>';
+      h+=doc.length?`<div class="po-tblwrap"><table class="po-tbl"><thead><tr><th>仕入先・案件</th><th>記入者</th><th>発注者</th><th>明細</th><th class="num">合計（税抜）</th><th></th></tr></thead><tbody>${doc.map(docRow).join('')}</tbody></table></div>`:'<div class="po-empty">発注書はありません</div>';
       h+='</div>'; el.innerHTML=h; search(_q); return;
     }
     h+=`<div class="po-panel"><div class="po-panel-hd"><b>依頼</b><span class="ct-sub">${req.length} 件</span><button type="button" class="act-btn" onclick="Po.reload()">更新</button></div>`;
