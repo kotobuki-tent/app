@@ -1075,9 +1075,9 @@ html.in-woff #v_gantt .gt .hd{top:0}
   #adminView td:nth-of-type(4)::before{content:'全長（mm）'}
   #adminView td:nth-of-type(5)::before{content:'全幅（mm）'}
   #adminView td:nth-of-type(6)::before{content:'全高（mm）'}
-  #adminView td:nth-of-type(7)::before{content:'車検満了'}
-  #adminView td:nth-of-type(8)::before{content:'自賠責満了'}
-  #adminView td:nth-of-type(9)::before{content:'任意保険満了'}
+  #adminView td:nth-of-type(7)::before{content:'車検満了日'}
+  #adminView td:nth-of-type(8)::before{content:'自賠責満了日'}
+  #adminView td:nth-of-type(9)::before{content:'任意保険満了日'}
   #adminView .tbl-person td:nth-of-type(n+2)::before{content:attr(data-label)}
   #adminView td:nth-of-type(10)::before{content:'操作'}
   #adminView td:empty{display:none}
@@ -4820,25 +4820,25 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="wb-mrow"><span class="wb-mlab">対象</span><span id="wbmPerson" class="wb-mperson"></span></div>
     <div class="wb-mrow"><span class="wb-mlab">期間</span><input type="date" id="wbmFrom" class="wb-date"><span class="wb-mto">〜</span><input type="date" id="wbmTo" class="wb-date"></div>
     <div class="wb-mrow col"><span class="wb-mlab">分類</span><div id="wbmCats" class="wb-cats"></div></div>
-    <div class="wb-mrow col"><span class="wb-mlab">見出し（板に表示）<b class="wb-req">*</b></span><input type="text" id="wbmHead" class="wb-head"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">見出し（板に表示）</span><input type="text" id="wbmHead" class="wb-head"></div>
     <div class="wb-mrow col"><span class="wb-mlab">メモ（詳細・タップで表示）</span><textarea id="wbmText" class="wb-ta" rows="4"></textarea></div>
     <div class="wb-macts"><button class="wb-del" id="wbmDel" onclick="Wb.delNote()">削除</button><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeModal()">閉じる</button><button class="wb-save" onclick="Wb.saveNote()">保存</button></div>
   </div>
 </div>
 <div id="wbPickModal" class="wb-modal hidden">
   <div class="wb-mcard">
-    <div class="wb-mhead"><span>氏名を追加</span><button class="wb-mx" onclick="Wb.closePick()">✕</button></div>
+    <div class="wb-mhead"><span>氏名登録</span><button class="wb-mx" onclick="Wb.closePick()">✕</button></div>
     <div class="wb-mrow col"><span class="wb-mlab">従業員から選択（追加後、氏名タップで表記を短くできます）</span><div id="wbPickList" class="wb-picklist"></div></div>
     <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closePick()">閉じる</button></div>
   </div>
 </div>
 <div id="wbNewModal" class="wb-modal hidden">
   <div class="wb-mcard">
-    <div class="wb-mhead"><span>新規登録</span><button class="wb-mx" onclick="Wb.closeNew()">✕</button></div>
+    <div class="wb-mhead"><span>メモ登録</span><button class="wb-mx" onclick="Wb.closeNew()">✕</button></div>
     <div class="wb-mrow col"><span class="wb-mlab">対象（複数選択可・一覧に無い人は自動で追加）</span><div id="wbnNames" class="wb-picklist"></div></div>
     <div class="wb-mrow"><span class="wb-mlab">期間</span><input type="date" id="wbnFrom" class="wb-date"><span class="wb-mto">〜</span><input type="date" id="wbnTo" class="wb-date"></div>
     <div class="wb-mrow col"><span class="wb-mlab">分類</span><div id="wbnCats" class="wb-cats"></div></div>
-    <div class="wb-mrow col"><span class="wb-mlab">見出し（案件・板に表示）<b class="wb-req">*</b></span><input type="text" id="wbnHead" class="wb-head"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">見出し（案件・板に表示）</span><input type="text" id="wbnHead" class="wb-head"></div>
     <div class="wb-mrow col"><span class="wb-mlab">メモ（詳細・タップで表示）</span><textarea id="wbnText" class="wb-ta" rows="3"></textarea></div>
     <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeNew()">閉じる</button><button class="wb-save" onclick="Wb.saveNew()">保存</button></div>
   </div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:54';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1542;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:56';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1543;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7319,7 +7319,7 @@ const Proj = (function(){
       fireAndForget({dept:'inventory',action:'save_rental',...rental});
     }
     _busyRental=true;
-    toast(items.length+' 件登録しました'+(initSt!=='予約'?'（'+initSt+'）':''));
+    toast(items.length+' 件を保存しました'+(initSt!=='予約'?'（'+initSt+'）':''));
     if(pfx){_setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});const w=$('rentalAddRows'+pfx);if(w)w.innerHTML='';const sw=$('rentalSaveBtnWrap'+pfx);if(sw)sw.classList.add('hidden');refreshRentalPanels(pfx)}
     else{const d=projData.find(x=>x.project===projectName);
     if(d)viewProj(d.id);}
@@ -8511,7 +8511,7 @@ const Veh = (function(){
     // 人のカード（2026-11-05、iller「人のカードって編集できないんだっけ」）：札を押すと表が人のカードに切り替わる＝行クリックで編集
     const cols=adminPersons
       ?[{key:'name',label:'氏名'}].concat(CHIP_ORDER.map(k=>({key:k,label:CARD_LABEL[k]}))).concat([{key:'notes',label:'備考'}])
-      :[{key:'name',label:'車種'},{key:'plate',label:'ナンバー'},{key:'type',label:'名称'},{key:'length',label:'全長'},{key:'width',label:'全幅'},{key:'height',label:'全高'},{key:'shaken_date',label:'車検満了'},{key:'jibaiseki_date',label:'自賠責満了'},{key:'hoken_date',label:'任意保険満了'}];
+      :[{key:'name',label:'車種'},{key:'plate',label:'ナンバー'},{key:'type',label:'名称'},{key:'length',label:'全長'},{key:'width',label:'全幅'},{key:'height',label:'全高'},{key:'shaken_date',label:'車検満了日'},{key:'jibaiseki_date',label:'自賠責満了日'},{key:'hoken_date',label:'任意保険満了日'}];
     let h=`<div class="fv-sum"><div class="fv-si${adminPersons?'':' on'}" data-adm="veh"><div class="n">${vehs.length}</div><div class="l">全車両</div></div><div class="fv-si${adminPersons?' on':''}" data-adm="person"><div class="n">${persons.length}</div><div class="l">人のカード</div></div><button class="av-add" style="margin-left:auto" onclick="Veh.openVMo()">＋ 新規登録</button></div>`;
     h+=`<div class="tbl-wrap"><table${adminPersons?' class="tbl-person"':''}><thead><tr>`;
     cols.forEach(c=>{const a=adminSort.col===c.key?(adminSort.asc?'▲':'▼'):'';h+=`<th data-col="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
@@ -11002,7 +11002,7 @@ const Cases = (function(){
       h+=`<div class="ce-hours"><span class="k">労務費</span><span class="t">${fmt(labor)}</span><span class="by">${_hours.total?hm(_hours.total)+'　'+by:'日報に記録なし'}</span></div>`;
       const c=_find(_editId); const sales=Number((c&&(c.amount||c.case_amount))||0); const cost=total+labor; const gp=sales-cost;
       h+=`<div class="ce-sum"><span class="k">原価</span><span class="t">${fmt(cost)}</span><span class="by">材料・外注・経費 ${fmt(total)} ＋ 労務費 ${fmt(labor)}</span></div>`;
-      h+=`<div class="ce-sum${sales?(gp<0?' bad':''):''}"><span class="k">粗利</span><span class="t">${sales?fmt(gp):'—'}</span><span class="by">${sales?('売上 '+fmt(sales)+'　粗利率 '+Math.round(gp/sales*100)+'%'):'金額が入っていません'}</span></div>`; }
+      h+=`<div class="ce-sum${sales?(gp<0?' bad':''):''}"><span class="k">粗利</span><span class="t">${sales?fmt(gp):'—'}</span><span class="by">${sales?('売上 '+fmt(sales)+'　粗利率 '+Math.round(gp/sales*100)+'%'):'金額なし'}</span></div>`; }
     el.innerHTML=h;
   }
   function addCost(){ if(_costBusy||!_editId)return; const amount=Number($('cc_amount').value); const vendor=$('cc_vendor').value.trim(), item=$('cc_item').value.trim(), kind=$('cc_kind').value, date=$('cc_date').value||dateStr(new Date());
