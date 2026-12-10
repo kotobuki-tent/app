@@ -3805,7 +3805,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="mo-row full"><div class="mo-field"><label>案件名 *</label><input id="pf_project"></div></div>
     <div class="mo-row full"><div class="mo-field"><label>担当者</label><input id="pf_our_person"></div></div>
     <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="pf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="pf_order_no"></div></div>
-    <div class="mo-row full"><div class="mo-field"><label>金額（円）</label><input type="number" id="pf_amount" min="0" step="1"></div></div>
+    <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="pf_amount" min="0" step="1"></div></div>
     <div class="mo-row">
       <div class="mo-field"><label>作業場所</label><select id="pf_section"><option>未定</option><option>2F工場</option><option>1F工場</option><option>出力関係</option><option>外注</option><option>その他</option></select></div>
       <div class="mo-field"><label>状態</label><select id="pf_status"><option>受注</option><option>製作中</option><option>完成</option><option>出荷済</option></select></div>
@@ -3949,7 +3949,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="mo-row full"><div class="mo-field"><label>担当者</label><input id="xf_our_person"></div></div>
     <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="xf_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="xf_order_no"></div></div>
     <div class="mo-row"><div class="mo-field not-make"><label>会場名</label><input id="xf_venue"></div><div class="mo-field"><label>状態</label><select id="xf_status"><option>受注</option><option>進行中</option><option>終了</option></select></div></div>
-    <div class="mo-row full"><div class="mo-field"><label>金額（円）</label><input type="number" id="xf_amount" min="0" step="1"></div></div>
+    <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="xf_amount" min="0" step="1"></div></div>
     <div class="mo-row full not-make"><div class="mo-field"><label>住所</label><input id="xf_address"></div></div>
     <div class="phase-hd">日程</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
@@ -4324,7 +4324,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div>
       <div class="mo-row">
         <div class="mo-field"><label>仕入先</label><input id="f_supplier" list="salesSupplierList"></div>
-        <div class="mo-field"><label>金額（円）</label><input type="number" id="f_amount" min="0" step="1"></div>
+        <div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="f_amount" min="0" step="1"></div>
       </div>
       <div class="mo-row">
         <div class="mo-field"><label>受付日 *</label><input type="date" id="f_created_at"></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:07';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1496;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:08';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1497;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
