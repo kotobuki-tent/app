@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1539;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1540;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -8190,7 +8190,7 @@ const Inv = (function(){
       cats.forEach(c=>{ch+=`<div class="fv-si${ganttCat===c?' on':''}" data-f="${esc(c)}" onclick="Inv.setGanttCat('${esc(c)}')"><div class="n">${cnt[c]||0}</div><div class="l">${esc(c)}</div></div>`});
       chipEl.innerHTML=ch}
     const grid='repeat('+N+',1fr)';
-    let h=`<div class="gt"><div class="hd name"><b>品目</b><span class="tot">保有</span></div><div class="hd tl"><div class="days" style="grid-template-columns:${grid}">`+days.map(d=>{const s=gtYmd(d);return `<div class="${gtCls(d,t)}" title="${GT_HOL[s]||''} クリックでこの日の残を全品に表示" onclick="Inv.ganttPick('${s}')"><span class="dm">${d.getDate()===1?(d.getMonth()+1)+'/1':d.getDate()}</span><span class="dw">${GT_HOL[s]||dow[d.getDay()]}</span></div>`}).join('')+'</div></div>';
+    let h=`<div class="gt"><div class="hd name"><b>商品名</b><span class="tot">保有数</span></div><div class="hd tl"><div class="days" style="grid-template-columns:${grid}">`+days.map(d=>{const s=gtYmd(d);return `<div class="${gtCls(d,t)}" title="${GT_HOL[s]||''} クリックでこの日の残を全品に表示" onclick="Inv.ganttPick('${s}')"><span class="dm">${d.getDate()===1?(d.getMonth()+1)+'/1':d.getDate()}</span><span class="dw">${GT_HOL[s]||dow[d.getDay()]}</span></div>`}).join('')+'</div></div>';
     let last='',shown=0;
     const sorted=items.slice().sort((a,b)=>{const ia=CAT_PRIORITY.indexOf(a.category),ib=CAT_PRIORITY.indexOf(b.category);const ra=ia<0?CAT_PRIORITY.length:ia,rb=ib<0?CAT_PRIORITY.length:ib;if(ra!==rb)return ra-rb;const c=String(a.category).localeCompare(String(b.category),'ja');if(c)return c;return String(a.item_name).localeCompare(String(b.item_name),'ja')});
     sorted.filter(i=>!ganttCat||i.category===ganttCat).forEach(it=>{
@@ -9977,7 +9977,7 @@ const Ot = (function(){
     let html=`<div class="overview-grid" style="--cols:${cols}"><div class="ov-header"><div class="ov-cell"></div>`;
     dates.forEach(d=>{const ds=fmtDate(d);const isToday=ds===today;const dow=d.getDay();const isHoliday=isHolidayOrWeekend(ds,dow);const colCls=isToday?'today-col':isHoliday?'holiday-col':'';html+=`<div class="ov-cell ${colCls}">${d.getMonth()+1}/${d.getDate()}<br>${DAY_NAMES[dow]}</div>`});
     html+='</div>';
-    if(staffList.length===0){html+='<div class="loading">従業員が登録されていません</div>'}
+    if(staffList.length===0){html+='<div class="loading">従業員はいません</div>'}
     else{
       staffList.forEach(s=>{
         const name=s.name;html+='<div class="ov-row">';
@@ -10955,7 +10955,7 @@ const Cases = (function(){
     let msg='この案件を削除しますか？';
     if(kids.length){
       const lines=kids.map(k=>`・[${L[k.dept]||k.dept}] ${String(k.project||'').trim()}（${k.status||''}）`).join('\n');
-      msg=`この案件を削除しますか？\n紐づく明細 ${kids.length} 件も一緒に削除されます（取り消せません）：\n\n${lines}`;
+      msg=`この案件を削除しますか？\n紐付く明細 ${kids.length} 件も一緒に削除されます（取り消せません）：\n\n${lines}`;
     }
     if(!confirm(msg))return;
     _cases=_cases.filter(c=>String(c.id)!==String(id));
@@ -11025,7 +11025,7 @@ const Cases = (function(){
   function renderCancel(c){ const el=$('ce_cancel'); if(!el||!c)return;
     if(c.cancel){ el.innerHTML='<span class="lbl">中止（キャンセル料'+esc(c.cancel)+'）</span><button type="button" onclick="Cases.uncancel()">中止を取り消す</button>'; return; }
     el.innerHTML=_cancelAsk
-      ? '<button type="button" class="go" onclick="Cases.cancel(\'なし\')">キャンセル料なし</button><button type="button" class="go" onclick="Cases.cancel(\'あり\')">キャンセル料あり</button><button type="button" onclick="Cases.cancelAsk(false)">やめる</button>'
+      ? '<button type="button" class="go" onclick="Cases.cancel(\'なし\')">キャンセル料なし</button><button type="button" class="go" onclick="Cases.cancel(\'あり\')">キャンセル料あり</button><button type="button" onclick="Cases.cancelAsk(false)">閉じる</button>'
       : '<button type="button" class="go" onclick="Cases.cancelAsk(true)">中止にする</button>'; }
   function cancelAsk(on){ _cancelAsk=!!on; renderCancel(_find(_editId)); }
   function applyCancel(kind){ const c=_find(_editId); if(!c||_cancelBusy)return null;
