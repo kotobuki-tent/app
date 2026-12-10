@@ -3788,7 +3788,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div id="prodMat" class="admin-view hidden">
       <div class="fab-bar">
         <input class="fab-search" id="mmSearch" placeholder="品名で検索" oninput="Prod.mmSearch(this.value)">
-        <div class="fab-acts"><button class="btn" onclick="Prod.mmEdit('')">品を足す</button></div>
+        <div class="fab-acts"><button class="btn" onclick="Prod.mmEdit('')">＋ 新規登録</button></div>
       </div>
       <div class="fab-bar"><div class="mm-chips" id="mmChips"></div></div>
       <div class="fab-list" id="mmList"></div>
@@ -3830,7 +3830,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div id="matList"></div>
     </div>
     <div class="files-section" id="filesSection">
-      <div class="files-hd"><span>製作図</span><button class="files-add-btn" onclick="Prod.openFilePicker()">+ ファイルを追加</button></div>
+      <div class="files-hd"><span>製作図</span><button class="files-add-btn" onclick="Prod.openFilePicker()">＋ ファイルを追加</button></div>
       <div id="linkedFiles"></div>
     </div>
     <div class="mo-foot"><button class="cancel" onclick="$('prodViewBg').classList.remove('show')">閉じる</button></div>
@@ -3953,14 +3953,14 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="mo-row full not-make"><div class="mo-field"><label>住所</label><input id="xf_address"></div></div>
     <div class="phase-hd">日程</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
-    <div class="date-phase-block setup-only"><label class="date-phase-label">搬入日</label><div class="date-list" id="xf_dates_load_in"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_load_in')">＋ 日付追加</button></div>
-    <div class="date-phase-block setup-only"><label class="date-phase-label">設営日</label><div class="date-list" id="xf_dates_setup"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_setup')">＋ 日付追加</button></div>
-    <div class="date-phase-block setup-only"><label class="date-phase-label">本番</label><div class="date-list" id="xf_dates_event"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_event')">＋ 日付追加</button></div>
-    <div class="date-phase-block setup-only"><label class="date-phase-label">撤去日</label><div class="date-list" id="xf_dates_teardown"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_teardown')">＋ 日付追加</button></div>
-    <div class="date-phase-block"><label class="date-phase-label">貸出日</label><div class="date-list" id="xf_dates_rental_out"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_out')">＋ 日付追加</button></div>
-    <div class="date-phase-block"><label class="date-phase-label">返却日</label><div class="date-list" id="xf_dates_rental_return"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_return')">＋ 日付追加</button></div>
-    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">作業開始</label><div class="date-list" id="xf_dates_make_start"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_start')">＋ 日付追加</button></div>
-    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">完成</label><div class="date-list" id="xf_dates_make_end"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_end')">＋ 日付追加</button></div>
+    <div class="date-phase-block setup-only"><label class="date-phase-label">搬入日</label><div class="date-list" id="xf_dates_load_in"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_load_in')">＋ 日付を追加</button></div>
+    <div class="date-phase-block setup-only"><label class="date-phase-label">設営日</label><div class="date-list" id="xf_dates_setup"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_setup')">＋ 日付を追加</button></div>
+    <div class="date-phase-block setup-only"><label class="date-phase-label">本番</label><div class="date-list" id="xf_dates_event"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_event')">＋ 日付を追加</button></div>
+    <div class="date-phase-block setup-only"><label class="date-phase-label">撤去日</label><div class="date-list" id="xf_dates_teardown"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_teardown')">＋ 日付を追加</button></div>
+    <div class="date-phase-block"><label class="date-phase-label">貸出日</label><div class="date-list" id="xf_dates_rental_out"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_out')">＋ 日付を追加</button></div>
+    <div class="date-phase-block"><label class="date-phase-label">返却日</label><div class="date-list" id="xf_dates_rental_return"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_rental_return')">＋ 日付を追加</button></div>
+    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">作業開始</label><div class="date-list" id="xf_dates_make_start"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_start')">＋ 日付を追加</button></div>
+    <div class="date-phase-block make-only rental-disabled"><label class="date-phase-label">完成</label><div class="date-list" id="xf_dates_make_end"></div><button type="button" class="date-add-btn" onclick="Proj.addDateInput('xf_dates_make_end')">＋ 日付を追加</button></div>
     </div>
     <div class="phase-hd not-make">レンタル品が倉庫にない期間 <span style="font-weight:400;font-size:11px;color:var(--text-faint)">空欄なら搬入日〜撤去日（レンタルは貸出日〜返却日）。積み込みや戻り検品で前後に伸びる時に入れる</span></div>
     <div class="mo-row pair not-make"><div class="mo-field"><label>出庫日</label><input type="date" id="xf_date_out"></div><div class="mo-field"><label>入庫日</label><input type="date" id="xf_date_in"></div></div>
@@ -4027,7 +4027,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div id="v_items" class="hidden">
       <div class="fv-sum">
         <span id="itemChips" style="display:contents"></span>
-        <button class="av-add" onclick="Inv.openItemMo()" style="margin-left:auto">＋ 商品追加</button>
+        <button class="av-add" onclick="Inv.openItemMo()" style="margin-left:auto">＋ 商品登録</button>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -4086,7 +4086,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <!-- 商品モーダル -->
   <div class="mo-bg" id="itemMoBg">
     <div class="mo">
-      <h3 id="itemMoTitle">商品追加</h3>
+      <h3 id="itemMoTitle">商品登録</h3>
       <input type="hidden" id="xf_item_id">
       <div class="mo-row">
         <div class="mo-field"><label>カテゴリ *</label><select id="xf_item_cat"><option value="">選択してください</option></select></div>
@@ -4255,7 +4255,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <h2 id="vViewTitle">車両詳細</h2>
     <div id="vViewContent"></div>
     <div class="maint-section">
-      <h3>メンテナンス履歴 <button onclick="Veh.toggleMaintAdd()">+ 追加</button></h3>
+      <h3>メンテナンス履歴 <button onclick="Veh.toggleMaintAdd()">＋ 追加</button></h3>
       <div id="maintAddArea" class="maint-add hidden">
         <div class="ma-field"><label>日付</label><input id="ma_date" type="date"></div>
         <div class="ma-field"><label>種別</label>
@@ -4652,7 +4652,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 .est-tot span{font-size:12px;color:var(--text-dim)}
 .est-tot b{font-size:19px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums;min-height:24px}
 </style>
-  <div class="scr-head"><h1>原価計算</h1><input class="scr-search" id="estSearch" oninput="Est.search(this.value)"><button type="button" class="est-new" onclick="Est.newEst()">新しく作る</button></div>
+  <div class="scr-head"><h1>原価計算</h1><input class="scr-search" id="estSearch" oninput="Est.search(this.value)"><button type="button" class="est-new" onclick="Est.newEst()">＋ 新規登録</button></div>
   <div class="est-wrap"><div id="estBody"><div class="est-empty">読み込み中...</div></div></div>
 </section>
 <div class="mo-bg" id="estBg"><div class="mo"><h2 id="estTitle">原価計算</h2><div id="estEdit"></div></div></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1463;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:34';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1464;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6131,7 +6131,7 @@ const Prod = (function(){
   }
   function mmEdit(id){
     const x=id?mm.find(r=>String(r.id)===String(id)):null; if(id&&!x)return;
-    mmEditId=x?String(x.id):''; $('mme_title').textContent=x?'品を直す':'品を足す';
+    mmEditId=x?String(x.id):''; $('mme_title').textContent=x?'品編集':'品登録';
     $('mme_grp').value=x?x.grp:(mmG||''); $('mme_name').value=x?x.name:'';
     const us=[...new Set([...MAT_UNITS,...mm.map(r=>r.unit).filter(Boolean)])]; $('mme_unit').innerHTML=us.map(u=>`<option${(x?x.unit:'m')===u?' selected':''}>${esc(u)}</option>`).join('');
     $('mme_price').value=x&&Number(x.price)?x.price:''; $('mme_del').classList.toggle('hidden',!x);
@@ -7834,7 +7834,7 @@ const Inv = (function(){
     </tr>`).join('');
   }
   function openItemMo(data){
-    $('itemMoTitle').textContent=data?'商品編集':'商品追加';
+    $('itemMoTitle').textContent=data?'商品編集':'商品登録';
     $('xf_item_id').value=data?data.id:'';
     $('xf_item_cat').value=data?data.category:'';
     $('xf_item_newcat').value='';
@@ -8510,7 +8510,7 @@ const Veh = (function(){
     const cols=adminPersons
       ?[{key:'name',label:'名前'}].concat(CHIP_ORDER.map(k=>({key:k,label:CARD_LABEL[k]}))).concat([{key:'notes',label:'備考'}])
       :[{key:'name',label:'車種'},{key:'plate',label:'ナンバー'},{key:'type',label:'名称'},{key:'length',label:'全長'},{key:'width',label:'全幅'},{key:'height',label:'全高'},{key:'shaken_date',label:'車検満了'},{key:'jibaiseki_date',label:'自賠責満了'},{key:'hoken_date',label:'任意保険満了'}];
-    let h=`<div class="fv-sum"><div class="fv-si${adminPersons?'':' on'}" data-adm="veh"><div class="n">${vehs.length}</div><div class="l">全車両</div></div><div class="fv-si${adminPersons?' on':''}" data-adm="person"><div class="n">${persons.length}</div><div class="l">人のカード</div></div><button class="av-add" style="margin-left:auto" onclick="Veh.openVMo()">+ 車両登録</button></div>`;
+    let h=`<div class="fv-sum"><div class="fv-si${adminPersons?'':' on'}" data-adm="veh"><div class="n">${vehs.length}</div><div class="l">全車両</div></div><div class="fv-si${adminPersons?' on':''}" data-adm="person"><div class="n">${persons.length}</div><div class="l">人のカード</div></div><button class="av-add" style="margin-left:auto" onclick="Veh.openVMo()">＋ 新規登録</button></div>`;
     h+=`<div class="tbl-wrap"><table${adminPersons?' class="tbl-person"':''}><thead><tr>`;
     cols.forEach(c=>{const a=adminSort.col===c.key?(adminSort.asc?'▲':'▼'):'';h+=`<th data-col="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>操作</th></tr></thead><tbody>';
@@ -11086,7 +11086,7 @@ const Cases = (function(){
 
   const JVH=['load_in','setup','event','teardown','lend','back','deliv']; // 企画制作で使う車両フェーズ
   function dateBlock(id,label){
-    return `<div class="date-phase-block"><label class="date-phase-label">${label}</label><div class="date-list" id="cf_d_${id}"></div><button type="button" class="date-add-btn" onclick="Cases.addDate('cf_d_${id}')">＋ 日付追加</button></div>`;
+    return `<div class="date-phase-block"><label class="date-phase-label">${label}</label><div class="date-list" id="cf_d_${id}"></div><button type="button" class="date-add-btn" onclick="Cases.addDate('cf_d_${id}')">＋ 日付を追加</button></div>`;
   }
   function vhBlock(id,label){
     return `<div class="date-phase-block"><label class="date-phase-label">${label}</label><div class="chk-list" id="cf_vh_${id}"></div></div>`;
@@ -11801,7 +11801,7 @@ const Est=(function(){
     let h=`<div class="mo-row">${f('得意先',`<input id="este_client" list="estClientList" autocomplete="off" value="${esc(e.client)}"><datalist id="estClientList">${clients.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`,'f7')}${f('窓口',`<input id="este_contact" value="${esc(e.contact)}">`,'f3')}</div>`;
     h+=`<div class="mo-row">${f('案件名',`<input id="este_name" value="${esc(e.name)}">`,'f7')}${f('担当',`<select id="este_person"><option value=""></option>${staff.map(s=>`<option${s===e.our_person?' selected':''}>${esc(s)}</option>`).join('')}</select>`)}${f('日付',`<input type="date" id="este_date" value="${esc(e.date)}">`)}</div>`;
     h+=`<div class="est-scroll"><table class="est-rows"><colgroup><col style="width:24%"><col style="width:11%"><col style="width:7%"><col style="width:6%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:8%"><col style="width:4%"></colgroup><thead><tr><th>品名</th><th>規格</th><th class="n">数量</th><th>単位</th><th class="n">原価単価</th><th class="n">原価金額</th><th class="n">売価単価</th><th class="n">売価金額</th><th class="n">粗利率 %</th><th></th></tr></thead><tbody id="estRows"></tbody></table></div>`;
-    h+=`<div class="est-ctl"><button type="button" class="est-b" onclick="Est.add('row')">行を足す</button><button type="button" class="est-b" onclick="Est.add('sub')">小計を足す</button><span class="est-fill"><label for="este_rate">粗利率</label><input id="este_rate" type="number" min="0" max="90" step="1" value="35"><span>%</span><button type="button" class="est-b ac" onclick="Est.fill()">売価を入れる</button></span></div>`;
+    h+=`<div class="est-ctl"><button type="button" class="est-b" onclick="Est.add('row')">＋ 行を追加</button><button type="button" class="est-b" onclick="Est.add('sub')">＋ 小計を追加</button><span class="est-fill"><label for="este_rate">粗利率</label><input id="este_rate" type="number" min="0" max="90" step="1" value="35"><span>%</span><button type="button" class="est-b ac" onclick="Est.fill()">売価を入れる</button></span></div>`;
     h+=`<div class="est-tot"><div><span>原価</span><b id="estT_c"></b></div><div><span>売価</span><b id="estT_p"></b></div><div><span>粗利</span><b id="estT_g"></b></div><div><span>粗利率</span><b id="estT_r"></b></div></div>`;
     h+=`<div class="mo-row full">${f('備考',`<textarea id="este_note" rows="2">${esc(e.note)}</textarea>`)}</div>`;
     h+=`<div class="mo-foot">${e.isNew?'':'<button type="button" class="del-btn" style="margin-right:auto" onclick="Est.del()">削除</button>'}<button type="button" class="cancel" onclick="Est.close()">閉じる</button>${e.est_no?'<button type="button" class="cancel" onclick="Est.print()">見積書</button>':''}<button type="button" class="save" onclick="Est.save()">保存</button></div>`;
