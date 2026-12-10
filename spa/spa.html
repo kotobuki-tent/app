@@ -4089,7 +4089,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <h3 id="itemMoTitle">商品登録</h3>
       <input type="hidden" id="xf_item_id">
       <div class="mo-row">
-        <div class="mo-field"><label>カテゴリ *</label><select id="xf_item_cat"><option value="">選択してください</option></select></div>
+        <div class="mo-field"><label>カテゴリ *</label><select id="xf_item_cat"><option value="">選択</option></select></div>
         <div class="mo-field"><label>新規カテゴリ（上にない場合）</label><input id="xf_item_newcat"></div>
       </div>
       <div class="mo-row full"><div class="mo-field"><label>商品名 *</label><input id="xf_item_name"></div></div>
@@ -5074,7 +5074,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <span class="detail-toggle" onclick="Alc.toggleDetail()">＋ 詳細（車両・確認者・検知器・対面・指示）</span>
     <div id="detailBox">
       <div class="row2">
-        <div class="field"><label>車両</label><select id="f_vehicle"><option value="">－</option></select></div>
+        <div class="field"><label>車両</label><select id="f_vehicle"><option value="">—</option></select></div>
         <div class="field"><label>確認者</label><select id="f_checker"></select></div>
       </div>
       <div class="row2">
@@ -5133,7 +5133,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       </div>
       <div class="field"><label>時刻</label><input id="m_time" placeholder="HH:MM"></div>
     </div>
-    <div class="field"><label>車両</label><select id="m_vehicle"><option value="">－</option></select></div>
+    <div class="field"><label>車両</label><select id="m_vehicle"><option value="">—</option></select></div>
     <div class="field"><label>酒気帯び</label>
       <div class="seg alc" id="m_alcohol">
         <button type="button" data-v="無" onclick="Alc.segPick('m_alcohol',this)">無</button>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:00';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1487;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:02';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1488;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6195,7 +6195,7 @@ const Prod = (function(){
   async function openFabOut(mode,item){ foMode=mode||'裁断'; $('foTitle').textContent=item?foMode+'　'+item:foMode; $('foSave').textContent=foMode==='裁断'?'記録':'戻す';
     $('fo_date').value=dateStr(new Date()); $('fo_case').value=''; $('fo_m').value=''; $('foHint').textContent='';
     const items=fab.filter(x=>foMode==='戻し'||x.meters>0);
-    $('fo_item').innerHTML='<option value="">品番を選ぶ</option>'+items.map(x=>`<option value="${esc(x.item)}">${esc(x.item)}（残り ${fabM(x.meters)}m）</option>`).join('');
+    $('fo_item').innerHTML='<option value="">品番を選択</option>'+items.map(x=>`<option value="${esc(x.item)}">${esc(x.item)}（残り ${fabM(x.meters)}m）</option>`).join('');
     $('fo_item').onchange=()=>{ const x=fab.find(f=>f.item===$('fo_item').value); $('foHint').textContent=x?`平均単価 ${fabY(x.avg)}／m`:''; };
     if(item){ $('fo_item').value=item; $('fo_item').onchange(); setTimeout(()=>$('fo_m').focus(),80); }
     $('fabOutBg').classList.add('show');
@@ -7762,7 +7762,7 @@ const Inv = (function(){
     const cats=getAllCategories();
     // 商品モーダルのカテゴリ選択
     const ic=$('xf_item_cat');
-    if(ic){const cur=ic.value;ic.innerHTML='<option value="">選択してください</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');ic.value=cur}
+    if(ic){const cur=ic.value;ic.innerHTML='<option value="">選択</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');ic.value=cur}
     // 貸出モーダルのカテゴリ
     const rc=$('xf_r_cat');
     if(rc){const cur=rc.value;rc.innerHTML='<option value="">選択</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');rc.value=cur}
@@ -9638,7 +9638,7 @@ const Daily = (function(){
   document.addEventListener('click',e=>{const it=e.target.closest&&e.target.closest('#afPickList .af-pick-i');if(it)pickProj(it.dataset.v)});
   function buildAfWorkOptions(projType){
     const sel=$('afWork');
-    if(!projType){sel.innerHTML='<option value="">先に案件を選ぶ</option>';sel.disabled=true;return}
+    if(!projType){sel.innerHTML='<option value="">先に案件を選択</option>';sel.disabled=true;return}
     sel.disabled=false;
     let h='<option value="">選択</option><option value="__other__">その他（自由記述）</option>';
     const og=(label,arr)=>{let s='<optgroup label="'+label+'">';arr.forEach(w=>s+=`<option value="${esc(w)}">${esc(w)}</option>`);return s+'</optgroup>'};
@@ -9933,7 +9933,7 @@ const Ot = (function(){
     const container=$('staffChips');
     let html='<label style="font:500 13px/1 \'Noto Sans JP\',sans-serif;color:var(--text-dim);display:flex;align-items:center;gap:10px;width:100%">自分';
     html+='<select id="otStaffSelect" onchange="Ot.onStaffSelectChange()" style="flex:1;min-width:0;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font:500 14px/1 \'Noto Sans JP\',sans-serif;background:var(--surface)">';
-    html+='<option value="">-- 氏名を選択してください --</option>';
+    html+='<option value="">氏名を選択</option>';
     let curDept=null;
     staffList.forEach(s=>{const d=s.dept||'その他';if(d!==curDept){if(curDept!==null)html+='</optgroup>';html+=`<optgroup label="${oesc(d)}">`;curDept=d}const sel=s.name===selectedStaff?' selected':'';html+=`<option value="${oesc(s.name)}"${sel}>${oesc(s.name)}</option>`});
     if(curDept!==null)html+='</optgroup>';
@@ -10084,7 +10084,7 @@ const Card = (function(){
         h+=`<div class="cb-status out"><span><b>${esc(o.name)}</b> が持ち出し中</span><small>${dd?lbl(dd)+' '+op.hm:''}</small></div>`;
         h+=`<div class="cp-acts"><button class="cp-btn ret" onclick="Card.ret('${c.key}')">返却</button></div>`;
       }else{
-        h+=`<select class="cp-selname" onchange="Card.sel('${c.key}',this.value)"><option value="">氏名</option>${staff.map(opt).join('')}</select>`;   // 全員を五十音で 1 本（in_card の「その他」分けはやめた。2026-10-22 iller「初期メンバー式じゃなくていい」）
+        h+=`<select class="cp-selname" onchange="Card.sel('${c.key}',this.value)"><option value="">氏名を選択</option>${staff.map(opt).join('')}</select>`;   // 全員を五十音で 1 本（in_card の「その他」分けはやめた。2026-10-22 iller「初期メンバー式じゃなくていい」）
         h+=`<div class="cp-acts"><button class="cp-btn take" onclick="Card.out('${c.key}')">持ち出し</button></div>`;
       }
       h+='</div>';
@@ -11940,9 +11940,9 @@ function applyBoot(b){
   (function(){const el=$('alMgrLabel');if(el)el.textContent='安全運転管理者 '+checkerDefault;})();
   const vehNames=vehicles.map(v=>v.plate?`${v.name}（${v.plate}）`:v.name);
   const checkerOpts=Array.from(new Set([checkerDefault,...drivers.map(d=>d.name)]));
-  fillSelect($('f_vehicle'),vehNames,'－');
+  fillSelect($('f_vehicle'),vehNames,'—');
   fillSelect($('f_checker'),checkerOpts,'');
-  fillSelect($('m_vehicle'),vehNames,'－');
+  fillSelect($('m_vehicle'),vehNames,'—');
   fillSelect($('m_checker'),checkerOpts,'');
   $('f_checker').value=checkerDefault;
   renderDrivers();
@@ -12012,7 +12012,7 @@ function renderDrivers(){
   const extra=drivers.filter(d=>d.reg===false);  // 普段運転しない人（控え）
   // スマホ用のセレクト（CSSで幅480px以下の時だけ表示。同じ状態＝selDriverを共有）
   const opt=d=>{const st=statusOf(d.name);const mk=st==='full'?' ✓':(st==='half'?' •':'');return `<option value="${esc(d.name)}"${selDriver===d.name?' selected':''}>${esc(d.name)}${mk}</option>`;};
-  let html=`<div class="drvsel"><label>運転者</label><select class="${selDriver?'sel':''}" onchange="Alc.onDriverSel(this.value)"><option value="">-- 氏名を選択してください --</option>${reg.map(opt).join('')}${extra.length?`<optgroup label="普段運転しない人">${extra.map(opt).join('')}</optgroup>`:''}</select></div>`;
+  let html=`<div class="drvsel"><label>運転者</label><select class="${selDriver?'sel':''}" onchange="Alc.onDriverSel(this.value)"><option value="">氏名を選択</option>${reg.map(opt).join('')}${extra.length?`<optgroup label="普段運転しない人">${extra.map(opt).join('')}</optgroup>`:''}</select></div>`;
   if(reg.length){html+=`<div class="ngrid">${reg.map(btn).join('')}</div>`;}
   if(extra.length){
     html+=`<div><span class="moretoggle" onclick="Alc.toggleExtra()">${showExtra?'− 控えを隠す':'＋ その他の人'}</span></div>`;
