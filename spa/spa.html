@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:49';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1477;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:53';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1478;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5561,6 +5561,8 @@ const dateJP=d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${
 // モーダルを開いた時の薄いフェード（10/16）：.mo-bg に show が付いた瞬間だけ mo-in を付けて 0.3 秒で外す（動きが止まる端末でも透明のまま残らない）
 (function(){const f=()=>{try{const ob=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;const was=String(m.oldValue||'').split(/\s+/).includes('show');if(!was&&el.classList.contains('show')){el.classList.add('mo-in');clearTimeout(el._moT);el._moT=setTimeout(()=>el.classList.remove('mo-in'),300)}}));document.querySelectorAll('.mo-bg').forEach(el=>ob.observe(el,{attributes:true,attributeFilter:['class'],attributeOldValue:true}))}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();
 const parseD=s=>{if(!s)return null;const d=new Date(s+'T00:00:00');return isNaN(d)?null:d};
+// 日付の書き方は 1 つ：今年は「12/23（水）」、今年でない日付は「2025/12/23（火）」（2026-12-10 iller）。Date でも 'YYYY-MM-DD'・'YYYY-MM-DD HH:mm'・'YYYY/M/D'・ISO でも受ける
+const fmtDay=v=>{if(!v)return'';let d=v;if(!(v instanceof Date)){const t=String(v).trim(),m=t.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?![\dT])/);d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(t)}if(isNaN(d))return String(v);const md=(d.getMonth()+1)+'/'+d.getDate()+'（'+dow[d.getDay()]+'）';return d.getFullYear()===new Date().getFullYear()?md:d.getFullYear()+'/'+md};
 // 納品の日付＝専用列 date_delivery。旧データは date_rental_out にフォールバック（移行前後どちらも拾う）
 const deliveryRaw=o=>String((o&&(o.date_delivery||o.date_rental_out))||'');
 // 現場の放置検知：その行(子)のステータスが放置っぽいか。dept別の終端で判定。現場が自分で直すための⚠。
@@ -6289,7 +6291,7 @@ const Prod = (function(){
       g.items.forEach(d=>{const dl=parseD(d.deadline);
       const diff=dl?diffDays(dl,today):null;
       const cls=d._urgN<=0?'urgent':d._urgN===1?'thisweek':'twoweeks';
-      const dlStr=dl?`納期 ${dl.getMonth()+1}/${dl.getDate()}（${dow[dl.getDay()]}）`:'納期 未定';
+      const dlStr=dl?`納期 ${fmtDay(dl)}`:'納期 未定';
       const left=diff===null?'—':diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日';
       const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中…</span>':'';
       const dupBadge=dupCnt[dupKey(d)]>1?'<span class="badge dup">重複?</span>':'';
@@ -6338,7 +6340,7 @@ const Prod = (function(){
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="9" class="empty-msg">該当する案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
-      const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
+      const dlStr=dl?fmtDay(dl):'';
       const chk=d.invoiced==='TRUE'||d.invoiced===true;
       h+='<tr data-id="'+d.id+'" onclick="Prod.editProd(\''+d.id+'\')" style="cursor:pointer"><td>'+esc(bareName(d.client,d.project))+'</td><td>'+esc(d.our_person||'')+'</td>'+noTd(d.order_no,d.estimate_no)+'<td>'+esc(d.client||'')+'</td><td>'+esc(d.person||'')+'</td><td>'+dlStr+'</td><td>'+esc(d.status)+'</td><td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="sw" '+(chk?'checked':'')+' onchange="Prod.toggleInvoiced(\''+d.id+'\',this.checked,this)" style="width:18px;height:18px;cursor:pointer"></td><td onclick="event.stopPropagation()"><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu"><button type="button" onclick="Prod.editProd(\''+d.id+'\')">編集</button><button type="button" onclick="Prod.archiveProd(\''+d.id+'\')">アーカイブへ</button></div></div></td></tr>'});
     h+='</tbody></table></div>';el.innerHTML=h;
@@ -6361,7 +6363,7 @@ const Prod = (function(){
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="9" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
-      const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
+      const dlStr=dl?fmtDay(dl):'';
       const chk=String(d.invoiced||'').toUpperCase()==='TRUE';
       h+='<tr data-id="'+d.id+'" onclick="Prod.editProd(\''+d.id+'\')" style="cursor:pointer"><td>'+esc(bareName(d.client,d.project))+'</td><td>'+esc(d.our_person||'')+'</td>'+noTd(d.order_no,d.estimate_no)+'<td>'+esc(d.client||'')+'</td><td>'+esc(d.person||'')+'</td><td>'+dlStr+'</td><td>'+esc(d.status)+'</td><td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="sw" '+(chk?'checked':'')+' onchange="Prod.toggleInvoiced(\''+d.id+'\',this.checked,this)" style="width:18px;height:18px;cursor:pointer"></td><td onclick="event.stopPropagation()"><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu"><button type="button" onclick="Prod.unarchiveProd(\''+d.id+'\')">アーカイブ解除</button></div></div></td></tr>'});
     h+='</tbody></table></div>';el.innerHTML=h;
@@ -6414,7 +6416,7 @@ const Prod = (function(){
   }
 
   // ===== 案件詳細 =====
-  function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${dl.getMonth()+1}/${dl.getDate()}（${dow[dl.getDay()]}）${diff!==null?(diff<0?' ⚠ '+Math.abs(diff)+'日超過':' あと'+diff+'日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?`${st.getMonth()+1}/${st.getDate()}（${dow[st.getDay()]}）`:'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+'日超過':diff===0?'今日':'あと'+diff+'日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
+  function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${fmtDay(dl)}${diff!==null?(diff<0?' ⚠ '+Math.abs(diff)+'日超過':' あと'+diff+'日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?fmtDay(st):'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+'日超過':diff===0?'今日':'あと'+diff+'日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="stToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'-')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="stOpts">';
@@ -6800,8 +6802,8 @@ const Proj = (function(){
         else if(d.type==='製作')h+=` <span class="tag tp-make">製作</span>`;
         if(d._evs.length){const f0=d._evs[0].dt,f1=d._evs[d._evs.length-1].dt;h+=` <span class="tag">${f0.getMonth()+1}/${f0.getDate()}〜${f1.getMonth()+1}/${f1.getDate()}</span>`}   // 期間は札の並びに（生産と同じ 3 段に。10/16 iller）
         h+=` <span class="tag st" style="color:${sc[0]};background:${sc[1]}">${esc(d.status)}</span></div>`;
-        if(d._next){const nd=d._next.dt;h+=`<div class="dl"><span class="d">次 ${d._next.l} ${nd.getMonth()+1}/${nd.getDate()}（${dow[nd.getDay()]}）</span><span class="w">${d._nd===0?'今日':'あと '+d._nd+' 日'}</span></div>`}
-        else if(d._urgN===888){const last=d._evs[d._evs.length-1].dt;h+=`<div class="dl"><span class="d">全日程終了 ${last.getMonth()+1}/${last.getDate()}（${dow[last.getDay()]}）</span><span class="w">超過</span></div>`}
+        if(d._next){const nd=d._next.dt;h+=`<div class="dl"><span class="d">次 ${d._next.l} ${fmtDay(nd)}</span><span class="w">${d._nd===0?'今日':'あと '+d._nd+' 日'}</span></div>`}
+        else if(d._urgN===888){const last=d._evs[d._evs.length-1].dt;h+=`<div class="dl"><span class="d">全日程終了 ${fmtDay(last)}</span><span class="w">超過</span></div>`}
         else h+='<div class="dl"><span class="d">日程未定</span><span class="w">—</span></div>';
         h+='</div>';
       });
@@ -6973,7 +6975,7 @@ const Proj = (function(){
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="9" class="empty-msg">該当する案件はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
-      const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
+      const edStr=ed?fmtDay(ed):'';
       const chk=String(d.invoiced||'').toUpperCase()==='TRUE';
       h+='<tr data-id="'+d.id+'" onclick="Proj.editProj(\''+d.id+'\')" style="cursor:pointer"><td>'+esc(bareName(d.client,d.project))+'</td><td>'+esc(d.our_person||'')+'</td>'+noTd(d.order_no,d.estimate_no)+'<td>'+esc(d.client||'')+'</td><td>'+esc(d.person||'')+'</td><td>'+edStr+'</td><td>'+esc(d.status)+'</td><td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="sw" '+(chk?'checked':'')+' onchange="Proj.toggleProjInvoiced(\''+d.id+'\',this.checked,this)" style="width:18px;height:18px;cursor:pointer"></td><td onclick="event.stopPropagation()"><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu"><button type="button" onclick="Proj.editProj(\''+d.id+'\')">編集</button><button type="button" onclick="Proj.archiveProj(\''+d.id+'\')">アーカイブへ</button></div></div></td></tr>'});
     h+='</tbody></table></div>';el.innerHTML=h;
@@ -6996,7 +6998,7 @@ const Proj = (function(){
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="9" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
-      const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
+      const edStr=ed?fmtDay(ed):'';
       const chk=String(d.invoiced||'').toUpperCase()==='TRUE';
       h+='<tr data-id="'+d.id+'" onclick="Proj.editProj(\''+d.id+'\')" style="cursor:pointer"><td>'+esc(bareName(d.client,d.project))+'</td><td>'+esc(d.our_person||'')+'</td>'+noTd(d.order_no,d.estimate_no)+'<td>'+esc(d.client||'')+'</td><td>'+esc(d.person||'')+'</td><td>'+edStr+'</td><td>'+esc(d.status)+'</td><td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="sw" '+(chk?'checked':'')+' onchange="Proj.toggleProjInvoiced(\''+d.id+'\',this.checked,this)" style="width:18px;height:18px;cursor:pointer"></td><td onclick="event.stopPropagation()"><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu"><button type="button" onclick="Proj.unarchiveProj(\''+d.id+'\')">アーカイブ解除</button></div></div></td></tr>'});
     h+='</tbody></table></div>';el.innerHTML=h;
@@ -7058,7 +7060,7 @@ const Proj = (function(){
     if(!d)return;
     const fmtDates=s=>{if(!s)return'';
     return String(s).split(',').map(x=>{const dd=parseD(x.trim());
-    return dd?`${dd.getMonth()+1}/${dd.getDate()}（${dow[dd.getDay()]}）`:''}).filter(Boolean).join('、')};
+    return dd?fmtDay(dd):''}).filter(Boolean).join('、')};
     let h='<div class="pv-list">';
     if(d.our_person)h+=vr('担当者',d.our_person);
     if(d.estimate_no)h+=vr('見積番号',d.estimate_no);
@@ -7643,7 +7645,7 @@ const Inv = (function(){
   let islogUnread=0;
 
   // ===== inventory方言ユーティリティ（共通土台と中身が違うため内部に保持） =====
-  function dateJP(d){if(!d)return'';const dt=new Date(d+'T00:00:00');return(dt.getMonth()+1)+'/'+dt.getDate()}
+  function dateJP(d){return fmtDay(d)}
   function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   async function apiGet(params){
     try{
@@ -8264,7 +8266,7 @@ const Veh = (function(){
   // ===== 車両方言ユーティリティ（dateJPはM/D（曜）でDate引数の共通版と別物→内部保持） =====
   function getThresholds(){try{return{...DEFAULTS,...JSON.parse(localStorage.getItem('vehicle_thresholds')||'{}')}}catch(e){return{...DEFAULTS}}}
   function saveThresholds(t){localStorage.setItem('vehicle_thresholds',JSON.stringify(t))}
-  function dateJP(d){if(!d)return'';const dd=new Date(d+'T00:00:00');if(isNaN(dd))return d;return`${dd.getMonth()+1}/${dd.getDate()}（${dow[dd.getDay()]}）`}
+  function dateJP(d){return fmtDay(d)}
   function diffDays(dateStr){if(!dateStr)return null;const d=new Date(dateStr+'T00:00:00');if(isNaN(d))return null;return Math.ceil((d-today)/(1000*60*60*24))}
   function fmtKm(v){if(v==null||v==='')return'';return Number(v).toLocaleString()+' km'}
   function _vSend(body){try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
@@ -8810,7 +8812,7 @@ const Sales = (function(){
   function _sSend(body){try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
   function apiPost(body){body.dept=DEPT;Pending.track(DEPT,body,_sSend);_sSend(body)}
   function fmtDate(d){if(!d)return'';const dt=(d instanceof Date)?d:new Date(d);if(isNaN(dt))return String(d).slice(0,10);return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
-  function fmtDateJP(s){if(!s)return'';const dt=new Date(s);if(isNaN(dt))return String(s);return(dt.getMonth()+1)+'/'+dt.getDate()+'（'+dow[dt.getDay()]+'）'}
+  function fmtDateJP(s){return fmtDay(s)}
   function fmtAmount(v){if(v===''||v==null||isNaN(Number(v)))return'';return'¥'+Number(v).toLocaleString()}
 
   // ===== ステータスログ（slogBg→salesSlogBg / slogList→salesSlogList） =====
@@ -9369,7 +9371,7 @@ const Labor = (function(){
       h+=`<tr onclick="Labor.showDetail('${esc(j.id)}')">
         <td><div class="ct-main">${esc(dispName(j.client,j.project))}</div></td>
         <td class="ct-no"><div class="ct-main">${esc(j.order_no||'')}</div><div class="ct-sub">${esc(j.estimate_no||'')}</div></td>
-        <td>${esc(j.deadline||'').replace(/-/g,'/')}</td>
+        <td>${fmtDay(j.deadline)}</td>
         <td class="num"><strong>${fmtMin(j.total_minutes)}</strong></td>
         <td class="num">${j.people_count||0}人</td>
         <td><span class="st-badge st-${esc(j.status)}">${esc(j.status)}</span></td>
@@ -10744,7 +10746,7 @@ const Cases = (function(){
   const _arch=v=>v===true||v==='true'||v==='TRUE';
   const _inv =v=>v===true||v==='true'||v==='TRUE';
   function _find(id){ return _cases.find(c=>String(c.id)===String(id)); }
-  function fmtD(s){ return s?String(s).slice(0,10).replace(/-/g,'/'):''; }
+  function fmtD(s){ return fmtDay(s); }
   // 原価・粗利（一覧の列）：原価＝原価明細＋労務費。金額が無い案件の粗利は出さない。何も無い案件は空欄
   function profitOf(c){ const p=_profit[String(c.id)]; if(!p) return null; const cost=(Number(p.cost)||0)+(Number(p.labor)||0); if(!cost) return null; const sales=Number(c.amount)||0; const gp=sales?sales-cost:null; return {cost, gp, rate: sales?Math.round(gp/sales*100):null}; }
   const yen=v=>(Number(v)<0?'−¥':'¥')+Math.abs(Number(v)).toLocaleString();
@@ -11351,7 +11353,7 @@ const Po = (function(){
   const $=id=>document.getElementById(id);
   const _arch=v=>v===true||v==='true'||v==='TRUE';
   const yen=v=>'¥'+Math.round(Number(v)||0).toLocaleString('ja-JP');
-  const d8=v=>{ const d=new Date(String(v||'')); return isNaN(d)?String(v||'').slice(5,10):`${d.getMonth()+1}/${d.getDate()}`; };   // 日付だけ（10/23 iller「時間までいらんだろ」）
+  const d8=v=>fmtDay(v);   // 日付だけ（10/23 iller「時間までいらんだろ」）
   const total=p=>(p.items||[]).reduce((s,it)=>s+(Number(it.qty)||0)*(Number(it.price)||0),0);
   const itemsTxt=p=>(p.items||[]).map(it=>esc(it.name)+(it.qty?' ×'+esc(it.qty)+esc(it.unit||''):'')).join('、');
   function send(body){ Pending.touch(); fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}); }
@@ -11568,7 +11570,7 @@ const PoReq = (function(){
   let _who='';   // 絞り（''＝全員）。既定は全員（10/23 iller「こっちには何も残らないのか」＝自分の分だけでは空に見える）
   const yen=n=>'¥'+Math.round(n||0).toLocaleString('ja-JP');
   const total=p=>(p.items||[]).reduce((s,it)=>s+(Number(it.qty)||0)*(Number(it.price)||0),0);
-  const d8=v=>{ const d=new Date(String(v||'')); return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()}`; };
+  const d8=v=>fmtDay(v);
   const itemsTxt=p=>(p.items||[]).filter(it=>String(it.name||'').trim()).map(it=>esc(it.name)+(it.qty?` ×${esc(it.qty)}${esc(it.unit||'')}`:'')).join('、');
   const STAGE={'依頼':['req','依頼'],'未発注':['req','依頼'],'発注書':['doc','発注書'],'発注済':['sent','発注済'],'取消':['','取消']};
   async function loadAll(){ await Po.loadAll(); render(); }
@@ -11649,7 +11651,7 @@ const Claim=(function(){
       const sub=[nn?'意見 '+nn:'',np>1?'写真 '+np:'',c.status==='対策済み'&&c.done_note?'対策 '+esc(String(c.done_note).split('\n')[0]):''].filter(Boolean).join('・');
       const t=[c.client,c.case_name,c.kind,c.content,c.cause,c.fix,c.done_note,c.owner].join(' ');
       const ph=photosOf(c)[0], lp=((_local[c.id]||{}).urls||[])[0];
-      return `<div class="cl-card" data-t="${esc(t)}" onclick="Claim.open('${esc(c.id)}')">${ph||lp?`<div class="cl-th"${ph?` data-fid="${esc(ph)}"`:''}${!ph&&lp?` style="background-image:url(${lp})"`:''}></div>`:''}<div class="cl-txt"><div class="cl-top"><span class="cl-date">${md(c.date)}</span>${c.client?`<span class="cl-client">${esc(c.client)}</span>`:''}<span class="cl-kind">${esc(c.kind||'')}</span><span class="cl-st ${STC[c.status]||''}">${esc(c.status||'')}</span></div><div class="cl-body">${esc(body(c))}</div>${sub?`<div class="cl-sub">${sub}</div>`:''}</div></div>`; }).join('')}</div>`:`<div class="cl-empty">ありません</div>`;
+      return `<div class="cl-card" data-t="${esc(t)}" onclick="Claim.open('${esc(c.id)}')">${ph||lp?`<div class="cl-th"${ph?` data-fid="${esc(ph)}"`:''}${!ph&&lp?` style="background-image:url(${lp})"`:''}></div>`:''}<div class="cl-txt"><div class="cl-top"><span class="cl-date">${fmtDay(c.date)}</span>${c.client?`<span class="cl-client">${esc(c.client)}</span>`:''}<span class="cl-kind">${esc(c.kind||'')}</span><span class="cl-st ${STC[c.status]||''}">${esc(c.status||'')}</span></div><div class="cl-body">${esc(body(c))}</div>${sub?`<div class="cl-sub">${sub}</div>`:''}</div></div>`; }).join('')}</div>`:`<div class="cl-empty">ありません</div>`;
     el.innerHTML=h; search($('claimSearch')?$('claimSearch').value:''); thumbs();
   }
   // 一覧の小さい絵（11/19 iller「ここにサムネ出せるか」）：Drive のサムネイルを 3 本ずつ取って貼る。取った物は覚えておく
@@ -11683,7 +11685,7 @@ const Claim=(function(){
     h+=`<div class="cl-sec"><div class="cl-sec-hd">写真</div><div class="cl-photos" id="cle_photos"></div><label class="cl-add">写真を足す<input type="file" accept="image/*" multiple onchange="Claim.addPhotos(this)" hidden></label></div>`;
     if(!e.isNew){
       const ns=notesOf(e.id);
-      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'名前なし')}<span>${md2(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
+      h+=`<div class="cl-sec"><div class="cl-sec-hd">意見 ${ns.length||''}</div>${ns.map(n=>`<div class="cl-note"><div class="cl-note-h">${esc(n.name||'名前なし')}<span>${fmtDay(n.created_at)}</span><button type="button" class="act-btn" onclick="Claim.delNote('${esc(n.id)}')">削除</button></div><div class="cl-note-t">${esc(n.text||'')}</div></div>`).join('')}
         <div class="cl-note-new"><textarea id="cle_note" rows="2"></textarea><div class="cl-note-row"><select id="cle_note_name"><option value="">名前なし</option>${staff.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button type="button" class="cl-note-btn" onclick="Claim.addNote()">意見を書く</button></div></div></div>`;
     }
     h+=`<div class="mo-foot">${e.isNew?'':`<span class="left"><button type="button" class="cancel" onclick="Claim.del()">削除</button></span>`}<button type="button" class="cancel" onclick="Claim.close()">閉じる</button><button type="button" class="save" onclick="Claim.save()">${e.isNew?'書く':'保存'}</button></div>`;
@@ -11786,7 +11788,7 @@ const Est=(function(){
     if(!rows.length){ el.innerHTML='<div class="est-empty">まだありません</div>'; return; }
     let h='<table class="est-tbl"><thead><tr><th>見積番号</th><th>得意先／案件名</th><th>担当者</th><th>日付</th><th class="n">原価</th><th class="n">売価</th><th class="n">粗利</th><th class="n">粗利率</th><th></th></tr></thead><tbody>';
     rows.forEach(e=>{ const t=tot(itemsOf(e));
-      h+=`<tr data-t="${esc([e.est_no,e.client,e.contact,e.name,e.our_person].join(' '))}" onclick="Est.edit('${esc(e.id)}')"><td>${esc(e.est_no||'')}</td><td class="wrap">${esc(dispName(e.client,e.name)||'')}</td><td>${esc(e.our_person||'')}</td><td>${md(e.date)}</td><td class="n">${yen(t.c)}</td><td class="n">${t.p?yen(t.p):''}</td><td class="n">${t.p?yen(t.p-t.c):''}</td><td class="n est-r ${rcls(t.c,t.p)}">${rate(t.c,t.p)}</td><td class="n">${e.est_no?`<button type="button" class="est-b" onclick="event.stopPropagation();Est.print('${esc(e.id)}')">見積書</button>`:''}</td></tr>`; });
+      h+=`<tr data-t="${esc([e.est_no,e.client,e.contact,e.name,e.our_person].join(' '))}" onclick="Est.edit('${esc(e.id)}')"><td>${esc(e.est_no||'')}</td><td class="wrap">${esc(dispName(e.client,e.name)||'')}</td><td>${esc(e.our_person||'')}</td><td>${fmtDay(e.date)}</td><td class="n">${yen(t.c)}</td><td class="n">${t.p?yen(t.p):''}</td><td class="n">${t.p?yen(t.p-t.c):''}</td><td class="n est-r ${rcls(t.c,t.p)}">${rate(t.c,t.p)}</td><td class="n">${e.est_no?`<button type="button" class="est-b" onclick="event.stopPropagation();Est.print('${esc(e.id)}')">見積書</button>`:''}</td></tr>`; });
     el.innerHTML=h+'</tbody></table>';
     const q=$('estSearch'); if(q&&q.value) search(q.value);
   }
