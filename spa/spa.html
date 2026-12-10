@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:17';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1535;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1536;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7931,7 +7931,7 @@ const Inv = (function(){
   function renderDiscard(){
     const f=applyRentalSort(rentals.filter(r=>r.status==='廃棄予定'));updateRentalSortArrows();
     const tb=$('discard_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の品はありません（メンテナンスタブの「廃棄リストへ」で入れる）</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の商品はありません（メンテナンスタブの「廃棄リストへ」で入れる）</td></tr>';return}
     tb.innerHTML=f.map(r=>`<tr>
       <td><span class="st st-${r.status}">${r.status}</span></td>
       <td><span class="cat-tag">${esc(r.category)}</span></td>
@@ -8215,7 +8215,7 @@ const Inv = (function(){
       h+=`<div class="free" style="grid-template-columns:${grid}">`+use.map((u,i)=>{const f=tot-u;if(!tot||u===0)return'<div></div>';const show=(i===0||use[i-1]!==u)||(i===N-1||use[i+1]!==u)||dstr[i]===t||dstr[i]===ganttSel;return `<div class="${f<=0?'zero':f<=Math.ceil(tot*0.3)?'low':''}${dstr[i]===ganttSel?' sel':''}" title="出 ${u} ／ 保有 ${tot} ／ 残 ${f}">${show?f:''}</div>`}).join('')+'</div></div>';
     });
     h+='</div>';
-    out.innerHTML=shown?h:'<div class="gt-empty">この期間に動きのある品はありません</div>';
+    out.innerHTML=shown?h:'<div class="gt-empty">この期間に動きのある商品はありません</div>';
     if($('invPcSearch')&&$('invPcSearch').value)unifiedSearch($('invPcSearch').value);
   }
 
