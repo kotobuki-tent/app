@@ -4076,7 +4076,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="gt-controls">
         <span class="gt-nav"><button type="button" onclick="Inv.ganttMove(-7)">◀</button><span class="gt-range" id="gt_range"></span><button type="button" onclick="Inv.ganttMove(7)">▶</button><button type="button" onclick="Inv.ganttToday()">今日</button></span>
         <input type="date" id="gt_d0" class="hidden" onchange="Inv.renderGantt()">
-        <select id="gt_dn" onchange="Inv.renderGantt()"><option value="14">2週間</option><option value="21">3週間</option><option value="31" selected>1か月</option></select>
+        <select id="gt_dn" onchange="Inv.renderGantt()"><option value="14">2 週間</option><option value="21">3 週間</option><option value="31" selected>1 か月</option></select>
       </div>
       <div id="ganttOut" class="gt-wrap"></div>
       <div class="gt-legend"><span><i class="lg est"></i>仮押さえ</span><span><i class="lg res"></i>予約</span><span><i class="lg out"></i>貸出中</span><span><i class="lg mnt"></i>メンテ中</span><span><i class="lg dsp"></i>廃棄予定</span></div>
@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:17';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1534;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1535;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5592,7 +5592,7 @@ const QuoteAge={
   ensure(){ if(Object.keys(QuoteAge._c).length || (typeof App!=='undefined'&&App.denied.indexOf('cases')>=0)) return Promise.resolve();   /* 案件を見られない人（LINE WORKS）は GAS も返さないので取りに行かない */ if(!QuoteAge._p) QuoteAge._p=fetch(API+'?dept=cases&action=read').then(r=>r.json()).then(j=>QuoteAge.set((j&&j.data)||[])).catch(()=>{}).then(()=>{QuoteAge._p=null;}); return QuoteAge._p; },
   days(created){ const s=String(created||'').slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; const d=new Date(s+'T00:00:00'); if(isNaN(d)) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.floor((t-d)/86400000); },
   tier(days){ if(days==null) return ''; return days>=31?'exp':days>=21?'3w':days>=14?'2w':''; },
-  badge(status, created){ if(status!=='見積中') return ''; const d=QuoteAge.days(created), t=QuoteAge.tier(d); if(!t) return ''; const L={'2w':'見積2週','3w':'見積3週','exp':'見積期限切れ'}; return `<span class="qa-badge qa-${t}" title="受付から${d}日">${L[t]}</span>`; },
+  badge(status, created){ if(status!=='見積中') return ''; const d=QuoteAge.days(created), t=QuoteAge.tier(d); if(!t) return ''; const L={'2w':'見積 2 週','3w':'見積 3 週','exp':'見積期限切れ'}; return `<span class="qa-badge qa-${t}" title="受付から${d}日">${L[t]}</span>`; },
   forCase(c){ return c?QuoteAge.badge(c.status, c.created_at):''; },
   forChild(k){ return k?QuoteAge.badge(k.status, k.created_at||QuoteAge._c[String(k.case_id||'')]):''; }
 };
@@ -6284,7 +6284,7 @@ const Prod = (function(){
     h+=si('その他',secCnt('その他'),'その他','');
     h+='</div>';
     // 段の見出し＝色の点＋名前＋件数、カード＝白い角丸に 納期は左・残り日数は右で太く（見本 工場ボード_2026-10-15。段で分かるので「納期迫る」等の札はやめた）
-    const groups=[{label:'納期迫る・超過',dot:'r',items:filtered.filter(d=>d._urgN<=0)},{label:'今週中',dot:'o',items:filtered.filter(d=>d._urgN===1)},{label:'2週間以内',dot:'b',items:filtered.filter(d=>d._urgN===2)},{label:'それ以降',dot:'g',items:filtered.filter(d=>d._urgN===3)},{label:'納期未定',dot:'g',items:filtered.filter(d=>d._urgN===999)}];
+    const groups=[{label:'納期迫る・超過',dot:'r',items:filtered.filter(d=>d._urgN<=0)},{label:'今週中',dot:'o',items:filtered.filter(d=>d._urgN===1)},{label:'2 週間以内',dot:'b',items:filtered.filter(d=>d._urgN===2)},{label:'それ以降',dot:'g',items:filtered.filter(d=>d._urgN===3)},{label:'納期未定',dot:'g',items:filtered.filter(d=>d._urgN===999)}];
     scrCnt('view-prod', items.length+' 件'+groups.slice(0,2).filter(g=>g.items.length).map(g=>'・'+g.label.replace('・超過','')+' '+g.items.length).join(''));   // ケータイの見出しの下の 1 行（10/29）
     groups.forEach(g=>{if(!g.items.length)return;
       h+=`<div class="fv-grp"><div class="fv-grp-hd"><span class="dot ${g.dot}"></span><b>${g.label}</b><span>${g.items.length} 件</span></div><div class="fv-cards">`;
@@ -6772,7 +6772,7 @@ const Proj = (function(){
     let h='<div class="fv-sum">';
     h+=si('all',items.length,'すべて','');
     h+=si('today',items.filter(d=>d._urgN===0).length,'今日','var(--red)');
-    h+=si('soon',items.filter(d=>d._urgN===1).length,'3日以内','var(--orange)');
+    h+=si('soon',items.filter(d=>d._urgN===1).length,'3 日以内','var(--orange)');
     ACTIVE_PROJ_ST.forEach(st=>{h+=si(st,items.filter(d=>d.status===st).length,st,'')});
     const pastN=items.filter(d=>d._urgN===888).length;
     if(pastN)h+=si('past',pastN,'日程超過','var(--red)');
@@ -6781,8 +6781,8 @@ const Proj = (function(){
     const groups=[
       {label:'日程が過ぎている（未終了）',dot:'r',items:filtered.filter(d=>d._urgN===888)},
       {label:'今日',dot:'r',items:filtered.filter(d=>d._urgN===0)},
-      {label:'3日以内',dot:'o',items:filtered.filter(d=>d._urgN===1)},
-      {label:'1週間以内',dot:'b',items:filtered.filter(d=>d._urgN===2)},
+      {label:'3 日以内',dot:'o',items:filtered.filter(d=>d._urgN===1)},
+      {label:'1 週間以内',dot:'b',items:filtered.filter(d=>d._urgN===2)},
       {label:'それ以降',dot:'g',items:filtered.filter(d=>d._urgN===3)},
       {label:'日程未定',dot:'g',items:filtered.filter(d=>d._urgN===999)}
     ];
@@ -6844,7 +6844,7 @@ const Proj = (function(){
     // 週移動ボタン（チップと同じ行の右端。iller「スタートが遅れるのが嫌」2026-10-15）
     const gEnd=new Date(ganttStart);gEnd.setDate(gEnd.getDate()+ganttDays-1);
     h+=`<div class="gantt-controls"><div class="gantt-nav"><button onclick="Proj.ganttMove(-7)">◀</button><span class="gantt-range">${ganttStart.getFullYear()}年 ${ganttStart.getMonth()+1}/${ganttStart.getDate()}〜${gEnd.getMonth()+1}/${gEnd.getDate()}</span><button onclick="Proj.ganttMove(7)">▶</button><button onclick="Proj.ganttToday()">今日</button></div>`;
-    h+=`<select onchange="Proj.setGanttDays(this.value)"><option value="14"${ganttDays===14?' selected':''}>2週間</option><option value="21"${ganttDays===21?' selected':''}>3週間</option></select>`;
+    h+=`<select onchange="Proj.setGanttDays(this.value)"><option value="14"${ganttDays===14?' selected':''}>2 週間</option><option value="21"${ganttDays===21?' selected':''}>3 週間</option></select>`;
     h+=`</div></div>`;
     // 現場セクション
     h+=`<div class="gantt-section-hd">現場<span class="count">${siteItems.length} 件</span></div>`;
@@ -7366,7 +7366,7 @@ const Proj = (function(){
       const e=map.get(k)||{name:it.name,count:0,sites:[]};e.count++;if(e.sites.length<3)e.sites.push(String(d.project||'')+(it.qty?'（'+it.qty+'）':''));map.set(k,e)})});
     const rows=[...map.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
     const t=new Date(),ds=t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate();
-    const body=rows.length?rows.map((r,i)=>'<tr><td class="c">□</td><td>'+esc(r.name)+'</td><td class="n">'+r.count+'</td><td class="s">'+r.sites.map(esc).join('<br>')+(r.count>r.sites.length?'<br>ほか '+(r.count-r.sites.length)+' 件':'')+'</td><td></td></tr>').join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:#888">まだありません（現場の「台帳外の品（1行に1品）」に入れた品がここに出ます）</td></tr>';
+    const body=rows.length?rows.map((r,i)=>'<tr><td class="c">□</td><td>'+esc(r.name)+'</td><td class="n">'+r.count+'</td><td class="s">'+r.sites.map(esc).join('<br>')+(r.count>r.sites.length?'<br>ほか '+(r.count-r.sites.length)+' 件':'')+'</td><td></td></tr>').join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:#888">まだありません（現場の「台帳外の品（1 行に 1 品）」に入れた品がここに出ます）</td></tr>';
     const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>台帳登録候補 '+ds+'</title><style>body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;margin:24px;color:#222}h1{font-size:18px;margin:0 0 4px}.meta{font-size:12px;color:#666;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top}th{background:#eee}.c{width:28px;text-align:center}.n{width:48px;text-align:right}.s{font-size:11px;color:#444;width:38%}th:last-child{width:90px}.bar{margin-bottom:12px}@media print{.bar{display:none}body{margin:10mm}}</style></head><body><div class="bar"><button onclick="window.print()" style="font-size:14px;padding:8px 18px">印刷</button></div><h1>台帳に載せるリスト</h1><div class="meta">'+ds+' 作成　'+rows.length+'品　（現場の「台帳外の品」から集計。台帳と同じ名前の '+skipped+' 件は除外）</div><table><thead><tr><th class="c">済</th><th>品名</th><th class="n">回数</th><th>使用現場（数量）</th><th>保有数</th></tr></thead><tbody>'+body+'</tbody></table></body></html>';
     w.document.open();w.document.write(html);w.document.close();
   }
@@ -7386,7 +7386,7 @@ const Proj = (function(){
       if(list.length)list.forEach(r=>{h+='<div class="rental-existing"><span class="re-info">'+esc(r.category)+' '+esc(r.item_name)+' × <input type="number" class="re-qty" min="1" inputmode="numeric" value="'+esc(r.qty)+'" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onchange="Proj.setRentalQty(\''+esc(r.id)+'\',this)">　'+md(r.date_start)+'〜'+md(r.date_end)+'　<span class="st-'+esc(r.status)+'" style="font-size:11px;padding:2px 8px;border-radius:999px">'+esc(r.status)+'</span></span><button type="button" class="re-del" onclick="Proj.deleteProjectRental(\''+esc(r.id)+'\',\''+pfx+'\')">削除</button></div>'});
       else h+='<div style="font-size:12px;color:var(--text-faint);margin-bottom:6px">レンタル品はありません</div>';}
     h+='<div id="rentalAddRows'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="'+esc(addFn)+'">＋ 台帳から追加</button>';
-    h+='<div class="rb-h">台帳外の品（1行に1品）</div><div id="rbExtras'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.blockAddExtra(\''+pfx+'\')">＋ 台帳外の品を追加</button>';
+    h+='<div class="rb-h">台帳外の品（1 行に 1 品）</div><div id="rbExtras'+pfx+'"></div><button type="button" class="rental-add-btn" onclick="Proj.blockAddExtra(\''+pfx+'\')">＋ 台帳外の品を追加</button>';
     h+='<div id="rbLegacy'+pfx+'Wrap" class="hidden"><div class="rb-h">以前のメモ（台帳外の品は上の行に移していく）</div><textarea id="rbLegacy'+pfx+'" class="rb-legacy"></textarea></div>';
     h+='<div id="rentalSaveBtnWrap'+pfx+'" class="hidden" style="margin-top:8px">'+(live?'<button type="button" class="rental-save-btn" onclick="Proj.saveBlock(\''+pfx+'\')">保存</button>':'')+'</div>';
     return h+'</div>';
@@ -10879,7 +10879,7 @@ const Cases = (function(){
   }
   function setDeptf(v){ _deptf=(_deptf===v?'':v); render(); }
   // 「期限切れ」チップ＝見積中のまま受付から31日以上。要対応には数えない（埋もれるので）。札の先でやるのは見送りにするか、もう一度当たるかの2択。
-  function expChip(base){ const n=(base||_cases).filter(c=>c.status==='見積中'&&QuoteAge.tier(QuoteAge.days(c.created_at))==='exp').length; if(!n&&!_qexp) return ''; return `<div class="fv-si${_qexp?' on':''}" data-f="qexp" onclick="Cases.setQexp()" title="見積中のまま受付から31日以上"><div class="n">${n}</div><div class="l">期限切れ</div></div>`; }
+  function expChip(base){ const n=(base||_cases).filter(c=>c.status==='見積中'&&QuoteAge.tier(QuoteAge.days(c.created_at))==='exp').length; if(!n&&!_qexp) return ''; return `<div class="fv-si${_qexp?' on':''}" data-f="qexp" onclick="Cases.setQexp()" title="見積中のまま受付から 31 日以上"><div class="n">${n}</div><div class="l">期限切れ</div></div>`; }
   function setQexp(){ _qexp=!_qexp; render(); }
   function childStatusFilter(){
     const groups=DEPTS.map(d=>[d.k,d.n,Object.keys(C_RANK[d.k])]);
