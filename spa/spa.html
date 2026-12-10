@@ -708,7 +708,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projDoneView td:nth-of-type(3)::before{content:'受注／見積'}
   #projDoneView td:nth-of-type(4)::before{content:'得意先'}
   #projDoneView td:nth-of-type(5)::before{content:'窓口'}
-  #projDoneView td:nth-of-type(6)::before{content:'完了日'}
+  #projDoneView td:nth-of-type(6)::before{content:'終了日'}
   #projDoneView td:nth-of-type(7)::before{content:'状態'}
   #projDoneView td:nth-of-type(8)::before{content:'経理'}
   #projDoneView td:nth-of-type(9)::before{content:'操作'}
@@ -731,7 +731,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projArchivedView td:nth-of-type(3)::before{content:'受注／見積'}
   #projArchivedView td:nth-of-type(4)::before{content:'得意先'}
   #projArchivedView td:nth-of-type(5)::before{content:'窓口'}
-  #projArchivedView td:nth-of-type(6)::before{content:'完了日'}
+  #projArchivedView td:nth-of-type(6)::before{content:'終了日'}
   #projArchivedView td:nth-of-type(7)::before{content:'状態'}
   #projArchivedView td:nth-of-type(8)::before{content:'経理'}
   #projArchivedView td:nth-of-type(9)::before{content:'操作'}
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 14:26';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1546;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 14:27';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1547;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6968,7 +6968,7 @@ const Proj = (function(){
       if(ea&&eb)return 0;if(ea)return 1;if(eb)return-1;
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
-    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
+    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'終了日'}];
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
@@ -6991,7 +6991,7 @@ const Proj = (function(){
       if(ea&&eb)return 0;if(ea)return 1;if(eb)return-1;
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
-    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
+    const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'終了日'}];
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済の案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
@@ -10885,7 +10885,7 @@ const Cases = (function(){
     const groups=DEPTS.map(d=>[d.k,d.n,Object.keys(C_RANK[d.k])]);
     const opt=(v,l)=>`<option value="${v}"${_childf===v?' selected':''}>${l}</option>`;
     let h=`<select class="child-flt" onchange="Cases.setChildf(this.value)">`;
-    h+=opt('','子の状態：すべて')+opt('__term','◆ 終端のみ（出荷済／完了／納品済）')+opt('__active','◇ 進行中の子あり');
+    h+=opt('','子の状態：すべて')+opt('__term','◆ 終端のみ（出荷済／終了／納品済）')+opt('__active','◇ 進行中の子あり');
     groups.forEach(g=>{ h+=`<optgroup label="${g[1]}">`+g[2].map(s=>opt(g[0]+':'+s,g[1]+'：'+s)).join('')+`</optgroup>`; });
     return h+`</select>`;
   }
