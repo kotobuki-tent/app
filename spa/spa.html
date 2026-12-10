@@ -3730,7 +3730,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mo-row full"><div class="mo-field"><label>金額（円・税抜）</label><input type="number" id="ce_amount" min="0" step="1"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>備考</label><textarea id="ce_note"></textarea></div></div>
       </div><div class="ce-col">
-      <div class="mo-field"><label>この案件の明細（生産・企画・販売）</label><div id="ce_children" class="ce-children"></div><div id="ce_adddept" class="ce-adddept"></div><div id="ce_rentals"></div></div>
+      <div class="mo-field"><label>この案件の明細（生産・企画制作・販売）</label><div id="ce_children" class="ce-children"></div><div id="ce_adddept" class="ce-adddept"></div><div id="ce_rentals"></div></div>
       <div class="mo-field"><label>原価明細（材料費・外注費・経費）<span class="ce-target-note">発注・請求ごとに 1 行。労務費は日報の工数から算出</span></label>
         <div id="ce_costs" class="ce-costs"></div>
         <div class="ce-cost-add">
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:11';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1502;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:14';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1503;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7180,7 +7180,7 @@ const Proj = (function(){
   function editProj(id){const d=projData.find(x=>x.id===id);if(d)openProjMo(d)}
   // 既存案件に企画を後付け：case_idと案件ヘッダを引き継いだ新規入力で開く
   let _addCaseId='', _xfType='現場';
-  function addToCase(c){openProjMo(null);$('xf_project').value=c.name||'';$('xf_our_person').value=c.our_person||'';$('xf_estimate_no').value=c.estimate_no||'';$('xf_order_no').value=c.order_no||'';$('xf_client').value=c.client||'';$('xf_person').value=c.contact||'';$('xf_amount').value=(c.amount===''||c.amount==null)?'':c.amount;Norm.setSel($('xf_status'),c.status==='見積中'?'見積中':'受注');_addCaseId=String(c.id||'');$('projMoTitleText').textContent='企画を追加：'+(c.name||'');}
+  function addToCase(c){openProjMo(null);$('xf_project').value=c.name||'';$('xf_our_person').value=c.our_person||'';$('xf_estimate_no').value=c.estimate_no||'';$('xf_order_no').value=c.order_no||'';$('xf_client').value=c.client||'';$('xf_person').value=c.contact||'';$('xf_amount').value=(c.amount===''||c.amount==null)?'':c.amount;Norm.setSel($('xf_status'),c.status==='見積中'?'見積中':'受注');_addCaseId=String(c.id||'');$('projMoTitleText').textContent='企画制作を追加：'+(c.name||'');}
 
   // ===== 保存（楽観的更新） =====
   let _savingProj=false;
@@ -10560,7 +10560,7 @@ const Cases = (function(){
   // 部門マスタ（短ラベル/長ラベル/色/並び順）。色や名前を変える時はここだけ。
   const DEPTS=[
     {k:'production', s:'生', n:'生産', c:'#d99a00'},
-    {k:'project',    s:'企', n:'企画', c:'#5a9e3a'},
+    {k:'project',    s:'企', n:'企画制作', c:'#5a9e3a'},
     {k:'sales',      s:'販', n:'販売', c:'#c763b0'}
   ];
   const DEPT=Object.fromEntries(DEPTS.map((d,i)=>[d.k,{s:d.s,n:d.n,c:d.c,o:i}]));
@@ -11317,7 +11317,7 @@ const Find=(function(){
   const $=id=>document.getElementById(id);
   const _arch=v=>v===true||v==='true'||v==='TRUE';
   let _q='', _busy=false;
-  const KIND={cases:'案件',production:'生産',project:'企画',sales:'販売'};
+  const KIND={cases:'案件',production:'生産',project:'企画制作',sales:'販売'};
   const KEYS=['name','client','contact','our_person','person','order_no','estimate_no','project','venue','supplier','notes','note','status'];
   async function open(){ $('findBg').classList.add('show'); const inp=$('findInp'); inp.value=_q; setTimeout(()=>{ inp.focus(); inp.select(); },30);
     if(!Cases.loaded()&&!_busy){ _busy=true; $('findList').innerHTML='<div class="find-empty">読み込み中...</div>'; try{ await Cases.loadAll(); }catch(e){} _busy=false; }
