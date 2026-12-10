@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:09';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1499;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:10';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1500;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6843,7 +6843,7 @@ const Proj = (function(){
     h+='</div>';
     // 週移動ボタン（チップと同じ行の右端。iller「スタートが遅れるのが嫌」2026-10-15）
     const gEnd=new Date(ganttStart);gEnd.setDate(gEnd.getDate()+ganttDays-1);
-    h+=`<div class="gantt-controls"><div class="gantt-nav"><button onclick="Proj.ganttMove(-7)">◀</button><span class="gantt-range">${ganttStart.getFullYear()}年 ${ganttStart.getMonth()+1}/${ganttStart.getDate()} 〜 ${gEnd.getMonth()+1}/${gEnd.getDate()}</span><button onclick="Proj.ganttMove(7)">▶</button><button onclick="Proj.ganttToday()">今日</button></div>`;
+    h+=`<div class="gantt-controls"><div class="gantt-nav"><button onclick="Proj.ganttMove(-7)">◀</button><span class="gantt-range">${ganttStart.getFullYear()}年 ${ganttStart.getMonth()+1}/${ganttStart.getDate()}〜${gEnd.getMonth()+1}/${gEnd.getDate()}</span><button onclick="Proj.ganttMove(7)">▶</button><button onclick="Proj.ganttToday()">今日</button></div>`;
     h+=`<select onchange="Proj.setGanttDays(this.value)"><option value="14"${ganttDays===14?' selected':''}>2週間</option><option value="21"${ganttDays===21?' selected':''}>3週間</option></select>`;
     h+=`</div></div>`;
     // 現場セクション
@@ -8181,7 +8181,7 @@ const Inv = (function(){
     const d0=new Date($('gt_d0').value+'T00:00:00'),N=Number($('gt_dn').value)||31;
     const days=[];for(let i=0;i<N;i++){const d=new Date(d0);d.setDate(d.getDate()+i);days.push(d)}
     const t=todayStr(),dstr=days.map(gtYmd);
-    const gr=$('gt_range');if(gr){const e=days[N-1];gr.textContent=`${d0.getFullYear()}年 ${d0.getMonth()+1}/${d0.getDate()} 〜 ${e.getMonth()+1}/${e.getDate()}`}
+    const gr=$('gt_range');if(gr){const e=days[N-1];gr.textContent=`${d0.getFullYear()}年 ${d0.getMonth()+1}/${d0.getDate()}〜${e.getMonth()+1}/${e.getDate()}`}
     // カテゴリチップ：件数＝この期間に動きのある品の数
     const cats=getAllCategories(),cnt={};let moving=0;
     items.forEach(i=>{if(gtRowsOf(i,dstr,N).length){cnt[i.category]=(cnt[i.category]||0)+1;moving++}});
@@ -9912,7 +9912,7 @@ const Ot = (function(){
   }
   function changeWeek(delta){const d=new Date(currentWeekStart);d.setDate(d.getDate()+7*delta);currentWeekStart=d;entries=[];render();loadAll()}
   function goThisWeek(){currentWeekStart=getMonday(new Date());entries=[];render();loadAll()}
-  function renderWeekLabel(){const dates=getWeekDates(currentWeekStart);const s=dates[0],e=dates[6];const narrow=window.innerWidth<=480;$('weekLabel').textContent=narrow?`${s.getMonth()+1}/${s.getDate()}〜${e.getMonth()+1}/${e.getDate()}`:`${s.getMonth()+1}/${s.getDate()}（月）〜 ${e.getMonth()+1}/${e.getDate()}（日）`}   // 携帯は曜日を省いて 1 行に（10/15 折り返していた）
+  function renderWeekLabel(){const dates=getWeekDates(currentWeekStart);const s=dates[0],e=dates[6];const narrow=window.innerWidth<=480;$('weekLabel').textContent=narrow?`${s.getMonth()+1}/${s.getDate()}〜${e.getMonth()+1}/${e.getDate()}`:`${s.getMonth()+1}/${s.getDate()}（月）〜${e.getMonth()+1}/${e.getDate()}（日）`}   // 携帯は曜日を省いて 1 行に（10/15 折り返していた）
 
   function switchTab(tab){
     currentTab=tab;
@@ -10279,7 +10279,7 @@ const Wb = (function(){
     const el=document.getElementById('wbBody'); if(!el)return;
     const start=_start, N=WB_N, end=addDays(start,N-1);
     const today=ymd(new Date());
-    const rangeLbl=`${start.getFullYear()}年 ${start.getMonth()+1}/${start.getDate()} 〜 ${end.getMonth()+1}/${end.getDate()}`;
+    const rangeLbl=`${start.getFullYear()}年 ${start.getMonth()+1}/${start.getDate()}〜${end.getMonth()+1}/${end.getDate()}`;
     let h='';
     h+=`<div class="wb-top">`
       +`<div class="wb-nav"><button class="wb-mbtn" onclick="Wb.prevPage()">◀</button>`
@@ -10704,7 +10704,7 @@ const Cases = (function(){
     const wlbl=['日','月','火','水','木','金','土'];
     let h=`<div class="fv-sum">${deptChips()}</div>`;
     const cEnd=new Date(_calStart);cEnd.setDate(cEnd.getDate()+_calDays-1);
-    h+=`<div class="cal-controls"><div class="cal-nav"><button onclick="Cases.calMove(-7)">◀</button><span class="cal-range">${_calStart.getFullYear()}年 ${_calStart.getMonth()+1}/${_calStart.getDate()} 〜 ${cEnd.getMonth()+1}/${cEnd.getDate()}</span><button onclick="Cases.calMove(7)">▶</button><button onclick="Cases.calToday()">今日</button></div>`;
+    h+=`<div class="cal-controls"><div class="cal-nav"><button onclick="Cases.calMove(-7)">◀</button><span class="cal-range">${_calStart.getFullYear()}年 ${_calStart.getMonth()+1}/${_calStart.getDate()}〜${cEnd.getMonth()+1}/${cEnd.getDate()}</span><button onclick="Cases.calMove(7)">▶</button><button onclick="Cases.calToday()">今日</button></div>`;
     h+=`<select class="cal-period" onchange="Cases.calSetDays(this.value)"><option value="7"${_calDays===7?' selected':''}>1週</option><option value="14"${_calDays===14?' selected':''}>2週</option><option value="21"${_calDays===21?' selected':''}>3週</option></select></div>`;
     h+=`<div class="cal-scroll"><div class="cal-grid" style="grid-template-columns:190px repeat(${_calDays},minmax(46px,1fr))">`;
     h+='<div class="cal-corner"></div>';
