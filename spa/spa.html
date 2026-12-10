@@ -3719,7 +3719,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <datalist id="caseStaffList"></datalist>
   <div class="mo-bg" id="caseEditBg">
     <div class="mo ce-mo">
-      <h2>案件を編集</h2>
+      <h2>案件編集</h2>
       <div class="ce-cols"><div class="ce-col">
       <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="ce_client"></div><div class="mo-field f3"><label>窓口</label><input id="ce_contact"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="ce_name"></div></div>
@@ -5122,7 +5122,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <!-- 編集モーダル -->
 <div class="ovl" id="editOvl">
   <div class="modal">
-    <h3>記録の編集</h3>
+    <h3>記録編集</h3>
     <div class="sub" id="m_sub"></div>
     <div class="row2">
       <div class="field"><label>区分</label>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:34';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1520;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:35';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1521;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10350,7 +10350,7 @@ const Wb = (function(){
   function setCat(k){ _edit.category=k; const box=document.getElementById('wbmCats'); if(box)[...box.children].forEach(b=>b.classList.toggle('on', b.getAttribute('data-k')===k)); }
   function showModal(){
     const m=document.getElementById('wbModal'); if(!m)return;
-    document.getElementById('wbmTitle').textContent = _edit.id ? 'メモを編集' : 'メモを追加';
+    document.getElementById('wbmTitle').textContent = _edit.id ? 'メモ編集' : 'メモ登録';
     document.getElementById('wbmPerson').textContent = _edit.person;
     document.getElementById('wbmFrom').value=_edit.date_from;
     document.getElementById('wbmTo').value=_edit.date_to;
