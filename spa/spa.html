@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 10:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1492;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1493;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6305,7 +6305,7 @@ const Prod = (function(){
       if(d.section)h+=` <span class="tag loc">${esc(d.section)}</span>`;
       h+=` <span class="tag st st-${esc(d.status)}">${esc(d.status)}</span>`;
       h+=`</div><div class="dl"><span class="d">${dlStr}</span><span class="w">${left}</span></div>`;
-      if(d.subcontractor)h+=`<div class="sub-info">外注先: ${esc(d.subcontractor)}</div>`;
+      if(d.subcontractor)h+=`<div class="sub-info">外注先：${esc(d.subcontractor)}</div>`;
       h+='</div>'});
       h+='</div></div>'});
     el.innerHTML=h;
@@ -6418,7 +6418,7 @@ const Prod = (function(){
   // ===== 案件詳細 =====
   function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${fmtDay(dl)}${diff!==null?(diff<0?' '+Math.abs(diff)+' 日超過':' あと '+diff+' 日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?fmtDay(st):'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
-    h+=`<button class="st-toggle" id="stToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
+    h+=`<button class="st-toggle" id="stToggle"><span class="st-cur">現在：<span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="stOpts">';
     ['受注','製作中','完成','出荷済'].forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${s}">${s}</button>`});
     h+='</div></div>';
@@ -7100,7 +7100,7 @@ const Proj = (function(){
     if(d.notes)h+='<div class="view-section"><h3>備考</h3><div class="view-row"><div class="view-val">'+esc(d.notes)+'</div></div></div>';
     {const mt=maintTargets(d);if(mt.length)h+='<div class="st-change"><div class="st-change-label">返ってきた品</div><button type="button" class="st-toggle" onclick="Proj.sendMaint(\''+esc(String(id))+'\')">メンテナンスへ（'+mt.length+' 件を在庫のメンテ中へ）</button></div>'}
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
-    h+=`<button class="st-toggle" id="projStToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
+    h+=`<button class="st-toggle" id="projStToggle"><span class="st-cur">現在：<span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="projStOpts">';
     ['受注','進行中','終了'].forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${s}">${s}</button>`});
     h+='</div></div>';
@@ -7335,8 +7335,8 @@ const Proj = (function(){
   function addExtraRow(containerId,name,qty){
     const wrap=$(containerId);if(!wrap)return;
     const row=document.createElement('div');row.className='rental-add-row extra-row';
-    const n=document.createElement('input');n.className='ex-name';n.placeholder='品名（例: 長机）';n.value=name||'';n.style.flex='1 1 180px';
-    const q=document.createElement('input');q.className='ex-qty';q.placeholder='数量（例: 10台）';q.value=qty||'';q.style.width='110px';
+    const n=document.createElement('input');n.className='ex-name';n.placeholder='品名（例：長机）';n.value=name||'';n.style.flex='1 1 180px';
+    const q=document.createElement('input');q.className='ex-qty';q.placeholder='数量（例：10台）';q.value=qty||'';q.style.width='110px';
     const rm=document.createElement('button');rm.type='button';rm.className='ra-rm';rm.textContent='✕';rm.onclick=()=>row.remove();
     row.appendChild(n);row.appendChild(q);row.appendChild(rm);wrap.appendChild(row);
     if(!name)n.focus();
@@ -7995,7 +7995,7 @@ const Inv = (function(){
     if(!cat)return;
     items.filter(i=>i.category===cat).forEach(i=>{
       const o=document.createElement('option');o.value=i.item_name;
-      o.textContent=i.item_name+' (保有:'+i.total_qty+')';sel.appendChild(o);
+      o.textContent=i.item_name+'（保有：'+i.total_qty+'）';sel.appendChild(o);
     });
     const o=document.createElement('option');o.value='__new__';o.textContent='＋ 一覧にない商品を追加';sel.appendChild(o);
   }
@@ -8029,7 +8029,7 @@ const Inv = (function(){
     const cat=$('xf_r_cat').value;let itemName=$('xf_r_item').value;
     const start=$('xf_r_start').value;const end=$('xf_r_end').value;
     if(itemName==='__new__'){
-      const newName=prompt('新しい商品名を入力（カテゴリ: '+cat+'）');if(!newName)return;
+      const newName=prompt('新しい商品名を入力（カテゴリ：'+cat+'）');if(!newName)return;
       const qty=prompt('保有数を入力','0');
       fireAndForget({action:'save_item',category:cat,item_name:newName,total_qty:Number(qty)||0,notes:''});
       items.push({id:'tmp_'+Date.now(),category:cat,item_name:newName,total_qty:Number(qty)||0,notes:''});
@@ -9145,7 +9145,7 @@ const Sales = (function(){
     if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;
     h+='</div>';
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
-    h+=`<button class="st-toggle" id="salesStToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
+    h+=`<button class="st-toggle" id="salesStToggle"><span class="st-cur">現在：<span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="salesStOpts">';
     SEL_ST.forEach(s=>{const on=d.status===s?' on':'';h+=`<button class="st-opt${on}" data-st="${esc(s)}">${esc(s)}</button>`});
     h+='</div></div>';
