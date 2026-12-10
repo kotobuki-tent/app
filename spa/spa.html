@@ -5437,7 +5437,7 @@ async function woffBoot(){
   }
 }
 const APP_VER='2026-12-10 13:17';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1536;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_BUILD=1537;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7931,7 +7931,7 @@ const Inv = (function(){
   function renderDiscard(){
     const f=applyRentalSort(rentals.filter(r=>r.status==='廃棄予定'));updateRentalSortArrows();
     const tb=$('discard_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の商品はありません（メンテナンスタブの「廃棄リストへ」で入れる）</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">廃棄予定の商品はありません</td></tr>';return}
     tb.innerHTML=f.map(r=>`<tr>
       <td><span class="st st-${r.status}">${r.status}</span></td>
       <td><span class="cat-tag">${esc(r.category)}</span></td>
@@ -12527,7 +12527,7 @@ const Qual = (function(){
     });
     h+='<div class="qual-card addp" onclick="Qual.openMo(null)">＋ 氏名を追加</div>';
     h+='</div>';
-    if(!people.length)h+='<div class="qual-hint">登録はありません。「＋ 氏名を追加」から登録してください。</div>';
+    if(!people.length)h+='<div class="qual-hint">登録はありません</div>';
     el.innerHTML=h;
     applySearch();
   }
@@ -12565,7 +12565,7 @@ const Qual = (function(){
           +(q&&q.category?'<span class="cat '+catCls(it.qual_id)+'">'+esc(q.category)+'</span>':'')
           +'</span><button class="rm" onclick="Qual.moRemove(\''+esc(it.qual_id)+'\')">✕</button></div>';
       });
-    }else h+='<div class="mempty">資格はありません。下から選んで追加してください。</div>';
+    }else h+='<div class="mempty">資格はありません</div>';
     h+='<div class="madd"><select onchange="Qual.moPick(this.value)"><option value="">＋ 資格を追加...</option>';
     CATS.forEach(cat=>{
       const items=sortedQuals().filter(q=>(q.category||'その他')===cat&&!held.includes(String(q.id)));
