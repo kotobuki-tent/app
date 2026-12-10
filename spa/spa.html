@@ -4014,7 +4014,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <div class="scr-head"><h1><span class="pc-t">在庫</span><span class="ph-t">メンテナンス</span></h1><input class="scr-search" id="invPcSearch" placeholder="品名・案件で検索"></div>
   <div class="sub-tabs" id="invTabs">
     <button class="sub-tab on" data-tab="gantt" onclick="Inv.switchTab('gantt')">在庫</button>
-    <button class="sub-tab" data-tab="rentals" onclick="Inv.switchTab('rentals')">貸出/予約</button>
+    <button class="sub-tab" data-tab="rentals" onclick="Inv.switchTab('rentals')">貸出／予約</button>
     <button class="sub-tab" data-tab="maint" onclick="Inv.switchTab('maint')">メンテナンス</button>
     <button class="sub-tab" data-tab="discard" onclick="Inv.switchTab('discard')">廃棄</button>
     <button class="sub-tab" data-tab="items" onclick="Inv.switchTab('items')">商品台帳</button>
@@ -4036,16 +4036,16 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         </table>
       </div>
     </div>
-    <!-- 貸出/予約 -->
+    <!-- 貸出／予約 -->
     <div id="v_rentals" class="hidden">
       <div class="fv-sum">
         <span id="rentalChips" style="display:contents"></span>
         <select id="flt_r_cat" onchange="Inv.renderRentals()" style="margin-left:auto"><option value="">全カテゴリ</option></select>
-        <button class="av-add" onclick="Inv.openRentalMo()">＋ 貸出/予約登録</button>
+        <button class="av-add" onclick="Inv.openRentalMo()">＋ 貸出／予約登録</button>
       </div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件／得意先 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="rentals_tbody"></tbody>
         </table>
       </div>
@@ -4056,7 +4056,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mt-cards" id="maintCards"></div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件／得意先 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="maint_tbody"></tbody>
         </table>
       </div>
@@ -4065,7 +4065,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div id="v_discard" class="hidden">
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件/顧客 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
+          <thead><tr><th class="rs-th" data-col="status" onclick="Inv.sortRentals('status')">状態 <span class="arrow rs-arrow" data-col="status"></span></th><th class="rs-th" data-col="category" onclick="Inv.sortRentals('category')">カテゴリ <span class="arrow rs-arrow" data-col="category"></span></th><th class="rs-th" data-col="item_name" onclick="Inv.sortRentals('item_name')">商品名 <span class="arrow rs-arrow" data-col="item_name"></span></th><th class="rs-th" data-col="qty" onclick="Inv.sortRentals('qty')">数量 <span class="arrow rs-arrow" data-col="qty"></span></th><th class="rs-th" data-col="date_start" onclick="Inv.sortRentals('date_start')">開始日 <span class="arrow rs-arrow" data-col="date_start"></span></th><th class="rs-th" data-col="date_end" onclick="Inv.sortRentals('date_end')">終了日 <span class="arrow rs-arrow" data-col="date_end"></span></th><th class="rs-th" data-col="client_name" onclick="Inv.sortRentals('client_name')">案件／得意先 <span class="arrow rs-arrow" data-col="client_name"></span></th><th>備考</th><th>操作</th></tr></thead>
           <tbody id="discard_tbody"></tbody>
         </table>
       </div>
@@ -4102,10 +4102,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     </div>
   </div>
 
-  <!-- 貸出/予約モーダル -->
+  <!-- 貸出／予約モーダル -->
   <div class="mo-bg" id="rentalMoBg">
     <div class="mo">
-      <h3 id="rentalMoTitle">貸出/予約登録</h3>
+      <h3 id="rentalMoTitle">貸出／予約登録</h3>
       <input type="hidden" id="xf_r_id">
       <div class="mo-row">
         <div class="mo-field"><label>カテゴリ *</label><select id="xf_r_cat" onchange="Inv.populateItemSelect()"><option value="">選択</option></select></div>
@@ -4120,10 +4120,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div class="mo-field"><label>終了日 *</label><input id="xf_r_end" type="date"></div>
       </div>
       <div class="mo-row full"><div class="mo-field">
-        <label>案件 / 顧客名</label>
+        <label>案件／得意先</label>
         <div style="display:flex;gap:8px">
           <select id="xf_r_project" style="flex:1" onchange="Inv.onProjectSelect()"><option value="">案件を選択</option></select>
-          <input id="xf_r_client" style="flex:1" placeholder="または顧客名を入力">
+          <input id="xf_r_client" style="flex:1" placeholder="または得意先を入力">
         </div>
       </div></div>
       <div class="mo-row full"><div class="mo-field"><label>備考</label><textarea id="xf_r_notes"></textarea></div></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:41';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1468;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:42';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1469;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -7629,7 +7629,7 @@ const Inv = (function(){
   let itemCatFilter='';
   let maintStatusFilter='';
   let rentalStatusFilter='';
-  let rentalSort={col:null,asc:true};   // 貸出/予約・メンテ・廃棄の3表で共通のソート（見出しクリック）
+  let rentalSort={col:null,asc:true};   // 貸出／予約・メンテ・廃棄の3表で共通のソート（見出しクリック）
   let ganttStart=null, ganttDays=31, ganttCat='', ganttSel='';   // 在庫ガント（ganttSel=クリックで選んだ日＝その列の残を全品に出す）
   let projStatus={};   // 現場名→ステータス（見積中の予約＝仮押さえ）
   let projClient={};   // 現場名→得意先。現場名は「得意先／現場名」で見せる（日報と同じ dispName。貸出の client_name＝現場名 は触らない。2026-11-24 iller「他のもやっといて」）
@@ -7873,7 +7873,7 @@ const Inv = (function(){
     setTimeout(()=>{_busyDel=false},1500);
   }
 
-  // ===== 貸出/予約・メンテ・廃棄の並び替え（見出しクリック。3表で共通） =====
+  // ===== 貸出／予約・メンテ・廃棄の並び替え（見出しクリック。3表で共通） =====
   function sortRentals(col){if(rentalSort.col===col)rentalSort.asc=!rentalSort.asc;else{rentalSort.col=col;rentalSort.asc=true}renderRentals();renderMaint();renderDiscard()}
   function applyRentalSort(arr){
     const c=rentalSort.col;if(!c)return arr;
@@ -7946,7 +7946,7 @@ const Inv = (function(){
     </tr>`).join('');
   }
 
-  // ===== 貸出/予約 =====
+  // ===== 貸出／予約 =====
   function setRentalFilter(v){rentalStatusFilter=v;renderRentals()}
   function renderRentals(){
     const cat=$('flt_r_cat').value;
@@ -7967,7 +7967,7 @@ const Inv = (function(){
       return true;
     }));updateRentalSortArrows();
     const tb=$('rentals_tbody');
-    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">貸出/予約データがありません</td></tr>';return}
+    if(!f.length){tb.innerHTML='<tr><td colspan="9" class="empty-msg">貸出／予約データがありません</td></tr>';return}
     const now=todayStr();
     tb.innerHTML=f.map(r=>{
       const isOverdue=r.date_end&&r.date_end<now&&r.status==='貸出中';
@@ -7998,7 +7998,7 @@ const Inv = (function(){
     const o=document.createElement('option');o.value='__new__';o.textContent='＋ 一覧にない商品を追加';sel.appendChild(o);
   }
   function openRentalMo(data){
-    $('rentalMoTitle').textContent=data?'貸出/予約編集':'貸出/予約登録';
+    $('rentalMoTitle').textContent=data?'貸出／予約編集':'貸出／予約登録';
     $('xf_r_id').value=data?data.id:'';
     $('xf_r_cat').value=data?data.category:'';
     populateItemSelect();
@@ -8101,7 +8101,7 @@ const Inv = (function(){
   }
   function deleteRental(id){
     if(_busyDel)return;
-    if(!confirm('この貸出/予約を削除しますか？'))return;
+    if(!confirm('この貸出／予約を削除しますか？'))return;
     _busyDel=true;
     fireAndForget({action:'delete_rental',id});
     rentals=rentals.filter(x=>x.id!==id);
@@ -8202,7 +8202,7 @@ const Inv = (function(){
       const od={};rows.forEach(r=>{if(gtOverdue(r))od[r.status]=(od[r.status]||0)+(Number(r.qty)||0)});
       const odTxt=Object.keys(od).map(k=>k+' '+od[k]).join('・');
       const H=4+Math.max(1,lanes.length)*22+15;
-      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎて状態がそのままの数。戻っていれば貸出/予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'未'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
+      h+=`<div class="name" data-k="1"><div class="nm"><b title="${esc(it.item_name)}">${esc(it.item_name)}</b>${odTxt?`<span class="od" title="返却日を過ぎて状態がそのままの数。戻っていれば貸出／予約で状態を直す">未返却 ${esc(odTxt)}</span>`:''}</div><span class="tot">${tot||'未'}</span></div><div class="tl" style="height:${H}px"><div class="bg" style="grid-template-columns:${grid}">`+days.map(d=>`<div class="${gtCls(d,t)}" onclick="Inv.ganttPick('${gtYmd(d)}')"></div>`).join('')+'</div>';
       bars.forEach(r=>{const st=String(r.date_start||'').slice(0,10),en=String(r.date_end||'').slice(0,10);
         const s=Math.max(0,dstr.indexOf(st)<0?(st<dstr[0]?0:N):dstr.indexOf(st));
         const bad=en<st;let e=bad?s:dstr.indexOf(en);if(e<0)e=en>dstr[N-1]?N-1:0;if(e<s)e=s;
@@ -10715,7 +10715,7 @@ const Cases = (function(){
         evs.forEach(e=>{ h+=`<span class="cal-ev${e.tentative?' tentative':''}" style="background:${tint(e.c)};color:${ink(e.c)}">${e.t}</span>`; });   // 10/29 薄い地＋色文字（iller「この death な色」）
         h+='</div>'; }); });
     h+='</div></div>';
-    h+='<div class="cal-legend">'+CAL_EV.map(e=>`<span><i style="background:${tint(e.c)};border:1px solid ${e.c}"></i>${e.t}</span>`).join('')+'<span><i style="background:'+tint('#7b6ef0')+';border:1px solid #7b6ef0"></i>貸出</span><span><i style="background:'+tint('#9a7b50')+';border:1px solid #9a7b50"></i>返却</span><span><i class="tentative"></i>目標(社内/仮)</span></div>';
+    h+='<div class="cal-legend">'+CAL_EV.map(e=>`<span><i style="background:${tint(e.c)};border:1px solid ${e.c}"></i>${e.t}</span>`).join('')+'<span><i style="background:'+tint('#7b6ef0')+';border:1px solid #7b6ef0"></i>貸出</span><span><i style="background:'+tint('#9a7b50')+';border:1px solid #9a7b50"></i>返却</span><span><i class="tentative"></i>目標（社内・仮）</span></div>';
     h+=undatedHtml();
     pane.innerHTML=h;
   }
