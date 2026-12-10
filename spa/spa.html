@@ -2462,9 +2462,12 @@ html.in-woff .portal-head{display:none}
 /* 横置きの大画面（2F の 27 インチ、1920 幅）は 3 列 × 6 段だと下が切れる（10/22 iller「下が切れてる。並びを考えて」）
    → グループは上から下へそのまま（iller「人の意識はスマホが基準だから心は縦方向」＝グループを横に並べるのは違う）、
      1 段に 7 個にして 毎日の記録 1 段・仕事 1 段・管理 1 段 の 3 段で収める。1600px 未満の窓は今までどおり 3 列 */
-@media(min-width:1600px) and (orientation:landscape){
-  /* 10/27 iller「発注依頼と発注を折り返して下の段に」＝1 段 4 個（仕事 6 は 4＋2、毎日 3・台帳 4・現場の記録 3 は 1 段） */
-  .portal-head{max-width:652px}
+/* 12/10 PC の窓（幅 700px 以上・マウス）も同じ 1 段 4 個に：PC の幅を 1500 に固定してから 1600 未満の窓が普通になり、3 列だと 仕事 7＝3＋3＋1・台帳 4＝3＋1 と端数の段が出て下も切れていた。
+   見出しと組の名前の左端はアイコンの左端に（マスは 136、アイコンは 92 で真ん中＝22px 内側） */
+@media(min-width:1600px) and (orientation:landscape),(min-width:700px) and (pointer:fine){
+  /* 10/27 iller「発注依頼と発注を折り返して下の段に」＝1 段 4 個（仕事 7 は 4＋3、毎日 3・台帳 4・現場の記録 3 は 1 段） */
+  .portal-head{max-width:652px;padding-left:22px}
+  .portal-cap{padding-left:22px}
   .portal-list{width:652px;margin-top:40px}
   .portal-rows{grid-template-columns:repeat(4,136px)}
   .portal-grp{margin-bottom:24px}
@@ -5432,8 +5435,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 14:43';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1553;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 14:48';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1554;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
