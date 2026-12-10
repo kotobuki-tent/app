@@ -4615,7 +4615,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 <div class="mo-bg" id="findBg" onclick="if(event.target===this)Find.close()"><div class="mo find-mo"><input id="findInp" type="search" placeholder="案件名・得意先・番号" autocomplete="off" oninput="Find.input(this.value)" onkeydown="Find.key(event)"><div id="findList"></div></div></div>
 <!-- クレーム（2026-11-19）：全員で書いて考える -->
 <section id="view-claim" class="hidden">
-  <div class="scr-head"><h1>不適合</h1><input class="scr-search" id="claimSearch" placeholder="お客様・内容で検索" oninput="Claim.search(this.value)"></div>
+  <div class="scr-head"><h1>不適合</h1><input class="scr-search" id="claimSearch" placeholder="得意先・内容で検索" oninput="Claim.search(this.value)"></div>
   <div class="cl-wrap"><div id="claimBody"><div class="cl-empty">読み込み中...</div></div></div>
 </section>
 <div class="mo-bg" id="claimBg"><div class="mo" style="max-width:720px"><h2 id="claimTitle">不適合</h2><div id="claimEdit"></div></div></div>
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:48';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1476;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:49';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1477;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11674,7 +11674,7 @@ const Claim=(function(){
     const sel=(k,opts,blank)=>`<select id="cle_${k}"${k==='status'?' onchange="Claim.stChg()"':''}>${blank?'<option value=""></option>':''}${opts.map(o=>`<option${o===e[k]?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
     const staff=_staff.length?_staff:[];
     let h=`<div class="mo-row pair">${f('date','日付',`<input type="date" id="cle_date" value="${esc(String(e.date||'').slice(0,10))}">`)}${f('kind','分類',`<input id="cle_kind" list="claimKindList" autocomplete="off" value="${esc(e.kind)}"><datalist id="claimKindList">${kinds().map(k=>`<option value="${esc(k)}">`).join('')}</datalist>`)}</div>`;
-    h+=`<div class="mo-row full">${f('client','お客様',`<input id="cle_client" value="${esc(e.client)}">`)}</div>`;   // 案件の欄は外した（11/19 iller「案件のことより不適合のことに特化したい」）
+    h+=`<div class="mo-row full">${f('client','得意先',`<input id="cle_client" value="${esc(e.client)}">`)}</div>`;   // 案件の欄は外した（11/19 iller「案件のことより不適合のことに特化したい」）
     h+=`<div class="mo-row full">${f('content','内容',`<textarea id="cle_content" rows="3">${esc(e.content)}</textarea>`)}</div>`;
     h+=`<div class="mo-row full">${f('cause','原因',`<textarea id="cle_cause" rows="3">${esc(e.cause)}</textarea>`)}</div>`;
     h+=`<div class="mo-row full">${f('fix','対策',`<textarea id="cle_fix" rows="3">${esc(e.fix)}</textarea>`)}</div>`;
