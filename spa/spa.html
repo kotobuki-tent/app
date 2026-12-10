@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:42';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1469;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:44';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1470;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6125,7 +6125,7 @@ const Prod = (function(){
     $('mmChips').innerHTML=`<button type="button" class="mm-chip${mmG?'':' on'}" onclick="Prod.mmGrp('')">すべて<span class="c">${mm.length}</span></button>`+grps.map(g=>`<button type="button" class="mm-chip${mmG===g?' on':''}" onclick="Prod.mmGrp('${esc(g)}')">${esc(g)}<span class="c">${mm.filter(x=>x.grp===g).length}</span></button>`).join('');
     $('mmGrpList').innerHTML=grps.map(g=>`<option value="${esc(g)}">`).join('');
     const rows=mm.filter(x=>(!mmG||x.grp===mmG)&&NZHit(x.name,mmQ)).sort((a,b)=>grps.indexOf(a.grp)-grps.indexOf(b.grp));
-    if(!rows.length){ el.innerHTML=`<div class="fab-empty">${mm.length?'該当なし':'読み込み中...'}</div>`; return; }
+    if(!rows.length){ el.innerHTML=`<div class="fab-empty">${mm.length?'該当する品はありません':'読み込み中...'}</div>`; return; }
     el.innerHTML=`<div class="mm-row hd"><span>種類</span><span>品名</span><span>単位</span><span class="r">単価</span></div>`
       +rows.map(x=>`<div class="mm-row${x._wait?' wait':''}" onclick="Prod.mmEdit('${esc(String(x.id))}')"><span class="g">${esc(x.grp)}</span><span>${esc(x.name)}</span><span>${esc(x.unit)}</span><span class="r${Number(x.price)?'':' zero'}">${mmP(x.price)}</span></div>`).join('');
   }
@@ -9360,7 +9360,7 @@ const Labor = (function(){
       ACTIVE_ST.forEach(s=>{chipHtml+=`<div class="fv-si${stFilter===s?' on':''}" onclick="Labor.setStFilter('${s}')"><div class="n" style="color:var(${stColorVar(s)})">${cnt[s]||0}</div><div class="l">${s}</div></div>`});
       chipHtml+='</div>';
     }
-    if(!list.length){$('laborContent').innerHTML=chipHtml+'<div class="empty-msg">該当する案件がありません</div>';return}
+    if(!list.length){$('laborContent').innerHTML=chipHtml+'<div class="empty-msg">該当する案件はありません</div>';return}
     let h=chipHtml+'<div class="tbl-wrap"><table class="jobs"><thead><tr>';
     // 案件一覧と同じ構え（10/15 iller）：案件名、受注／見積は上下、納期、延べ工数、人数、状態
     h+='<th>案件名</th><th>受注／見積</th><th>納期</th><th class="num">延べ工数</th><th class="num">人数</th><th>状態</th>'+((isArchive||isLaborArc)?'<th></th>':'');
@@ -9616,7 +9616,7 @@ const Daily = (function(){
         if(os.length){h+=`<div class="af-pick-g">${esc(c.label)}</div>`+os.map(item).join('');n+=os.length}
       }else if(c.value&&(!q||c.value==='other')){h+=item(c)}
     });
-    list.innerHTML=(q&&!n)?'<div class="af-pick-none">当てはまる案件はありません</div>'+h:h;
+    list.innerHTML=(q&&!n)?'<div class="af-pick-none">該当する案件はありません</div>'+h:h;
     list.scrollTop=0;
   }
   function openProjPick(){
@@ -11331,7 +11331,7 @@ const Find=(function(){
     (d.production||[]).forEach(r=>push('production',r,bareName(r.client,r.project),[r.client,r.status,r.deadline?'納期 '+day(r.deadline):'']));
     (d.project||[]).forEach(r=>push('project',r,bareName(r.client,r.project),[r.client,r.venue,r.status,r.date_event?'本番 '+day(r.date_event):'']));
     (d.sales||[]).forEach(r=>push('sales',r,bareName(r.client,r.project),[r.client,r.status]));
-    if(!out.length){ box.innerHTML='<div class="find-empty">見つかりません</div>'; return; }
+    if(!out.length){ box.innerHTML='<div class="find-empty">該当する案件はありません</div>'; return; }
     out.sort((a,b)=>(a.arch?1:0)-(b.arch?1:0));   // 生きている物を先に、アーカイブは後ろ
     const show=out.slice(0,60);
     box.innerHTML=show.map(x=>`<div class="find-row${x.arch?' arch':''}" onclick="Find.go('${x.kind}','${esc(String(x.id))}')"><span class="find-kind k-${x.kind}">${KIND[x.kind]}</span><div class="find-txt"><div class="find-t">${esc(x.title)}</div><div class="find-s">${esc(x.sub)}${x.arch?'　アーカイブ':''}</div></div></div>`).join('')
@@ -11438,7 +11438,7 @@ const Po = (function(){
     const raw=String(inp.value||'').trim(); const exact=raw&&list.some(c=>caseLabel(c)===raw||dispName(c.client,c.name)===raw);
     // 打った文字が案件に無い時は、その文字をそのまま件名にする候補を先頭に（自由記述できることを見せる。10/23 iller「自由記述ができるかどうか不明」）
     const free=raw&&!exact?`<div class="po-pick-it" onmousedown="Po.pickSet(this.dataset.v)" data-v="${esc(raw)}">${esc(raw)}　<small>案件なし</small></div>`:'';
-    box.innerHTML=free+(list.length?list.map(c=>`<div class="po-pick-it" onmousedown="Po.pickSet(this.textContent)">${esc(caseLabel(c))}</div>`).join(''):''); if(!box.innerHTML) box.innerHTML='<div class="po-pick-none">該当なし</div>'; box.style.display='block'; }
+    box.innerHTML=free+(list.length?list.map(c=>`<div class="po-pick-it" onmousedown="Po.pickSet(this.textContent)">${esc(caseLabel(c))}</div>`).join(''):''); if(!box.innerHTML) box.innerHTML='<div class="po-pick-none">該当する案件はありません</div>'; box.style.display='block'; }
   function pickSet(v){ const inp=_pickInp||$('pof_case'); if(inp) inp.value=v; pickHide(); }
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') pickHide(); });
   function pickHide(){ setTimeout(()=>{ document.querySelectorAll('.po-pick-list').forEach(box=>{ box.style.display='none'; }); },150); }   // モーダルは section の外に出したので #view-po 限定を外す（10/23 iller「選ばない限り閉じられない」）
