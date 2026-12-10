@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:27';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1507;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:28';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1508;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11708,7 +11708,7 @@ const Claim=(function(){
     _pend[e.id]={row,at:Date.now(),upd:now};
     const i=_list.findIndex(x=>x.id===e.id); if(i>=0) _list[i]=Object.assign({},_list[i],row); else _list.push(row);
     const q=e._q||[]; if(q.length){ setTimeout(()=>q.forEach(p=>send(p)),2500); }
-    toast(e.isNew?'書きました':'保存しました');
+    toast('保存しました');
     $('claimBg').classList.remove('show'); _edit=null; render();
     setTimeout(loadAll,q.length?9000:6000);
   }
