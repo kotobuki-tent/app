@@ -1072,9 +1072,9 @@ html.in-woff #v_gantt .gt .hd{top:0}
   /* 列ラベル（車両：車両名称/ナンバー/車種/全長/全幅/全高/車検満了/自賠責満了/任意保険満了/操作） */
   #adminView td:nth-of-type(2)::before{content:'ナンバー'}
   #adminView td:nth-of-type(3)::before{content:'名称'}
-  #adminView td:nth-of-type(4)::before{content:'全長(mm)'}
-  #adminView td:nth-of-type(5)::before{content:'全幅(mm)'}
-  #adminView td:nth-of-type(6)::before{content:'全高(mm)'}
+  #adminView td:nth-of-type(4)::before{content:'全長（mm）'}
+  #adminView td:nth-of-type(5)::before{content:'全幅（mm）'}
+  #adminView td:nth-of-type(6)::before{content:'全高（mm）'}
   #adminView td:nth-of-type(7)::before{content:'車検満了'}
   #adminView td:nth-of-type(8)::before{content:'自賠責満了'}
   #adminView td:nth-of-type(9)::before{content:'任意保険満了'}
@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:51';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1541;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:54';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1542;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6147,7 +6147,7 @@ const Prod = (function(){
     const id=mmEditId||('U'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)), row={id,grp,name,unit,price};
     mmSend({action:'save_item',...row});
     const i=mm.findIndex(r=>String(r.id)===id); if(i>=0)mm[i]={...mm[i],...row}; else mm.push({...row,_wait:1});
-    mmDrop(); closeFabMo('matEditBg'); renderMatMaster(); toast(mmEditId?'保存しました':`${name} を足しました`); setTimeout(()=>{ mmDrop(); loadMatMaster(true); },8000);
+    mmDrop(); closeFabMo('matEditBg'); renderMatMaster(); toast('保存しました'); setTimeout(()=>{ mmDrop(); loadMatMaster(true); },8000);
   }
   function mmDel(){ if(mmBusy||!mmEditId)return; const x=mm.find(r=>String(r.id)===mmEditId); if(!x)return;
     if(!confirm(`${x.name} を一覧から削除しますか？`))return;
