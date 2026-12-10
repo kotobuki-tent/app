@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 13:04';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1524;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 13:05';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1525;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5778,7 +5778,7 @@ function moneySummary(){
   bg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
   bg.innerHTML='<div style="background:var(--surface);border-radius:14px;max-width:420px;width:100%;padding:22px 24px;font-size:14px;line-height:1.7;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
     +'<div style="font-weight:500;font-size:16px;margin-bottom:10px;color:var(--text)">いまの積み上げ</div>'
-    +'<div id="mnyBody" style="color:var(--text-dim)">計算中…</div>'
+    +'<div id="mnyBody" style="color:var(--text-dim)">計算中...</div>'
     +'<button class="mny-close" style="display:block;width:100%;margin-top:14px;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer">閉じる</button></div>';
   document.body.appendChild(bg);
   bg.querySelector('.mny-close').onclick=()=>bg.remove();
@@ -6293,7 +6293,7 @@ const Prod = (function(){
       const cls=d._urgN<=0?'urgent':d._urgN===1?'thisweek':'twoweeks';
       const dlStr=dl?`納期 ${fmtDay(dl)}`:'納期 未定';
       const left=diff===null?'—':diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日';
-      const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中…</span>':'';
+      const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中...</span>':'';
       const dupBadge=dupCnt[dupKey(d)]>1?'<span class="badge dup">重複?</span>':'';
       // 見出しは「得意先／物件名」（iller 10/15「TSP太陽／ぼうさい国体 こう見たい」）。名前に「／」が既にあればそのまま、無ければ得意先を頭に付けて表示（データは触らない）
       const title=dispName(d.client,d.project);
@@ -6791,7 +6791,7 @@ const Proj = (function(){
       h+=`<div class="fv-grp"><div class="fv-grp-hd"><span class="dot ${g.dot}"></span><b>${g.label}</b><span>${g.items.length} 件</span></div><div class="fv-cards">`;
       g.items.forEach(d=>{
         const cls=d._urgN===0||d._urgN===888?'urgent':d._urgN===1?'thisweek':'twoweeks';
-        const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中…</span>':'';
+        const tmpBadge=String(d.id||'').startsWith('tmp_')?'<span class="tmp-badge">保存中...</span>':'';
         const sc=STC[d.status]||['var(--text-faint)','var(--surface3)'];
         h+=`<div class="fv-card ${cls}" data-id="${d.id}"><div class="top"><span class="pname">${esc(dispName(d.client,d.project))}${tmpBadge}</span>${staleBadge(d,'project')}${QuoteAge.forChild(d)}</div>`;
         h+=`<div class="meta">`;   // 得意先は見出しに入ったので出さない。担当者は受注番号の前
