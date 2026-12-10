@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 14:27';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1547;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 14:30';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1548;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5576,9 +5576,9 @@ function rowStale(d, dept){
   const first=s=>{let m=null;if(s)String(s).split(',').forEach(x=>{const dd=parseD(x.trim());if(dd&&(!m||dd<m))m=dd});return m;};
   const doneD = dept==='project' ? (last(d.date_teardown)||last(d.date_event)) : parseD(d.deadline);
   const startD = dept==='project' ? (first(d.date_load_in)||first(d.date_setup)) : parseD(d.start_date);
-  const f=[];
-  if(inv && !term) f.push('経理済なのに未完了');
-  if(!term && doneD && doneD<today) f.push('予定日経過・未完了');
+  const f=[], NOT={production:'未出荷',project:'未終了',sales:'未納品'}[dept]||'未完了';
+  if(inv && !term) f.push('経理済なのに'+NOT);
+  if(!term && doneD && doneD<today) f.push('予定日経過・'+NOT);
   if((st==='見積中'||st==='受注') && startD && startD<today) f.push('着手遅れ');
   return f.length ? f : null;
 }
@@ -6416,7 +6416,7 @@ const Prod = (function(){
   }
 
   // ===== 案件詳細 =====
-  function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${fmtDay(dl)}${diff!==null?(diff<0?' '+Math.abs(diff)+' 日超過':' あと '+diff+' 日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?fmtDay(st):'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
+  function viewProd(id){const d=prodData.find(x=>String(x.id)===String(id));if(!d)return;currentViewId=id;const dl=parseD(d.deadline);const diff=dl?diffDays(dl,today):null;const dlStr=dl?`${fmtDay(dl)}${diff!==null?(diff<0?' '+Math.abs(diff)+' 日超過':' あと '+diff+' 日'):''}`:'未定';const st=parseD(d.start_date);const stStr=st?fmtDay(st):'';let h='<div class="pv-list">';if(d.our_person)h+=vr('担当者',d.our_person);if(d.estimate_no)h+=vr('見積番号',d.estimate_no);if(d.order_no)h+=vr('受注番号',d.order_no);h+=vr('得意先',d.client);h+=vr('窓口',d.person);h+=vr('作業場所',d.section);if(d.subcontractor)h+=vr('外注先',d.subcontractor);if(stStr)h+=vr('作業開始予定日',stStr);h+=`<div class="view-row"><div class="view-label">納期</div><div class="view-val pv-dl"><input type="date" class="pv-date" id="pvDeadline" value="${esc(d.deadline||'')}" onchange="Prod.setDeadline(this.value)"><span class="pv-dl-note">${esc(dl?(diff<0?Math.abs(diff)+' 日超過':diff===0?'今日':'あと '+diff+' 日'):'未定')}</span></div></div>`;if(d.notes)h+=`<div class="view-row pv-notes"><div class="view-label">備考</div><div class="view-val">${esc(d.notes)}</div></div>`;h+='</div>';const _t=$('prodViewTitle');if(_t)_t.textContent=dispName(d.client,d.project)||'案件詳細';
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="stToggle"><span class="st-cur">現在：<span class="st-cur-badge">${esc(d.status||'—')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="stOpts">';
@@ -7070,16 +7070,16 @@ const Proj = (function(){
     if(d.venue)h+=vr('会場名',d.venue);
     if(d.address)h+=vr('住所',d.address);
     h+='</div><div class="view-section"><h3>日程</h3>';
-    if(d.date_load_in)h+=vr('搬入',fmtDates(d.date_load_in));
-    if(d.date_setup)h+=vr('設営',fmtDates(d.date_setup));
-    if(d.date_event)h+=vr('本番',fmtDates(d.date_event));
-    if(d.date_teardown)h+=vr('撤去',fmtDates(d.date_teardown));
-    if(d.date_make_start)h+=vr('作業開始',fmtDates(d.date_make_start));
-    if(d.date_make_end)h+=vr('完成',fmtDates(d.date_make_end));
+    if(d.date_load_in)h+=vr('搬入日',fmtDates(d.date_load_in));
+    if(d.date_setup)h+=vr('設営日',fmtDates(d.date_setup));
+    if(d.date_event)h+=vr('本番日',fmtDates(d.date_event));
+    if(d.date_teardown)h+=vr('撤去日',fmtDates(d.date_teardown));
+    if(d.date_make_start)h+=vr('作業開始日',fmtDates(d.date_make_start));
+    if(d.date_make_end)h+=vr('完成日',fmtDates(d.date_make_end));
     if(d.type==='納品'){const dd=deliveryRaw(d);
-    if(dd)h+=vr('納品',fmtDates(dd));
-    }else if(d.date_rental_out)h+=vr('貸出',fmtDates(d.date_rental_out));
-    if(d.date_rental_return)h+=vr('返却',fmtDates(d.date_rental_return));
+    if(dd)h+=vr('納品日',fmtDates(dd));
+    }else if(d.date_rental_out)h+=vr('貸出日',fmtDates(d.date_rental_out));
+    if(d.date_rental_return)h+=vr('返却日',fmtDates(d.date_rental_return));
     if(d.date_out||d.date_in){const oi=defaultDatesFromProj(d);h+=vr('倉庫にない期間',(oi[0]?fmtDates(oi[0]):'')+'〜'+(oi[1]?fmtDates(oi[1]):''))}
     h+='</div>';
     if(d.people_load_in||d.people_setup||d.people_event||d.people_teardown){h+='<div class="view-section"><h3>人数（予定）</h3>';
