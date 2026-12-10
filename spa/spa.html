@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:29';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1512;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:31';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1513;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -6150,7 +6150,7 @@ const Prod = (function(){
     mmDrop(); closeFabMo('matEditBg'); renderMatMaster(); toast(mmEditId?'保存しました':`${name} を足しました`); setTimeout(()=>{ mmDrop(); loadMatMaster(true); },8000);
   }
   function mmDel(){ if(mmBusy||!mmEditId)return; const x=mm.find(r=>String(r.id)===mmEditId); if(!x)return;
-    if(!confirm(`${x.name} を一覧から削除しますか`))return;
+    if(!confirm(`${x.name} を一覧から削除しますか？`))return;
     mmBusy=true; setTimeout(()=>{mmBusy=false},1500);
     mmSend({action:'delete_item',id:mmEditId}); mm=mm.filter(r=>String(r.id)!==mmEditId);
     mmDrop(); closeFabMo('matEditBg'); renderMatMaster(); toast('削除しました'); setTimeout(()=>{ mmDrop(); loadMatMaster(true); },8000);
@@ -11844,7 +11844,7 @@ const Est=(function(){
     if(!_edit)return; const e=read();
     if(!e.client&&!e.name){ toast('得意先か案件名を入力してください',true); return; }
     const items=clean(e.items), t=tot(items), now=new Date().toISOString();
-    if(t.p>0&&(t.p-t.c)/t.p*100<35&&!confirm('粗利率が 35% を切っています（'+rate(t.c,t.p)+'）。このまま保存しますか')) return;   // 35% は守る線（11/24 iller「基本35%は死守しろ」）。売価がまだ無い時は聞かない
+    if(t.p>0&&(t.p-t.c)/t.p*100<35&&!confirm('粗利率が 35% を切っています（'+rate(t.c,t.p)+'）。このまま保存しますか？')) return;   // 35% は守る線（11/24 iller「基本35%は死守しろ」）。売価がまだ無い時は聞かない
     if(guard())return;
     const row={id:e.id,date:e.date,client:e.client,contact:e.contact,name:e.name,our_person:e.our_person,note:e.note,items:JSON.stringify(items),cost_total:String(t.c),price_total:String(t.p),updated_at:now};
     _pend[e.id]={at:Date.now(),upd:now,row};
