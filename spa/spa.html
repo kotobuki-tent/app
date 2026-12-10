@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 09:58';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1485;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:59';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1486;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5807,11 +5807,11 @@ function moneySummary(){
     _moneyTotal=total;updateMoneyBadges();
     let h='';
     ['生','企','販','mix','none'].forEach(k=>{const g=groups[k];if(!g.n)return;
-      h+='<div style="display:flex;justify-content:space-between;padding:4px 0;color:var(--text)"><span>'+g.label+'（'+g.n+'件）</span><span style="font-variant-numeric:tabular-nums">¥'+g.sum.toLocaleString()+'</span></div>';
+      h+='<div style="display:flex;justify-content:space-between;padding:4px 0;color:var(--text)"><span>'+g.label+'（'+g.n+' 件）</span><span style="font-variant-numeric:tabular-nums">¥'+g.sum.toLocaleString()+'</span></div>';
     });
     if(!cnt)h='<div style="color:var(--text-faint)">金額が入っている案件がありません</div>';
-    h+='<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-weight:500;color:var(--text)"><span>合計（'+cnt+'件／'+live.length+'案件中）</span><span style="font-variant-numeric:tabular-nums">¥'+total.toLocaleString()+'</span></div>';
-    if(quote.n)h+='<div style="display:flex;justify-content:space-between;padding-top:6px;color:var(--text-dim);font-size:13px"><span>見積中（'+quote.n+'件・合計外）</span><span style="font-variant-numeric:tabular-nums">¥'+quote.sum.toLocaleString()+'</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-weight:500;color:var(--text)"><span>合計（'+cnt+' 件／'+live.length+'案件中）</span><span style="font-variant-numeric:tabular-nums">¥'+total.toLocaleString()+'</span></div>';
+    if(quote.n)h+='<div style="display:flex;justify-content:space-between;padding-top:6px;color:var(--text-dim);font-size:13px"><span>見積中（'+quote.n+' 件・合計外）</span><span style="font-variant-numeric:tabular-nums">¥'+quote.sum.toLocaleString()+'</span></div>';
     el.innerHTML=h;
   });
 }
@@ -6334,7 +6334,7 @@ const Prod = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'deadline',label:'納期'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">出荷済の案件（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">出荷済の案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -6357,7 +6357,7 @@ const Prod = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'deadline',label:'納期'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -6655,7 +6655,7 @@ const Proj = (function(){
       r.date_start=nd[0];r.date_end=nd[1];n++;
       fireAndForget({dept:'inventory',action:'save_rental',...r});
     });
-    if(n)toast('レンタル品'+n+'件の日付を現場の日程に揃えました');
+    if(n)toast('レンタル品 '+n+' 件の日付を現場の日程に揃えました');
   }
 
   // ===== ステータス変更検知 =====
@@ -6847,10 +6847,10 @@ const Proj = (function(){
     h+=`<select onchange="Proj.setGanttDays(this.value)"><option value="14"${ganttDays===14?' selected':''}>2週間</option><option value="21"${ganttDays===21?' selected':''}>3週間</option></select>`;
     h+=`</div></div>`;
     // 現場セクション
-    h+=`<div class="gantt-section-hd">現場<span class="count">${siteItems.length}件</span></div>`;
+    h+=`<div class="gantt-section-hd">現場<span class="count">${siteItems.length} 件</span></div>`;
     h+=buildGanttTable(siteItems,dates,'現場データがありません','現場');
     // レンタルセクション
-    h+=`<div class="gantt-section-hd">レンタル<span class="count">${rentalItems.length}件</span></div>`;
+    h+=`<div class="gantt-section-hd">レンタル<span class="count">${rentalItems.length} 件</span></div>`;
     h+=buildGanttTable(rentalItems,dates,'レンタル案件はありません','レンタル');
     h+='<div class="gantt-legend"><span><span class="dot" style="background:#378add"></span>現場</span><span><span class="dot" style="background:#1f5f9e"></span>本番の日</span><span><span class="dot" style="background:#1d9e75"></span>レンタル</span><span><span class="dot" style="background:#7f77dd"></span>製作</span><span><span class="dot" style="background:#378add;opacity:.45"></span>見積中</span></div>';
     // 車両バッティング
@@ -6920,7 +6920,7 @@ const Proj = (function(){
     }
     // モバイル用カード
     h+='<div class="prj-cards">';
-    if(sectionLabel)h+=`<div class="prj-group-label">${esc(sectionLabel)}　${items.length}件</div>`;
+    if(sectionLabel)h+=`<div class="prj-group-label">${esc(sectionLabel)}　${items.length} 件</div>`;
     if(!items.length){h+=`<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:13px">${emptyMsg}</div>`;}
     else{
       items.forEach(d=>{
@@ -6969,7 +6969,7 @@ const Proj = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した案件（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -6992,7 +6992,7 @@ const Proj = (function(){
       va=String(va).toLowerCase();vb=String(vb).toLowerCase();return va<vb?(projDoneSort.asc?-1:1):va>vb?(projDoneSort.asc?1:-1):0
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'_endDate',label:'完了日'}];
-    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+'件）</span></div>';
+    let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+' 件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
     h+='<th>状態</th><th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -7098,7 +7098,7 @@ const Proj = (function(){
     h+='</div>'}if(d.material)h+='<div class="view-section"><h3>材料・仕入</h3><div class="view-row"><div class="view-val">'+esc(d.material)+'</div></div></div>';
     if(d.type!=='製作')h+='<div class="rental-add-section"><h3>レンタル品</h3><div id="pvBlockHost"></div></div>';   // 製作（鉄工所）はレンタル品なし
     if(d.notes)h+='<div class="view-section"><h3>備考</h3><div class="view-row"><div class="view-val">'+esc(d.notes)+'</div></div></div>';
-    {const mt=maintTargets(d);if(mt.length)h+='<div class="st-change"><div class="st-change-label">返ってきた品</div><button type="button" class="st-toggle" onclick="Proj.sendMaint(\''+esc(String(id))+'\')">メンテナンスへ（'+mt.length+'件を在庫のメンテ中へ）</button></div>'}
+    {const mt=maintTargets(d);if(mt.length)h+='<div class="st-change"><div class="st-change-label">返ってきた品</div><button type="button" class="st-toggle" onclick="Proj.sendMaint(\''+esc(String(id))+'\')">メンテナンスへ（'+mt.length+' 件を在庫のメンテ中へ）</button></div>'}
     h+='<div class="st-change"><div class="st-change-label">状態変更</div>';
     h+=`<button class="st-toggle" id="projStToggle"><span class="st-cur">現在: <span class="st-cur-badge">${esc(d.status||'-')}</span></span><span class="st-caret">変更<span class="st-arrow">▼</span></span></button>`;
     h+='<div class="st-opts" id="projStOpts">';
@@ -7319,7 +7319,7 @@ const Proj = (function(){
       fireAndForget({dept:'inventory',action:'save_rental',...rental});
     }
     _busyRental=true;
-    toast(items.length+'件登録しました'+(initSt!=='予約'?'（'+initSt+'）':''));
+    toast(items.length+' 件登録しました'+(initSt!=='予約'?'（'+initSt+'）':''));
     if(pfx){_setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});const w=$('rentalAddRows'+pfx);if(w)w.innerHTML='';const sw=$('rentalSaveBtnWrap'+pfx);if(sw)sw.classList.add('hidden');refreshRentalPanels(pfx)}
     else{const d=projData.find(x=>x.project===projectName);
     if(d)viewProj(d.id);}
@@ -7366,8 +7366,8 @@ const Proj = (function(){
       const e=map.get(k)||{name:it.name,count:0,sites:[]};e.count++;if(e.sites.length<3)e.sites.push(String(d.project||'')+(it.qty?'（'+it.qty+'）':''));map.set(k,e)})});
     const rows=[...map.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
     const t=new Date(),ds=t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate();
-    const body=rows.length?rows.map((r,i)=>'<tr><td class="c">□</td><td>'+esc(r.name)+'</td><td class="n">'+r.count+'</td><td class="s">'+r.sites.map(esc).join('<br>')+(r.count>r.sites.length?'<br>ほか'+(r.count-r.sites.length)+'件':'')+'</td><td></td></tr>').join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:#888">まだありません（現場の「台帳外の品（1行に1品）」に入れた品がここに出ます）</td></tr>';
-    const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>台帳登録候補 '+ds+'</title><style>body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;margin:24px;color:#222}h1{font-size:18px;margin:0 0 4px}.meta{font-size:12px;color:#666;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top}th{background:#eee}.c{width:28px;text-align:center}.n{width:48px;text-align:right}.s{font-size:11px;color:#444;width:38%}th:last-child{width:90px}.bar{margin-bottom:12px}@media print{.bar{display:none}body{margin:10mm}}</style></head><body><div class="bar"><button onclick="window.print()" style="font-size:14px;padding:8px 18px">印刷</button></div><h1>台帳に載せるリスト</h1><div class="meta">'+ds+' 作成　'+rows.length+'品　（現場の「台帳外の品」から集計。台帳と同じ名前の'+skipped+'件は除外）</div><table><thead><tr><th class="c">済</th><th>品名</th><th class="n">回数</th><th>使用現場（数量）</th><th>保有数</th></tr></thead><tbody>'+body+'</tbody></table></body></html>';
+    const body=rows.length?rows.map((r,i)=>'<tr><td class="c">□</td><td>'+esc(r.name)+'</td><td class="n">'+r.count+'</td><td class="s">'+r.sites.map(esc).join('<br>')+(r.count>r.sites.length?'<br>ほか '+(r.count-r.sites.length)+' 件':'')+'</td><td></td></tr>').join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:#888">まだありません（現場の「台帳外の品（1行に1品）」に入れた品がここに出ます）</td></tr>';
+    const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>台帳登録候補 '+ds+'</title><style>body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;margin:24px;color:#222}h1{font-size:18px;margin:0 0 4px}.meta{font-size:12px;color:#666;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top}th{background:#eee}.c{width:28px;text-align:center}.n{width:48px;text-align:right}.s{font-size:11px;color:#444;width:38%}th:last-child{width:90px}.bar{margin-bottom:12px}@media print{.bar{display:none}body{margin:10mm}}</style></head><body><div class="bar"><button onclick="window.print()" style="font-size:14px;padding:8px 18px">印刷</button></div><h1>台帳に載せるリスト</h1><div class="meta">'+ds+' 作成　'+rows.length+'品　（現場の「台帳外の品」から集計。台帳と同じ名前の '+skipped+' 件は除外）</div><table><thead><tr><th class="c">済</th><th>品名</th><th class="n">回数</th><th>使用現場（数量）</th><th>保有数</th></tr></thead><tbody>'+body+'</tbody></table></body></html>';
     w.document.open();w.document.write(html);w.document.close();
   }
   function projRentalsText(id){const d=projData.find(x=>String(x.id)===String(id));return d?String(d.rentals||''):null}
@@ -7524,7 +7524,7 @@ const Proj = (function(){
     if(!t.length)return;
     t.forEach(r=>{r.date_start=nd[0];r.date_end=nd[1];fireAndForget({dept:'inventory',action:'save_rental',...r})});
     _setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});
-    toast('レンタル品'+t.length+'件の日付を現場の日程に揃えました');
+    toast('レンタル品 '+t.length+' 件の日付を現場の日程に揃えました');
   }
   // 現場ステータス→レンタル品ステータス連動：進行中になったら「予約」を「貸出中」へ
   function cascadeRentalStatus(projectName,newSt){
@@ -7533,7 +7533,7 @@ const Proj = (function(){
     if(!targets.length)return;
     targets.forEach(r=>{r.status='貸出中';fireAndForget({dept:'inventory',action:'save_rental',...r})});
     _setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});
-    toast('レンタル品'+targets.length+'件を貸出中にしました');
+    toast('レンタル品 '+targets.length+' 件を貸出中にしました');
   }
   // ステータス変更の実行部
   function applyProjStatus(d,id,newSt){
@@ -7566,7 +7566,7 @@ const Proj = (function(){
       targets.forEach(r=>{r.status='メンテ中';fireAndForget({dept:'inventory',action:'save_rental',...r})});
       _setCache('project',{proj:projData,rent:rentalsData,inv:inventoryItems});
       App._loaded['inv']=false;
-      toast('レンタル品'+targets.length+'件をメンテナンスへ送りました');
+      toast('レンタル品 '+targets.length+' 件をメンテナンスへ送りました');
       setTimeout(()=>{_busyMaint=false},1500);
       viewProj(id);render()};
     bg.querySelector('#mcNo').onclick=()=>bg.remove();
@@ -9037,7 +9037,7 @@ const Sales = (function(){
       return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0;
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'状態'}];
-    let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">納品済・見送りの案件（${items.length}件）</span></div>`;
+    let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">納品済・見送りの案件（${items.length} 件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -9077,7 +9077,7 @@ const Sales = (function(){
       return va<vb?(archiveSort.asc?-1:1):va>vb?(archiveSort.asc?1:-1):0;
     });
     const cols=[{key:'project',label:'案件名'},{key:'our_person',label:'担当者'},{key:'order_no',label:'受注／見積'},{key:'client',label:'得意先'},{key:'person',label:'窓口'},{key:'supplier',label:'仕入先'},{key:'amount',label:'金額'},{key:'deadline',label:'納期'},{key:'status',label:'状態'}];
-    let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（${items.length}件）</span></div>`;
+    let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（${items.length} 件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
     h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
@@ -9422,13 +9422,13 @@ const Labor = (function(){
   function fireAndForget(body){Pending.track(body&&body.dept,body,_ffSend);_ffSend(body)}
   function setArchive(id,on){
     if(_arcBusy)return;
-    if(!confirm(on?'この工数をアーカイブへ移しますか？（一覧から見えなくなります）':'アーカイブを解除して一覧に戻しますか？'))return;
+    if(!confirm(on?'この工数をアーカイブに送りますか？':'この工数をアーカイブから戻しますか？'))return;
     _arcBusy=true;setTimeout(()=>_arcBusy=false,1500);
     const job=allJobs.find(x=>String(x.id)===String(id));if(!job){_arcBusy=false;return}
     job.labor_archived=on?'TRUE':'';
     _setCache('labor',{jobs:allJobs});
     fireAndForget({dept:'labor',action:on?'archive':'unarchive',id:job.id});
-    renderTable();toast(on?'工数アーカイブへ移動しました':'アーカイブ解除しました');
+    renderTable();toast(on?'アーカイブに送りました':'アーカイブから戻しました');
     setTimeout(loadAll,8000);
   }
   function toggleArchive(){
@@ -9720,7 +9720,7 @@ const Daily = (function(){
     const totalMin=entries.reduce((s,e)=>s+(parseInt(e.minutes,10)||0),0);
     const fmtTotal=(m)=>{if(!m)return'';const h=Math.floor(m/60),r=m%60;const big=`<span style="font-size:16px">${m}</span>`;const inner=h===0?(big+'分'):(big+'分 ('+h+'時間'+(r?r+'分':'')+')');return`<span style="font-size:15px;font-weight:500;color:var(--text);margin-left:12px">合計 ${inner}</span>`};
     if(!entries.length){el.innerHTML=`<h3>${dateLabel}の記録</h3><div class="empty-msg" style="padding:20px">まだ${dateLabel}の記録はありません</div>`;return}
-    let h=`<h3>${dateLabel}の記録（${entries.length}件）${fmtTotal(totalMin)}</h3>`;
+    let h=`<h3>${dateLabel}の記録（${entries.length} 件）${fmtTotal(totalMin)}</h3>`;
     entries.forEach(e=>{
       const mins=parseInt(e.minutes,10)||0;
       const minsLabel=mins?`<span style="color:var(--text-dim);font-size:12px;margin-left:8px">${mins}分</span>`:'';
@@ -9791,7 +9791,7 @@ const Daily = (function(){
       const st=staffList.find(s=>String(s.employee_no)===String(empNo));const name=st?st.name:('社員'+empNo);
       const totalMins=entries.reduce((sum,e)=>sum+(parseInt(e.minutes,10)||0),0);
       const isMe=String(empNo)===String(me);
-      dvRows+=`<tr class="dv-emp"><td colspan="4"><span class="dv-empname">${esc(name)}</span>${isMe?'<span class="dv-me">（自分）</span>':''}<span class="dv-empmeta">${entries.length}件 ・ 合計 ${totalMins}分</span></td></tr>`;
+      dvRows+=`<tr class="dv-emp"><td colspan="4"><span class="dv-empname">${esc(name)}</span>${isMe?'<span class="dv-me">（自分）</span>':''}<span class="dv-empmeta">${entries.length} 件 ・ 合計 ${totalMins}分</span></td></tr>`;
       entries.forEach(e=>{
         const mins=parseInt(e.minutes,10)||0;
         const isTmp=String(e.id).startsWith('tmp_');const editable=isMe&&!isTmp;
@@ -10638,7 +10638,7 @@ const Cases = (function(){
         ? `<span class="todo-chase">督促先 <b>${esc(c.our_person)}</b></span>`
         : `<span class="todo-chase todo-chase-none">担当者未設定</span>`;
       const acts = c.status==='完了'
-        ? `<button class="todo-btn arch" onclick="Cases.archive('${id}')">アーカイブ</button>`
+        ? `<button class="todo-btn arch" onclick="Cases.archive('${id}')">アーカイブへ</button>`
         : chase;
       h+=`<div class="todo-card">
         <div class="todo-name" onclick="Cases.openEdit('${id}')">${esc(c.name||'(無題)')}</div>
@@ -10680,7 +10680,7 @@ const Cases = (function(){
     if(_deptf) und=und.filter(c=>caseDepts(c.id)[_deptf]);
     und.sort((a,b)=>(CASE_ST.indexOf(b.status)-CASE_ST.indexOf(a.status))||String(b.created_at||'').localeCompare(String(a.created_at||'')));
     if(!und.length) return '';
-    let h=`<div class="cal-undated"><div class="cal-und-hd" onclick="Cases.toggleUnd()"><span class="cal-und-caret">${_undOpen?'▼':'▶'}</span> 日程未定 <b>${und.length}件</b></div>`;
+    let h=`<div class="cal-undated"><div class="cal-und-hd" onclick="Cases.toggleUnd()"><span class="cal-und-caret">${_undOpen?'▼':'▶'}</span> 日程未定 <b>${und.length} 件</b></div>`;
     if(_undOpen){ h+='<div class="cal-und-list">';
       und.forEach(c=>{
         h+=`<button class="cal-und-card" onclick="Cases.openEdit('${esc(c.id)}')">${deptBadges(c.id)}<span class="cal-und-name">${esc(c.name||'(無題)')}</span><span class="cal-und-st">${esc(c.status||'')}</span></button>`; });
@@ -10838,7 +10838,7 @@ const Cases = (function(){
       const base=rows.slice();
       if(_deptf) rows=rows.filter(c=>caseDepts(c.id)[_deptf]);
       const settled=_cases.filter(c=>!_arch(c.archived)&&c.status==='完了'&&_inv(c.invoiced)).length;
-      const bar = settled ? `<div class="todo-bulkbar"><span class="tb-txt">締め待ち（現場が完了済・経理済）が <b>${settled}件</b>。アーカイブで片付けられます。</span><button class="todo-bulk-btn" onclick="Cases.archiveSettled()">締め待ち ${settled}件を一括アーカイブ</button></div>` : '';
+      const bar = settled ? `<div class="todo-bulkbar"><span class="tb-txt">締め待ち（現場が完了済・経理済）が <b>${settled} 件</b>。アーカイブで片付けられます。</span><button class="todo-bulk-btn" onclick="Cases.archiveSettled()">締め待ち ${settled} 件を一括アーカイブ</button></div>` : '';
       pane.innerHTML=`<div class="fv-sum">${deptChips(base)}</div>`+unmList()+bar+(rows.length?caseTodoList(rows):(_unm.length?'':'<div class="cases-empty">対応待ちの案件はありません</div>'));   // 先頭に「予定にあるが案件なし」（10/30）
       return;
     }
@@ -10922,7 +10922,7 @@ const Cases = (function(){
         +`<td class="ct-no"><div class="ct-main">${esc(c.order_no||'')}</div><div class="ct-sub">${esc(c.estimate_no||'')}</div></td>`
         +`<td style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">${(c.amount&&Number(c.amount)>0)?'¥'+Number(c.amount).toLocaleString():''}</td>`
         +`<td class="ct-st"${stop}>${c.status==='中止'?'<span class="case-st-stop">中止</span>':`<select class="case-st-sel" data-st="${esc(c.status||'')}" onchange="Cases.setStatus('${id}',this.value)">${CASE_ST.map(s=>`<option${c.status===s?' selected':''}>${s}</option>`).join('')}</select>`}${c.cancel==='あり'?'<span class="case-cancel">キャンセル料</span>':''}<label class="ct-inv" title="経理"><input type="checkbox" class="sw" ${_inv(c.invoiced)?'checked':''} onchange="Cases.toggleInv('${id}')"><span>経理</span></label></td>`
-        +`<td class="ct-ops" style="white-space:nowrap"${stop}><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu">${archd?`<button type="button" onclick="Cases.unarchive('${id}')">戻す</button>`:`<button type="button" onclick="Cases.archive('${id}')">アーカイブへ</button>`}${manage?`<button type="button" class="del" onclick="Cases.del('${id}')">削除</button>`:''}</div></div></td>`
+        +`<td class="ct-ops" style="white-space:nowrap"${stop}><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu">${archd?`<button type="button" onclick="Cases.unarchive('${id}')">アーカイブ解除</button>`:`<button type="button" onclick="Cases.archive('${id}')">アーカイブへ</button>`}${manage?`<button type="button" class="del" onclick="Cases.del('${id}')">削除</button>`:''}</div></div></td>`
         +`</tr>`;
     });
     h+=`</tbody></table><div class="tbl-foot"><span>${rows.length} 件</span></div></div>`;
@@ -10938,24 +10938,24 @@ const Cases = (function(){
     $('caseSlogBg').classList.add('show'); }
   function closeSlog(){ $('caseSlogBg').classList.remove('show'); }
   function toggleInv(id){ const c=_find(id); if(!c)return; const nv=!_inv(c.invoiced); c.invoiced=nv; fireAndForget({dept:'cases',action:'invoiced',id,invoiced:nv}); _invalidateDepts(); }
-  function archive(id){ if(!confirm('この案件をアーカイブへ移しますか？（一覧から見えなくなります）'))return; const c=_find(id); if(c)c.archived=true; fireAndForget({dept:'cases',action:'archive',id}); toast('アーカイブしました'); render(); setTimeout(moneyFetch,8000); }
+  function archive(id){ if(!confirm('この案件をアーカイブに送りますか？'))return; const c=_find(id); if(c)c.archived=true; fireAndForget({dept:'cases',action:'archive',id}); toast('アーカイブに送りました'); render(); setTimeout(moneyFetch,8000); }
   // 締め待ち（完了・経理済）を一括アーカイブ。状態変更の代行ではなく、現場が完了済のものの書類整理。
   function archiveSettled(){
     const settled=_cases.filter(c=>!_arch(c.archived)&&c.status==='完了'&&_inv(c.invoiced));
     if(!settled.length){ toast('締め待ちはありません'); return; }
-    if(!confirm('締め待ち '+settled.length+'件を一括アーカイブします。\n（現場が完了にした・経理済の案件を書類整理）\n\nよろしいですか？'))return;
+    if(!confirm('締め待ち '+settled.length+' 件を一括でアーカイブに送ります。\n（現場が完了にした・経理済の案件を書類整理）\n\nよろしいですか？'))return;
     settled.forEach((c,i)=>{ c.archived=true; setTimeout(()=>fireAndForget({dept:'cases',action:'archive',id:c.id}), i*120); });
-    toast(settled.length+'件をアーカイブしました'); render();
+    toast(settled.length+' 件をアーカイブに送りました'); render();
     setTimeout(loadAll, settled.length*120+8000);
   }
-  function unarchive(id){ if(!confirm('この案件を一覧に戻しますか？'))return; const c=_find(id); if(c)c.archived=false; fireAndForget({dept:'cases',action:'unarchive',id}); toast('元に戻しました'); render(); setTimeout(moneyFetch,8000); }
+  function unarchive(id){ if(!confirm('この案件をアーカイブから戻しますか？'))return; const c=_find(id); if(c)c.archived=false; fireAndForget({dept:'cases',action:'unarchive',id}); toast('アーカイブから戻しました'); render(); setTimeout(moneyFetch,8000); }
   function del(id){
     const kids=_children[String(id)]||[];
     const L={production:'生産',project:'企画制作',sales:'販売'};
     let msg='この案件を削除しますか？';
     if(kids.length){
       const lines=kids.map(k=>`・[${L[k.dept]||k.dept}] ${String(k.project||'').trim()}（${k.status||''}）`).join('\n');
-      msg=`この案件を削除します。\n紐づく明細 ${kids.length}件も一緒に削除されます（取り消せません）：\n\n${lines}\n\nよろしいですか？`;
+      msg=`この案件を削除します。\n紐づく明細 ${kids.length} 件も一緒に削除されます（取り消せません）：\n\n${lines}\n\nよろしいですか？`;
     }
     if(!confirm(msg))return;
     _cases=_cases.filter(c=>String(c.id)!==String(id));
@@ -11254,7 +11254,7 @@ const Cases = (function(){
     if(useProd)_dests.push('生産');
     if(useProj)_dests.push('企画制作');
     if(useSales)_dests.push('販売');
-    if(!confirm(`「${projectName}」を登録します。\n\n登録先：${_dests.join(' ＋ ')}${rRows.length?`\nレンタル品：${rRows.length}件`:''}\n\nこの内容でよろしいですか？`))return;
+    if(!confirm(`「${projectName}」を登録します。\n\n登録先：${_dests.join(' ＋ ')}${rRows.length?`\nレンタル品：${rRows.length} 件`:''}\n\nこの内容でよろしいですか？`))return;
 
     _busy=true; setTimeout(()=>_busy=false,1500);
     const case_id=newCaseId();
@@ -11299,7 +11299,7 @@ const Cases = (function(){
     posts.forEach((b,i)=>setTimeout(()=>fireAndForget(b), i*300));
     _cases.unshift(parent);
     if(rRows.length){ try{ Proj.saveProjectRentals(projectName,'_cf',true); }catch(e){} }
-    toast(`案件を登録しました（${posts.length}件／${case_id}）${rRows.length?`＋レンタル品${rRows.length}件`:''}`); setTimeout(moneyFetch,8000);
+    toast(`案件を登録しました（${posts.length} 件／${case_id}）${rRows.length?`＋レンタル品 ${rRows.length} 件`:''}`); setTimeout(moneyFetch,8000);
     App._loaded['prod']=false; App._loaded['proj']=false; App._loaded['sales']=false;
     _tab='list'; render();
     setTimeout(loadAll,8000);
@@ -12164,7 +12164,7 @@ async function exportCsv(){
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='アルコールチェック_'+ym+'.csv';
   document.body.appendChild(a);a.click();a.remove();
-  toast('CSVを出力しました（'+data.length+'件）');
+  toast('CSVを出力しました（'+data.length+' 件）');
 }
 
 function reloadAll(){boot();toast('更新しました');}
@@ -12339,9 +12339,9 @@ function ngList(){return Object.keys(itemState).filter(n=>itemState[n].status===
 function updateSummary(){
   const ng=ngList();
   const s=$('fk_summary');
-  if(ng.length){s.classList.add('ng');$('fk_sumTxt').textContent='否 '+ng.length+'件 ／ 不具合は使用中止してサービス窓口へ';}
+  if(ng.length){s.classList.add('ng');$('fk_sumTxt').textContent='否 '+ng.length+' 件 ／ 不具合は使用中止してサービス窓口へ';}
   else{s.classList.remove('ng');$('fk_sumTxt').textContent='すべて良';}
-  $('fk_btnRec').textContent=ng.length?('否ありで記録（'+ng.length+'件）'):'点検を記録';
+  $('fk_btnRec').textContent=ng.length?('否ありで記録（'+ng.length+' 件）'):'点検を記録';
   $('fk_btnRec').classList.toggle('ng',ng.length>0);
 }
 
@@ -12442,7 +12442,7 @@ async function exportCsv(){
   }
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,`${y}年${m}月`);
   XLSX.writeFile(wb,'フォークリフト点検_'+ym+'.xlsx');
-  toast('Excel を出力しました（記録 '+data.length+'件）');
+  toast('Excel を出力しました（記録 '+data.length+' 件）');
 }
 
 
