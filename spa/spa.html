@@ -5436,8 +5436,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 10:35';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1521;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 10:36';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1522;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -9284,7 +9284,7 @@ const Labor = (function(){
   const SLOG_UNREAD_KEY='prod_status_unread';
   const ACTIVE_ST=['見積中','受注','製作中','完成'];
 
-  function fmtMin(min){if(!min)return'0分';const h=Math.floor(min/60),m=min%60;if(h===0)return min+'分';return min+'分 <span class="mins-hint">('+h+'時間'+(m?m+'分':'')+')</span>'}
+  function fmtMin(min){if(!min)return'0 分';const h=Math.floor(min/60),m=min%60;if(h===0)return min+' 分';return min+' 分<span class="mins-hint">（'+h+' 時間'+(m?' '+m+' 分':'')+'）</span>'}
   function stColorVar(s){return{'製作中':'--green','進行中':'--green','発注済':'--green','入荷済':'--green','完成':'--cyan','出荷済':'--cyan','納品済':'--cyan','終了':'--cyan'}[s]||'--text'}   // 灰／緑／青の 1 本（10/15）
 
   function setView(v){
@@ -9718,12 +9718,12 @@ const Daily = (function(){
     const isToday=dateStr(writeDate)===dateStr(today);const dateLabel=isToday?'今日':'この日';
     // 合計分数の計算と表示文字列
     const totalMin=entries.reduce((s,e)=>s+(parseInt(e.minutes,10)||0),0);
-    const fmtTotal=(m)=>{if(!m)return'';const h=Math.floor(m/60),r=m%60;const big=`<span style="font-size:16px">${m}</span>`;const inner=h===0?(big+'分'):(big+'分 ('+h+'時間'+(r?r+'分':'')+')');return`<span style="font-size:15px;font-weight:500;color:var(--text);margin-left:12px">合計 ${inner}</span>`};
+    const fmtTotal=(m)=>{if(!m)return'';const h=Math.floor(m/60),r=m%60;const big=`<span style="font-size:16px">${m}</span>`;const inner=h===0?(big+' 分'):(big+' 分（'+h+' 時間'+(r?' '+r+' 分':'')+'）');return`<span style="font-size:15px;font-weight:500;color:var(--text);margin-left:12px">合計 ${inner}</span>`};
     if(!entries.length){el.innerHTML=`<h3>${dateLabel}の記録</h3><div class="empty-msg" style="padding:20px">${dateLabel}の記録はありません</div>`;return}
     let h=`<h3>${dateLabel}の記録（${entries.length} 件）${fmtTotal(totalMin)}</h3>`;
     entries.forEach(e=>{
       const mins=parseInt(e.minutes,10)||0;
-      const minsLabel=mins?`<span style="color:var(--text-dim);font-size:12px;margin-left:8px">${mins}分</span>`:'';
+      const minsLabel=mins?`<span style="color:var(--text-dim);font-size:12px;margin-left:8px">${mins} 分</span>`:'';
       const isTmp=String(e.id).startsWith('tmp_');
       const actions=isTmp?'<span style="color:var(--text-faint);font-size:11px">保存中...</span>':`<button class="act-btn" onclick="Daily.editEntry('${esc(e.id)}')">編集</button> <button class="act-btn del" onclick="Daily.delEntry('${esc(e.id)}')">削除</button>`;
       h+=`<div class="saved-entry"><div class="se-main"><div class="se-proj">${esc(entryName(e))}</div><div class="se-action">${esc(e.work||e.action||'')}${minsLabel}</div></div><div class="se-actions">${actions}</div></div>`;
@@ -9791,13 +9791,13 @@ const Daily = (function(){
       const st=staffList.find(s=>String(s.employee_no)===String(empNo));const name=st?st.name:('社員'+empNo);
       const totalMins=entries.reduce((sum,e)=>sum+(parseInt(e.minutes,10)||0),0);
       const isMe=String(empNo)===String(me);
-      dvRows+=`<tr class="dv-emp"><td colspan="4"><span class="dv-empname">${esc(name)}</span>${isMe?'<span class="dv-me">（自分）</span>':''}<span class="dv-empmeta">${entries.length} 件 ・ 合計 ${totalMins}分</span></td></tr>`;
+      dvRows+=`<tr class="dv-emp"><td colspan="4"><span class="dv-empname">${esc(name)}</span>${isMe?'<span class="dv-me">（自分）</span>':''}<span class="dv-empmeta">${entries.length} 件 ・ 合計 ${totalMins} 分</span></td></tr>`;
       entries.forEach(e=>{
         const mins=parseInt(e.minutes,10)||0;
         const isTmp=String(e.id).startsWith('tmp_');const editable=isMe&&!isTmp;
         const editBtn=editable?`<button class="act-btn dv-edit" onclick="Daily.gotoEditFromView('${esc(e.id)}','${esc(e.date||'')}')">編集</button>`:'';
         const note=e.note?`<div class="dv-note">${esc(e.note)}</div>`:'';
-        dvRows+=`<tr class="dv-row"><td class="dv-proj${e.project_type==='other'?' dv-free':''}" data-l="案件">${e.project_type==='other'?'<span class="dv-free-tag">自由記述</span>':''}${esc(entryName(e))}${note}</td><td class="dv-work" data-l="作業">${esc(e.work||e.action||'')}</td><td class="dv-min" data-l="時間">${mins?mins+'分':''}</td><td class="dv-actc">${editBtn}</td></tr>`;
+        dvRows+=`<tr class="dv-row"><td class="dv-proj${e.project_type==='other'?' dv-free':''}" data-l="案件">${e.project_type==='other'?'<span class="dv-free-tag">自由記述</span>':''}${esc(entryName(e))}${note}</td><td class="dv-work" data-l="作業">${esc(e.work||e.action||'')}</td><td class="dv-min" data-l="時間">${mins?mins+' 分':''}</td><td class="dv-actc">${editBtn}</td></tr>`;
       });
     });
     if(dvRows) h+=`<div class="dv-tblwrap"><table class="dv-tbl"><thead><tr><th>案件</th><th>作業</th><th class="r">時間</th><th></th></tr></thead><tbody>${dvRows}</tbody></table></div>`;
@@ -10791,7 +10791,7 @@ const Cases = (function(){
     const row=(x,extra)=>`<tr data-cid="${esc(x.c.id)}" onclick="Cases.openEdit('${esc(x.c.id)}')"${extra?' class="dim"':''}>`
       +`<td${x.isFinal?' class="fin'+(x.rate!=null&&x.rate<30?' bad':'')+'"':''}><div class="ct-main">${esc(dispName(x.c.client,x.c.name))}${x.c.cancel==='あり'?'<span class="case-cancel">キャンセル料</span>':''}</div><div class="ct-sub">${who(x.c)}</div></td>`
       +`<td class="num">${x.sales?yen(x.sales):'<span class="faint">金額なし</span>'}</td>`
-      +`<td class="num cost"><span class="sz-fin${x.isFinal?' on':''}">${x.isFinal?'確定':'仮'}</span>${x.cost?yen(x.cost):'<span class="faint">原価なし</span>'}${x.after>0?`<div class="sz-after">確定後に追加 ${yen(x.after)}</div>`:''}${x.redo.total>0?`<div class="sz-redo">やり直し ${yen(x.redo.total)}${x.redo.minutes?'・'+(Math.round(x.redo.minutes/6)/10)+'h':''}</div>`:''}<div class="sz-parts"><span><em>労務費</em>${Math.round(x.labor).toLocaleString('ja-JP')}<small>${Math.round((Number(x.p.minutes)||0)/6)/10}h</small></span>${COST_KINDS.map(k=>{ const v=Math.round(Number((x.p.k||{})[k])||0); const cls=v>0?'':(costNoneSet(x.c).has(k)?' zero-ok':' zero-miss'); return `<span class="${cls.trim()}"><em>${COST_LABEL[k]}</em>${v.toLocaleString('ja-JP')}</span>`; }).join('')}${(()=>{ const v=Math.round(Number((x.p.k||{})['やり直し'])||0); return `<span class="${v>0?'redo':''}"><em>やり直し</em>${v.toLocaleString('ja-JP')}</span>`; })()}</div></td>`
+      +`<td class="num cost"><span class="sz-fin${x.isFinal?' on':''}">${x.isFinal?'確定':'仮'}</span>${x.cost?yen(x.cost):'<span class="faint">原価なし</span>'}${x.after>0?`<div class="sz-after">確定後に追加 ${yen(x.after)}</div>`:''}${x.redo.total>0?`<div class="sz-redo">やり直し ${yen(x.redo.total)}${x.redo.minutes?'・'+(Math.round(x.redo.minutes/6)/10)+' h':''}</div>`:''}<div class="sz-parts"><span><em>労務費</em>${Math.round(x.labor).toLocaleString('ja-JP')}<small>${Math.round((Number(x.p.minutes)||0)/6)/10}h</small></span>${COST_KINDS.map(k=>{ const v=Math.round(Number((x.p.k||{})[k])||0); const cls=v>0?'':(costNoneSet(x.c).has(k)?' zero-ok':' zero-miss'); return `<span class="${cls.trim()}"><em>${COST_LABEL[k]}</em>${v.toLocaleString('ja-JP')}</span>`; }).join('')}${(()=>{ const v=Math.round(Number((x.p.k||{})['やり直し'])||0); return `<span class="${v>0?'redo':''}"><em>やり直し</em>${v.toLocaleString('ja-JP')}</span>`; })()}</div></td>`
       +`<td class="num${x.gp!=null&&x.gp<0?' bad':''}">${x.gp!=null?ym(x.gp):'—'}</td>`
       +`<td class="rate">${x.rate!=null?`<span class="sz-bar-bg"><span class="sz-bar-fg${rateCls(x.rate)}" style="width:${Math.max(0,Math.min(100,x.rate))}%"></span></span><span class="sz-pct${rateCls(x.rate)}">${Math.round(x.rate)}%</span>`:`<span class="faint">${x.sales?'原価明細か日報が入ると出る':'金額を入れると出る'}</span>`}</td></tr>`;
     if(!items.length){ h+='<div class="cases-empty">'+(_szPeriod==='__fin'?'確定した案件はありません':'この期間の案件はありません')+'</div>'; pane.innerHTML=h; return; }
@@ -10981,7 +10981,7 @@ const Cases = (function(){
   function costMissing(c,p){ const none=costNoneSet(c), k=(p&&p.k)||{}; return COST_KINDS.filter(x=>!(Number(k[x])>0)&&!none.has(x)); }   // 採算：まだ確認されていない区分
   function renderCosts(){ const el=$('ce_costs'); if(!el)return; const rows=_costs.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
     const fmt=n=>'¥'+Number(n||0).toLocaleString('ja-JP'); const md=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[2]}/${+m[3]}`:'';};
-    const hm=m=>{m=Number(m)||0; const h=Math.floor(m/60), r=m%60; return h+'時間'+(r?r+'分':'');};
+    const hm=m=>{m=Number(m)||0; const h=Math.floor(m/60), r=m%60; return h+' 時間'+(r?' '+r+' 分':'');};
     const total=rows.reduce((s,x)=>s+(Number(x.amount)||0),0);
     let h='';
     if(rows.length){
