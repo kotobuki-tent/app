@@ -5,7 +5,7 @@ description: SEQUENCE LAB の GAS バックエンド (Code.gs) を変更・デ�
 
 # GAS (Code.gs) を変更する手順
 
-GAS 正本 = `Code.gs`（iCloud `~/Library/Mobile Documents/com~apple~CloudDocs/♿️SEQUENCE LAB/GAS/Code.gs`、git リポジトリ外・約1500行）。フロント (`spa/spa.html`) は単一エンドポイント `const API=...exec` に `?dept=` で投げるだけ。サーバー側の振り分け・cascade・rollup は全部ここ。
+GAS 正本 = `Code.gs`（iCloud `~/Library/Mobile Documents/com~apple~CloudDocs/♿️SEQUENCE LAB/GAS/Code.gs`、git リポジトリ外・約4500行）。フロント (`spa/spa.html`) は単一エンドポイント `const API=...exec` に `?dept=` で投げるだけ。サーバー側の振り分け・cascade・rollup は全部ここ。
 
 ## 手順
 

@@ -67,6 +67,17 @@ LINE WORKS（WOFF）から入った人のうち、**案件画面を開けるの�
 | `staff_qualifications` | 資格の保有記録（employee_no×qual_id）。SPAの「資格」画面＝個人カード→モーダルのプルダウンで付け外し |
 | `card_loans` | カード（いないカード＝ホームセンターの売掛会員カード／AMS カード・ETC カード＝出張のレンタカー用）の持ち出し/返却ログ。name・out_at・return_at・card（`いない`／`AMS`／`ETC`、空＝いない。2026-10-22 Code.gs v135）。SPAの「カード」画面から記録。氏名は在籍の全員から選ぶ（`in_card` は使っていない） |
 | `materials` | 材料の品の一覧（id・grp＝種類・name・unit・price＝単価・hidden）。2026-4 の棚卸しの表から 副資材 232 品（糸・資材・スラス・ハトメ・バンジー・ファスナー・ベルト・マジックテープ・ロープ＋ケダー）と 生地 120 品（1m の単価）。足す・直す・消すは 生産 →「材料」タブ（消す＝hidden に 1）。GAS が無ければ作る（2026-12-07 Code.gs v158〜v161） |
+| `case_costs` | 案件の原価明細（id・case_id・date・kind＝材料／外注／経費／やり直し・vendor・item・amount・note・created_at）。案件の編集の窓から入れる。使った材料の行は note が `mat:<id>` |
+| `purchase_orders` | 発注依頼と発注書（id・created_at・status＝依頼／発注書／発注済／取消・case_id・case_name・order_no・person＝記入者・vendor＝仕入先・kind・items＝明細の JSON・deadline・deliver_to・note・sent_at・sent_by・cost_ids・updated_at・sender＝発注者・po_no＝KT の通し番号・memo） |
+| `estimates` | 原価計算（id・est_no＝KM の通し番号・case_id・date・client・contact・name・our_person・items＝明細の JSON・cost_total・price_total・note・created_at・updated_at）。保存すると見積中の案件を 1 件作る |
+| `claims` | 不適合（id・date・client・case_id・case_name・kind・content・cause・fix・owner・due・status＝考え中／対策決定／対策済み・done_note・photos＝Drive のファイル id・reporter・created_at・updated_at） |
+| `claim_notes` | 不適合への意見（id・claim_id・name・text・created_at） |
+| `wb_notes` | 予定ボードの 1 件（id・date_from・date_to・person・text・category・memo・updated_at） |
+| `wb_people` | 予定ボードの氏名（id・name・sort） |
+| `punch_days` | その日に KOT で出勤の打刻があった人（date・codes・updated_at）。事務所の iMac が書く |
+| `fabric_in`・`fabric_out` | 生地台帳（入荷／裁断・戻し・調整）。画面のボタンは 2026-12-07 に外した＝今は使っていない |
+| `auth_log` | 入口の身元確認の記録（at・dept・action・how・who・ok・cid・reject） |
+| `pw_vault`・`pay_vault` | PW の台帳・給料台帳（id・saved_at・cid・blob）。中身はブラウザで暗号にした文字列だけ。業務管理の画面からは使わない |
 | `material_use` | 使った材料の記録（id・date・order_id・case_id・mat_id・grp・item・qty・unit・price・amount・person・cost_id・created_at）。生産のカードの窓「使った材料」から記録。案件があり金額が付く行は `case_costs` に材料費を 1 行書く（note `mat:<id>`、その id が cost_id）。在庫の数は引かない |
 
 ## バックアップ・運用（GAS）

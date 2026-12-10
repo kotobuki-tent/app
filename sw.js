@@ -2,10 +2,10 @@
 // SEQUENCE LAB Service Worker
 // ============================================================
 // バージョンを上げるとキャッシュが全更新される。
-// HTML/CSS/JS を変更したら必ずこの数字をインクリメントすること。
-// 例: "v1" → "v2" → "v3" ...
+// PRECACHE_URLS の物（manifest.json・アイコン）を変えた時だけ、この数字を上げる。
+// spa.html は stale-while-revalidate で配るので、変えても上げなくていい。
 // ============================================================
-const CACHE_VERSION = 'v161';
+const CACHE_VERSION = 'v162';
 const CACHE_NAME = `sequence-lab-${CACHE_VERSION}`;
 
 // プリキャッシュ対象（アプリシェル）

@@ -1,7 +1,7 @@
 {
   "name": "業務管理",
   "short_name": "業務管理",
-  "description": "寿テント 業務管理アプリ（SPA版）",
+  "description": "寿テント 業務管理アプリ（SEQUENCE LAB）",
   "start_url": "./spa.html",
   "scope": "./",
   "display": "standalone",
