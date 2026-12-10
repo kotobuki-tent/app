@@ -456,7 +456,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #prodArchive td:nth-of-type(6)::before{content:'窓口'}
   #prodArchive td:nth-of-type(7)::before{content:'納期'}
   #prodArchive td:nth-of-type(8)::before{content:'状態'}
-  #prodArchive td:nth-of-type(9)::before{content:'伝票'}
+  #prodArchive td:nth-of-type(9)::before{content:'経理'}
   #prodArchive td:nth-of-type(10)::before{content:'操作'}
   #prodArchive td:empty{display:none}
   #prodArchive td .act-btn{padding:8px 12px;font-size:13px;background:var(--surface2);border-radius:6px}
@@ -481,7 +481,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #prodArchived td:nth-of-type(6)::before{content:'窓口'}
   #prodArchived td:nth-of-type(7)::before{content:'納期'}
   #prodArchived td:nth-of-type(8)::before{content:'状態'}
-  #prodArchived td:nth-of-type(9)::before{content:'伝票'}
+  #prodArchived td:nth-of-type(9)::before{content:'経理'}
   #prodArchived td:nth-of-type(10)::before{content:'操作'}
   #prodArchived td:empty{display:none}
   #prodArchived td .act-btn{padding:8px 12px;font-size:13px;background:var(--surface2);border-radius:6px}
@@ -713,7 +713,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projDoneView td:nth-of-type(6)::before{content:'窓口'}
   #projDoneView td:nth-of-type(7)::before{content:'完了日'}
   #projDoneView td:nth-of-type(8)::before{content:'状態'}
-  #projDoneView td:nth-of-type(9)::before{content:'伝票'}
+  #projDoneView td:nth-of-type(9)::before{content:'経理'}
   #projDoneView td:nth-of-type(10)::before{content:'操作'}
   #projDoneView td:empty{display:none}
   #projDoneView td .act-btn{padding:8px 12px;font-size:13px;background:var(--surface2);border-radius:6px}
@@ -737,7 +737,7 @@ html.in-woff .portal-wrap{justify-content:flex-start;padding:16px 12px;min-heigh
   #projArchivedView td:nth-of-type(6)::before{content:'窓口'}
   #projArchivedView td:nth-of-type(7)::before{content:'完了日'}
   #projArchivedView td:nth-of-type(8)::before{content:'状態'}
-  #projArchivedView td:nth-of-type(9)::before{content:'伝票'}
+  #projArchivedView td:nth-of-type(9)::before{content:'経理'}
   #projArchivedView td:nth-of-type(10)::before{content:'操作'}
   #projArchivedView td:empty{display:none}
   #projArchivedView td .act-btn{padding:8px 12px;font-size:13px;background:var(--surface2);border-radius:6px}
@@ -1159,7 +1159,7 @@ html.in-woff #v_gantt .gt .hd{top:0}
   /* 物件名（1列目）大きく、ラベル非表示 */
   #adminView td:nth-of-type(1),#archiveView,#salesArchivedView td:nth-of-type(1){font-size:15px;font-weight:500;padding:2px 0 8px;border-bottom:1px solid var(--surface3);margin-bottom:6px;display:block}
   #adminView td:nth-of-type(1)::before,#archiveView,#salesArchivedView td:nth-of-type(1)::before{display:none}
-  /* 列ラベル（販売：物件名/担当者/見積/受注/得意先/窓口/仕入先/金額/納期/ステータス/伝票/操作） */
+  /* 列ラベル（販売：物件名/担当者/見積/受注/得意先/窓口/仕入先/金額/納期/ステータス/経理/操作） */
   #adminView td:nth-of-type(2)::before,#archiveView,#salesArchivedView td:nth-of-type(2)::before{content:'担当'}
   #adminView td:nth-of-type(3)::before,#archiveView,#salesArchivedView td:nth-of-type(3)::before{content:'見積'}
   #adminView td:nth-of-type(4)::before,#archiveView,#salesArchivedView td:nth-of-type(4)::before{content:'受注'}
@@ -1169,7 +1169,7 @@ html.in-woff #v_gantt .gt .hd{top:0}
   #adminView td:nth-of-type(8)::before,#archiveView,#salesArchivedView td:nth-of-type(8)::before{content:'金額'}
   #adminView td:nth-of-type(9)::before,#archiveView,#salesArchivedView td:nth-of-type(9)::before{content:'納期'}
   #adminView td:nth-of-type(10)::before,#archiveView,#salesArchivedView td:nth-of-type(10)::before{content:'ステータス'}
-  #adminView td:nth-of-type(11)::before,#archiveView,#salesArchivedView td:nth-of-type(11)::before{content:'伝票'}
+  #adminView td:nth-of-type(11)::before,#archiveView,#salesArchivedView td:nth-of-type(11)::before{content:'経理'}
   #adminView td:nth-of-type(12)::before,#archiveView,#salesArchivedView td:nth-of-type(12)::before{content:'操作'}
   /* 空セルは隠す */
   #adminView td:empty,#archiveView,#salesArchivedView td:empty{display:none}
@@ -1729,7 +1729,7 @@ table.jobs tr:last-child td{border-bottom:none}
 /* ===== モバイル(@media 480px)共通微調整 ===== */
 
 /* ===== モバイル時：admin/archive/archived テーブルをカード化 工場ボード風コンパクト =====
-   行クリックで編集モーダル開く方式。操作列・伝票列・ステータスselect列は隠す。
+   行クリックで編集モーダル開く方式。操作列・経理列・ステータスselect列は隠す。
 ========================================================================== */
 @media(max-width:480px),(orientation:portrait) and (pointer:coarse){
   /* 対象セレクタ：3アプリ × 3ビュー = 9セレクタ */
@@ -1791,7 +1791,7 @@ table.jobs tr:last-child td{border-bottom:none}
   #view-veh #adminView td:empty {
     display:none !important;
   }
-  /* ステータスselect / 伝票checkbox / 操作ボタンが入ったtdは非表示（モーダル経由で操作） */
+  /* ステータスselect / 経理checkbox / 操作ボタンが入ったtdは非表示（モーダル経由で操作） */
   #prodArchive td[onclick*="stopPropagation"], #prodArchived td[onclick*="stopPropagation"],
   #projDoneView td[onclick*="stopPropagation"], #projArchivedView td[onclick*="stopPropagation"],
   #salesAdminView td[onclick*="stopPropagation"], #archiveView td[onclick*="stopPropagation"], #salesArchivedView td[onclick*="stopPropagation"],
@@ -3367,7 +3367,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   #view-cases .ct-more:hover{color:var(--accent);text-decoration:none}
   #view-cases .child-flt{border:none;background:var(--surface3);border-radius:8px;padding:7px 12px;font:500 13px/1.2 'Hiragino Sans','Noto Sans JP',sans-serif;color:var(--text)}
   #view-cases .child-flt:focus{box-shadow:0 0 0 3px var(--accent-dim)}
-  /* 携帯・縦画面：表をやめて 1 件 1 枚のリストに（名前と状態／子の札／客先・担当・金額／伝票・操作）。PC と横画面は表のまま */
+  /* 携帯・縦画面：表をやめて 1 件 1 枚のリストに（名前と状態／子の札／客先・担当・金額／経理・操作）。PC と横画面は表のまま */
   @media(max-width:480px),(orientation:portrait) and (pointer:coarse){
     #view-cases .sub-tabs{padding:10px 16px 6px}
     #view-cases #casesPane{padding:4px 16px 24px}
@@ -3378,7 +3378,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     #view-cases .tbl-wrap tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px}
     #view-cases .tbl-wrap tr:hover td{background:transparent}
     #view-cases .tbl-wrap td{display:block;padding:0;border:none;white-space:normal}
-    /* 列：1 案件名(+登録日) 2 部門 3 得意先(+担当) 4 番号 5 金額 6 状態+伝票 7 操作 */
+    /* 列：1 案件名(+登録日) 2 部門 3 得意先(+担当) 4 番号 5 金額 6 状態+経理 7 操作 */
     #view-cases .tbl-wrap td:nth-of-type(1){flex:1 1 55%;min-width:0;order:1}   /* 55%＝状態の札と 2 つで 1 行を埋め、次の得意先を必ず折り返す（部門の札が無い行でも） */
     #view-cases .tbl-wrap td:nth-of-type(1) .ct-main{font-size:15px;font-weight:500}
     #view-cases .tbl-wrap td:nth-of-type(6){order:2;flex:0 0 auto}
@@ -5437,8 +5437,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-09 12:11';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1457;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-10 09:18';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1458;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -5576,7 +5576,7 @@ function rowStale(d, dept){
   const doneD = dept==='project' ? (last(d.date_teardown)||last(d.date_event)) : parseD(d.deadline);
   const startD = dept==='project' ? (first(d.date_load_in)||first(d.date_setup)) : parseD(d.start_date);
   const f=[];
-  if(inv && !term) f.push('伝票済なのに未完了');
+  if(inv && !term) f.push('経理済なのに未完了');
   if(!term && doneD && doneD<today) f.push('予定日経過・未完了');
   if((st==='見積中'||st==='受注') && startD && startD<today) f.push('着手遅れ');
   return f.length ? f : null;
@@ -6334,7 +6334,7 @@ const Prod = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">出荷済の案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>ステータス</th><th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">該当する案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
       const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
@@ -6357,7 +6357,7 @@ const Prod = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}" style="cursor:pointer">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>ステータス</th><th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';
     items.forEach(d=>{const dl=parseD(d.deadline);
       const dlStr=dl?((dl.getMonth()+1)+'/'+dl.getDate()+'（'+dow[dl.getDay()]+'）'):'';
@@ -6396,11 +6396,11 @@ const Prod = (function(){
   function toggleInvoiced(id,checked,el){
     if(_busyInv){if(el)el.checked=!checked;return;}
     const d=prodData.find(x=>String(x.id)===String(id));if(!d){if(el)el.checked=!checked;return;}
-    if(!confirm(checked?'この案件を「伝票済み」にしますか？':'「伝票済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
+    if(!confirm(checked?'この案件を「経理済み」にしますか？':'「経理済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
     _busyInv=true;
     d.invoiced=checked?'TRUE':'FALSE';
     fireAndForget({dept:'production',action:'save',id:id,invoiced:d.invoiced});
-    toast(checked?'伝票済みにしました':'伝票未済に戻しました');
+    toast(checked?'経理済みにしました':'経理未済に戻しました');
     setTimeout(()=>{_busyInv=false},1500);
   }
   function changeStatus(id,newSt){
@@ -6969,7 +6969,7 @@ const Proj = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">終了した現場（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
-    h+='<th>ステータス</th><th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">該当する現場はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
@@ -6992,7 +6992,7 @@ const Proj = (function(){
     let h='<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み現場（'+items.length+'件）</span></div>';
     h+='<div class="tbl-wrap"><table><thead><tr>';
     cols.forEach(c=>{const a=projDoneSort.col===c.key?(projDoneSort.asc?'▲':'▼'):'';h+='<th data-dcol="'+c.key+'" style="cursor:pointer">'+c.label+'<span class="arrow">'+a+'</span></th>'});
-    h+='<th>ステータス</th><th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>ステータス</th><th>経理</th><th>操作</th></tr></thead><tbody>';
     if(!items.length)h+='<tr><td colspan="10" class="empty-msg">アーカイブ済みの現場はありません</td></tr>';
     items.forEach(d=>{const ed=getEndDate(d);
       const edStr=ed?((ed.getMonth()+1)+'/'+ed.getDate()+'（'+dow[ed.getDay()]+'）'):'';
@@ -7031,11 +7031,11 @@ const Proj = (function(){
   function toggleProjInvoiced(id,checked,el){
     if(_busyInv){if(el)el.checked=!checked;return;}
     const d=projData.find(x=>String(x.id)===String(id));if(!d){if(el)el.checked=!checked;return;}
-    if(!confirm(checked?'この案件を「伝票済み」にしますか？':'「伝票済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
+    if(!confirm(checked?'この案件を「経理済み」にしますか？':'「経理済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
     _busyInv=true;
     d.invoiced=checked?'TRUE':'FALSE';
     fireAndForget({dept:'project',action:'save',id:id,invoiced:d.invoiced});
-    toast(checked?'伝票済みにしました':'伝票未済に戻しました');
+    toast(checked?'経理済みにしました':'経理未済に戻しました');
     setTimeout(()=>{_busyInv=false},1500);
   }
   function changeProjStatus(id,newSt){
@@ -8995,7 +8995,7 @@ const Sales = (function(){
     h+='<button class="av-add" style="margin-left:auto" onclick="App.nav(\'cases\');Cases.tab(\'form\')">＋ 案件から登録</button></div>';
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=adminSort.col===c.key?(adminSort.asc?'▲':'▼'):'';h+=`<th data-col="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
     if(items.length===0){h+='<tr><td colspan="'+(cols.length+2)+'" class="empty-msg">該当する案件はありません</td></tr>';}
     else{items.forEach(d=>{
       h+=`<tr onclick="Sales.openMo('${esc(d.id)}')" style="cursor:pointer">`;
@@ -9036,7 +9036,7 @@ const Sales = (function(){
     let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">納品済・見送りの案件（${items.length}件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
     if(items.length===0){h+='<tr><td colspan="'+(cols.length+2)+'" class="empty-msg">納品済・見送り案件はありません</td></tr>';}
     else{items.forEach(d=>{
       h+=`<tr onclick="Sales.openMo('${esc(d.id)}')" style="cursor:pointer">`;
@@ -9075,7 +9075,7 @@ const Sales = (function(){
     let h=`<div class="av-top"><span style="font-size:13px;color:var(--text-dim)">アーカイブ済み案件（${items.length}件）</span></div>`;
     h+='<div class="tbl-wrap"><table class="tbl"><thead><tr>';
     cols.forEach(c=>{const a=archiveSort.col===c.key?(archiveSort.asc?'▲':'▼'):'';h+=`<th data-acol="${c.key}">${c.label}<span class="arrow">${a}</span></th>`});
-    h+='<th>伝票</th><th>操作</th></tr></thead><tbody>';
+    h+='<th>経理</th><th>操作</th></tr></thead><tbody>';
     if(items.length===0){h+='<tr><td colspan="'+(cols.length+2)+'" class="empty-msg">アーカイブ済みの案件はありません</td></tr>';}
     else{items.forEach(d=>{
       h+=`<tr onclick="Sales.openMo('${esc(d.id)}')" style="cursor:pointer">`;
@@ -9228,7 +9228,7 @@ const Sales = (function(){
   function toggleInvoiced(id,checked,el){
     if(_busyInv){if(el)el.checked=!checked;return;}
     const idx=allEntries.findIndex(x=>String(x.id)===String(id));if(idx<0){if(el)el.checked=!checked;return;}
-    if(!confirm(checked?'この案件を「伝票済み」にしますか？':'「伝票済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
+    if(!confirm(checked?'この案件を「経理済み」にしますか？':'「経理済み」を外して未済に戻しますか？')){if(el)el.checked=!checked;return;}
     _busyInv=true;
     allEntries[idx].invoiced=checked?'TRUE':'FALSE';
     _setCache('sales',{entries:allEntries});
@@ -10606,8 +10606,8 @@ const Cases = (function(){
     const kids=_children[String(c.id)]||[]; const t=_today0();
     const st=c.status, inv=_inv(c.invoiced), terminal=(st==='完了'||st==='見送り'||st==='中止');
     const out=[];
-    if(st==='完了' && inv) out.push({lv:'ok',t:'締め待ち',d:'完了・伝票済。アーカイブで片付けられる'});
-    if(inv && !terminal) out.push({lv:'hi',t:'伝票済・未完了',d:'伝票は出てるのに案件が未完了のまま'});
+    if(st==='完了' && inv) out.push({lv:'ok',t:'締め待ち',d:'完了・経理済。アーカイブで片付けられる'});
+    if(inv && !terminal) out.push({lv:'hi',t:'経理済・未完了',d:'経理は済んでいるのに案件が未完了のまま'});
     let doneOverdue=false, notStarted=false;
     kids.forEach(k=>{ if(k.status==='見送り'||k.status==='中止')return; const term=cRank(k)===4;
       const dd=_childDoneDate(k); if(!term && dd && dd<t) doneOverdue=true;
@@ -10832,7 +10832,7 @@ const Cases = (function(){
       const base=rows.slice();
       if(_deptf) rows=rows.filter(c=>caseDepts(c.id)[_deptf]);
       const settled=_cases.filter(c=>!_arch(c.archived)&&c.status==='完了'&&_inv(c.invoiced)).length;
-      const bar = settled ? `<div class="todo-bulkbar"><span class="tb-txt">締め待ち（現場が完了済・伝票済）が <b>${settled}件</b>。アーカイブで片付けられます。</span><button class="todo-bulk-btn" onclick="Cases.archiveSettled()">締め待ち ${settled}件を一括アーカイブ</button></div>` : '';
+      const bar = settled ? `<div class="todo-bulkbar"><span class="tb-txt">締め待ち（現場が完了済・経理済）が <b>${settled}件</b>。アーカイブで片付けられます。</span><button class="todo-bulk-btn" onclick="Cases.archiveSettled()">締め待ち ${settled}件を一括アーカイブ</button></div>` : '';
       pane.innerHTML=`<div class="fv-sum">${deptChips(base)}</div>`+unmList()+bar+(rows.length?caseTodoList(rows):(_unm.length?'':'<div class="cases-empty">対応待ちの案件はありません</div>'));   // 先頭に「予定にあるが案件なし」（10/30）
       return;
     }
@@ -10897,9 +10897,9 @@ const Cases = (function(){
     const manage=t==='manage';
     const arr=c=>_sort.col===c?(_sort.asc?'▲':'▼'):'';
     const th=(label,col)=>`<th onclick="Cases.sortBy('${col}')" style="cursor:pointer">${label}<span class="arrow">${arr(col)}</span></th>`;
-    // 11 列→7 列：案件名の下に登録日、得意先の下に担当、受注・見積番号は上下、状態の横に伝票、操作は「⋯」（10/15 iller「やたら横に長い」。消す情報は無い）
+    // 11 列→7 列：案件名の下に登録日、得意先の下に担当、受注・見積番号は上下、状態の横に経理、操作は「⋯」（10/15 iller「やたら横に長い」。消す情報は無い）
     let h='<div class="tbl-wrap"><table class="cases-tbl"><thead><tr>'
-      +th('案件名','name')+th('部門・状態','__prog')+th('得意先','client')+th('受注／見積','order_no')+th('金額','amount')+th('状態・伝票','status')
+      +th('案件名','name')+th('部門・状態','__prog')+th('得意先','client')+th('受注／見積','order_no')+th('金額','amount')+th('状態・経理','status')
       +'<th></th></tr></thead><tbody>';
     const dord=d=>DEPT[d]?DEPT[d].o:9, DONE_ST={'出荷済':1,'終了':1,'完了':1,'納品済':1};
     rows.forEach(c=>{
@@ -10915,7 +10915,7 @@ const Cases = (function(){
         +`<td><div class="ct-main">${esc(c.client||'')}</div>${c.our_person?`<div class="ct-sub">${esc(c.our_person)}</div>`:''}</td>`
         +`<td class="ct-no"><div class="ct-main">${esc(c.order_no||'')}</div><div class="ct-sub">${esc(c.estimate_no||'')}</div></td>`
         +`<td style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">${(c.amount&&Number(c.amount)>0)?'¥'+Number(c.amount).toLocaleString():''}</td>`
-        +`<td class="ct-st"${stop}>${c.status==='中止'?'<span class="case-st-stop">中止</span>':`<select class="case-st-sel" data-st="${esc(c.status||'')}" onchange="Cases.setStatus('${id}',this.value)">${CASE_ST.map(s=>`<option${c.status===s?' selected':''}>${s}</option>`).join('')}</select>`}${c.cancel==='あり'?'<span class="case-cancel">キャンセル料</span>':''}<label class="ct-inv" title="伝票"><input type="checkbox" class="sw" ${_inv(c.invoiced)?'checked':''} onchange="Cases.toggleInv('${id}')"><span>伝票</span></label></td>`
+        +`<td class="ct-st"${stop}>${c.status==='中止'?'<span class="case-st-stop">中止</span>':`<select class="case-st-sel" data-st="${esc(c.status||'')}" onchange="Cases.setStatus('${id}',this.value)">${CASE_ST.map(s=>`<option${c.status===s?' selected':''}>${s}</option>`).join('')}</select>`}${c.cancel==='あり'?'<span class="case-cancel">キャンセル料</span>':''}<label class="ct-inv" title="経理"><input type="checkbox" class="sw" ${_inv(c.invoiced)?'checked':''} onchange="Cases.toggleInv('${id}')"><span>経理</span></label></td>`
         +`<td class="ct-ops" style="white-space:nowrap"${stop}><div class="row-more"><button type="button" class="row-btn" title="操作" onclick="RowMenu.open(this)">⋯</button><div class="row-menu">${archd?`<button type="button" onclick="Cases.unarchive('${id}')">戻す</button>`:`<button type="button" onclick="Cases.archive('${id}')">アーカイブへ</button>`}${manage?`<button type="button" class="del" onclick="Cases.del('${id}')">削除</button>`:''}</div></div></td>`
         +`</tr>`;
     });
@@ -10933,11 +10933,11 @@ const Cases = (function(){
   function closeSlog(){ $('caseSlogBg').classList.remove('show'); }
   function toggleInv(id){ const c=_find(id); if(!c)return; const nv=!_inv(c.invoiced); c.invoiced=nv; fireAndForget({dept:'cases',action:'invoiced',id,invoiced:nv}); _invalidateDepts(); }
   function archive(id){ if(!confirm('この案件をアーカイブへ移しますか？（一覧から見えなくなります）'))return; const c=_find(id); if(c)c.archived=true; fireAndForget({dept:'cases',action:'archive',id}); toast('アーカイブしました'); render(); setTimeout(moneyFetch,8000); }
-  // 締め待ち（完了・伝票済）を一括アーカイブ。状態変更の代行ではなく、現場が完了済のものの書類整理。
+  // 締め待ち（完了・経理済）を一括アーカイブ。状態変更の代行ではなく、現場が完了済のものの書類整理。
   function archiveSettled(){
     const settled=_cases.filter(c=>!_arch(c.archived)&&c.status==='完了'&&_inv(c.invoiced));
     if(!settled.length){ toast('締め待ちはありません'); return; }
-    if(!confirm('締め待ち '+settled.length+'件を一括アーカイブします。\n（現場が完了にした・伝票済の案件を書類整理）\n\nよろしいですか？'))return;
+    if(!confirm('締め待ち '+settled.length+'件を一括アーカイブします。\n（現場が完了にした・経理済の案件を書類整理）\n\nよろしいですか？'))return;
     settled.forEach((c,i)=>{ c.archived=true; setTimeout(()=>fireAndForget({dept:'cases',action:'archive',id:c.id}), i*120); });
     toast(settled.length+'件をアーカイブしました'); render();
     setTimeout(loadAll, settled.length*120+8000);
