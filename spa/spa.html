@@ -4785,6 +4785,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 #view-wb .wb-cell.sat,#view-wb .wb-cell.sun,#view-wb .wb-cell.hol{background:var(--b-fafafa)}
 #view-wb .wb-cell:hover{background:var(--b-5550b4-a06)}
 #view-wb .wb-note{border-radius:6px;font-weight:500}
+/* 時間帯（12/15 iller「AM・PM・終日ボタンがほしい」「画面上は小さく丸AMがつけばいい」「マウスオーバーでその辺が出たらいい」「詳細な時間じゃなくていい」）：
+   板の札と吹き出しは AM・PM だけ見出しの前に小さい丸（終日は付けない）。時刻の欄は作らない */
+#view-wb .wb-slot{display:inline-block;box-sizing:border-box;width:16px;height:16px;margin:-1px 3px -1px 0;border:1px solid currentColor;border-radius:50%;font-size:8px;line-height:14px;letter-spacing:-.2px;text-align:center;vertical-align:top;font-weight:500}
+#view-wb .wb-tip-h .wb-slot{margin-top:1px;margin-right:5px}
 #view-wb .wb-save{background:var(--accent-dim)}
 #view-wb .wb-pick.sel{background:var(--accent-dim);border-color:transparent}
 /* 予定ボードの窓も他の窓と同じ形（10/28）：灰の地に白いかたまり、札が左・値が右・枠なし、メモと対象は札を上に小さく */
@@ -4826,8 +4830,9 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="wb-mhead"><span id="wbmTitle">メモ</span><button class="wb-mx" onclick="Wb.closeModal()">✕</button></div>
     <div class="wb-mrow"><span class="wb-mlab">対象</span><span id="wbmPerson" class="wb-mperson"></span></div>
     <div class="wb-mrow"><span class="wb-mlab">期間</span><input type="date" id="wbmFrom" class="wb-date"><span class="wb-mto">〜</span><input type="date" id="wbmTo" class="wb-date"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">時間帯</span><div id="wbmSlots" class="wb-cats"></div></div>
     <div class="wb-mrow col"><span class="wb-mlab">分類</span><div id="wbmCats" class="wb-cats"></div></div>
-    <div class="wb-mrow col"><span class="wb-mlab">見出し（板に表示）</span><input type="text" id="wbmHead" class="wb-head"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">見出し</span><input type="text" id="wbmHead" class="wb-head"></div>
     <div class="wb-mrow col"><span class="wb-mlab">メモ（詳細・タップで表示）</span><textarea id="wbmText" class="wb-ta" rows="4"></textarea></div>
     <div class="wb-macts"><button class="wb-del" id="wbmDel" onclick="Wb.delNote()">削除</button><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeModal()">閉じる</button><button class="wb-save" onclick="Wb.saveNote()">保存</button></div>
   </div>
@@ -4844,8 +4849,9 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
     <div class="wb-mhead"><span>メモ登録</span><button class="wb-mx" onclick="Wb.closeNew()">✕</button></div>
     <div class="wb-mrow col"><span class="wb-mlab">対象（複数選択可・一覧に無い人は自動で追加）</span><div id="wbnNames" class="wb-picklist"></div></div>
     <div class="wb-mrow"><span class="wb-mlab">期間</span><input type="date" id="wbnFrom" class="wb-date"><span class="wb-mto">〜</span><input type="date" id="wbnTo" class="wb-date"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">時間帯</span><div id="wbnSlots" class="wb-cats"></div></div>
     <div class="wb-mrow col"><span class="wb-mlab">分類</span><div id="wbnCats" class="wb-cats"></div></div>
-    <div class="wb-mrow col"><span class="wb-mlab">見出し（案件・板に表示）</span><input type="text" id="wbnHead" class="wb-head"></div>
+    <div class="wb-mrow col"><span class="wb-mlab">見出し</span><input type="text" id="wbnHead" class="wb-head"></div>
     <div class="wb-mrow col"><span class="wb-mlab">メモ（詳細・タップで表示）</span><textarea id="wbnText" class="wb-ta" rows="3"></textarea></div>
     <div class="wb-macts"><div class="wb-sp"></div><button class="wb-cancel" onclick="Wb.closeNew()">閉じる</button><button class="wb-save" onclick="Wb.saveNew()">保存</button></div>
   </div>
@@ -5443,8 +5449,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 10:21';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1563;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 12:08';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1564;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10161,12 +10167,17 @@ const Wb = (function(){
     {k:'その他',bg:'var(--b-eef1f4)', fg:'var(--t-3a4453)'},
   ];
   function catOf(k){ return CATS.find(c=>c.k===k)||CATS[2]; }
+  // 時間帯（12/15）：AM・PM・終日。保存する値は 'AM'／'PM'／''（終日）。板では AM・PM だけ見出しの前に小さい丸を付ける
+  const SLOTS=[{k:'AM',t:'AM'},{k:'PM',t:'PM'},{k:'',t:'終日'}];
+  function slotOf(v){ return v==='AM'||v==='PM' ? v : ''; }
+  function slotBtns(cur, fn){ return SLOTS.map(o=>`<button type="button" class="wb-mcat${o.k===cur?' on':''}" data-k="${o.k}" style="--cbg:var(--accent-dim);--cfg:var(--accent)" onclick="Wb.${fn}('${o.k}')">${o.t}</button>`).join(''); }
+  function slotMark(box, k){ if(box)[...box.children].forEach(b=>b.classList.toggle('on', b.getAttribute('data-k')===k)); }
   // 最上段に固定の「会社予定」行（wb_peopleには置かない仮想行。名前変更・削除・並べ替え不可）
   const WB_COMPANY='会社予定', WB_CO_ID='__co__';
   // 固定行（10/28 iller「生産部と企画制作部も固定の欄作って」）：会社予定・生産部・企画制作部。wb_people には置かない仮想行
   const WB_FIXED=[{id:WB_CO_ID,name:WB_COMPANY},{id:'__prod__',name:'生産部'},{id:'__proj__',name:'企画制作部'}], WB_FIXED_NAMES=WB_FIXED.map(f=>f.name);
   let notes=[], people=[], staff=[], _busy=false, _edit={}, _tombN=new Set(), _tombP=new Set(), _tombKey=new Set();
-  let _newSel=new Set(), _newCat='その他';
+  let _newSel=new Set(), _newCat='その他', _newSlot='';
   // 本日基準のローリング表示：前WB_BACK日＋当日＋先WB_FWD日＝計21日(3週)。送りはWB_STEP日（1週=7）
   const WB_BACK=3, WB_FWD=17, WB_N=WB_BACK+1+WB_FWD, WB_STEP=7;
   function todayStart(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
@@ -10207,7 +10218,7 @@ const Wb = (function(){
   async function apiGet(){ try{ const r=await fetch(API+'?dept=wb&action=read'); return await r.json(); }catch(e){ return null; } }
   function fire(body){ Pending.touch(); try{ fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({dept:'wb',...body})}); }catch(e){} }
   function isTmp(id){ return String(id).indexOf('tmp_')===0; }
-  function nkey(n){ return [n.person,n.date_from||'',n.date_to||'',n.category||'',n.text||'',n.memo||''].join('|'); }
+  function nkey(n){ return [n.person,n.date_from||'',n.date_to||'',n.category||'',n.text||'',n.memo||'',slotOf(n.slot)].join('|'); }
   // 楽観更新をreconcileで消さない：サーバ確定を土台に、未反映のtmp追加は残し、削除済みidは隠し、並び順はローカル優先
   async function loadAll(){
     const d=await apiGet();
@@ -10331,7 +10342,8 @@ const Wb = (function(){
         const t = it.n.text||'';
         const head = t.split('\n')[0] || it.n.category || '';       // 板の見出し
         const memo = it.n.memo || t.split('\n').slice(1).join('\n'); // 詳細（旧データは2行目以降）
-        h+=`<div class="wb-note" data-head="${esc(head)}" data-memo="${esc(memo)}" style="left:${left}%;width:calc(${wpct}% - 3px);top:${it.lane*32+3}px;background:${c.bg};color:${c.fg}" onclick="event.stopPropagation();Wb.openNote('${esc(it.n.id)}')">${esc(head)}</div>`;
+        const slot=slotOf(it.n.slot);
+        h+=`<div class="wb-note" data-head="${esc(head)}" data-memo="${esc(memo)}" data-slot="${slot}" style="left:${left}%;width:calc(${wpct}% - 3px);top:${it.lane*32+3}px;background:${c.bg};color:${c.fg}" onclick="event.stopPropagation();Wb.openNote('${esc(it.n.id)}')">${slot?`<span class="wb-slot">${slot}</span>`:''}${esc(head)}</div>`;
       });
       h+=`</div></div>`;
     });
@@ -10343,7 +10355,7 @@ const Wb = (function(){
   function personName(pid){ const f=WB_FIXED.find(x=>x.id===pid); return f ? f.name : ((people.find(x=>x.id===pid)||{}).name||''); }
   function openCell(pid, ds){
     const nm=personName(pid); if(!nm)return;
-    _edit={ id:'', person:nm, date_from:ds, date_to:ds, category:'その他', head:'', memo:'' };
+    _edit={ id:'', person:nm, date_from:ds, date_to:ds, category:'その他', slot:'', head:'', memo:'' };
     showModal();
   }
   function openNote(id){
@@ -10351,10 +10363,11 @@ const Wb = (function(){
     let head=n.text||'', memo=n.memo||'';
     if(!memo && head.indexOf('\n')>=0){ const pt=head.split('\n'); head=pt[0]; memo=pt.slice(1).join('\n'); }  // 旧：改行区切りを見出し/メモに分割
     if(!head) head=n.category||'';   // 分類だけで登録された旧メモ（休み等）は見出しに分類名を入れる
-    _edit={ id:n.id, person:n.person, date_from:(n.date_from||'').slice(0,10), date_to:(n.date_to||n.date_from||'').slice(0,10), category:n.category||'その他', head, memo };
+    _edit={ id:n.id, person:n.person, date_from:(n.date_from||'').slice(0,10), date_to:(n.date_to||n.date_from||'').slice(0,10), category:n.category||'その他', slot:slotOf(n.slot), head, memo };
     showModal();
   }
   function setCat(k){ _edit.category=k; const box=document.getElementById('wbmCats'); if(box)[...box.children].forEach(b=>b.classList.toggle('on', b.getAttribute('data-k')===k)); }
+  function setSlot(k){ _edit.slot=slotOf(k); slotMark(document.getElementById('wbmSlots'), _edit.slot); }
   function showModal(){
     const m=document.getElementById('wbModal'); if(!m)return;
     document.getElementById('wbmTitle').textContent = _edit.id ? 'メモ編集' : 'メモ登録';
@@ -10362,6 +10375,7 @@ const Wb = (function(){
     document.getElementById('wbmFrom').value=_edit.date_from;
     document.getElementById('wbmTo').value=_edit.date_to;
     document.getElementById('wbmCats').innerHTML=CATS.map(c=>`<button type="button" class="wb-mcat${c.k===_edit.category?' on':''}" data-k="${c.k}" style="--cbg:${c.bg};--cfg:${c.fg}" onclick="Wb.setCat('${c.k}')">${c.k}</button>`).join('');
+    document.getElementById('wbmSlots').innerHTML=slotBtns(_edit.slot||'', 'setSlot');
     document.getElementById('wbmHead').value=_edit.head||'';
     document.getElementById('wbmText').value=_edit.memo||'';
     document.getElementById('wbmDel').style.display=_edit.id?'':'none';
@@ -10372,7 +10386,7 @@ const Wb = (function(){
   // ---- 新規登録（名前を複数選択＋案件＋日程。板に無い人は自動で行追加） ----
   function openNew(){
     const m=document.getElementById('wbNewModal'); if(!m)return;
-    _newSel=new Set(); _newCat='その他';
+    _newSel=new Set(); _newCat='その他'; _newSlot='';
     const boardNames=people.map(p=>p.name);
     const cand=WB_FIXED_NAMES.concat(boardNames, staff.filter(n=>!boardNames.includes(n)));   // 先頭は固定行（会社予定・生産部・企画制作部）
     document.getElementById('wbnNames').innerHTML=cand.length
@@ -10381,6 +10395,7 @@ const Wb = (function(){
     const t=ymd(new Date());
     document.getElementById('wbnFrom').value=t; document.getElementById('wbnTo').value=t;
     document.getElementById('wbnCats').innerHTML=CATS.map(c=>`<button type="button" class="wb-mcat${c.k===_newCat?' on':''}" data-k="${c.k}" style="--cbg:${c.bg};--cfg:${c.fg}" onclick="Wb.setNewCat('${c.k}')">${c.k}</button>`).join('');
+    document.getElementById('wbnSlots').innerHTML=slotBtns(_newSlot, 'setNewSlot');
     document.getElementById('wbnHead').value=''; document.getElementById('wbnText').value='';
     m.classList.remove('hidden');
   }
@@ -10389,6 +10404,7 @@ const Wb = (function(){
     const box=document.getElementById('wbnNames'); if(box)[...box.children].forEach(b=>{ if(b.getAttribute('data-n')===name) b.classList.toggle('sel', _newSel.has(name)); });
   }
   function setNewCat(k){ _newCat=k; const box=document.getElementById('wbnCats'); if(box)[...box.children].forEach(b=>b.classList.toggle('on', b.getAttribute('data-k')===k)); }
+  function setNewSlot(k){ _newSlot=slotOf(k); slotMark(document.getElementById('wbnSlots'), _newSlot); }
   function closeNew(){ const m=document.getElementById('wbNewModal'); if(m)m.classList.add('hidden'); }
   function saveNew(){
     let from=document.getElementById('wbnFrom').value, to=document.getElementById('wbnTo').value||from;
@@ -10405,8 +10421,8 @@ const Wb = (function(){
         fire({action:'add_person', name});
         people.push({id:'tmpP_'+stamp+'_'+i, name, sort:++mx});
       }
-      fire({action:'save_note', date_from:from, date_to:to, person:name, text:head, memo, category:_newCat});
-      notes.push({id:'tmp_'+stamp+'_'+i, date_from:from, date_to:to, person:name, text:head, memo, category:_newCat});
+      fire({action:'save_note', date_from:from, date_to:to, person:name, text:head, memo, category:_newCat, slot:_newSlot});
+      notes.push({id:'tmp_'+stamp+'_'+i, date_from:from, date_to:to, person:name, text:head, memo, category:_newCat, slot:_newSlot});
     });
     closeNew(); render(); setTimeout(loadAll,8000);
   }
@@ -10417,7 +10433,7 @@ const Wb = (function(){
     if(!from){ alert('開始日を入力してください'); return; }
     if(!head){ alert('見出しを入力してください'); return; }
     if(to<from){ const t=from; from=to; to=t; }
-    const newRec={ date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category };
+    const newRec={ date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category, slot:slotOf(_edit.slot) };
     // 追加直後(tmp)の編集：GASはtmp idでは実体を更新せず新行を作るため、
     // 元を内容キーで削除予約→新規として作り直す（reconcileが実体を削除）
     if(_edit.id && isTmp(_edit.id)){
@@ -10427,13 +10443,13 @@ const Wb = (function(){
       _tombKey.add(nkey(old));
       notes=notes.filter(n=>String(n.id)!==String(_edit.id));
       notes.push(Object.assign({id:'tmp_'+Date.now()}, newRec));
-      fire({ action:'save_note', date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category });
+      fire({ action:'save_note', date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category, slot:newRec.slot });
       closeModal(); render(); setTimeout(loadAll,8000);
       return;
     }
     if(guard())return;
     const rec=Object.assign({id:_edit.id || ('tmp_'+Date.now())}, newRec);
-    fire({ action:'save_note', id:_edit.id||undefined, date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category });
+    fire({ action:'save_note', id:_edit.id||undefined, date_from:from, date_to:to, person:_edit.person, text:head, memo, category:_edit.category, slot:newRec.slot });
     if(_edit.id){ const i=notes.findIndex(n=>String(n.id)===String(_edit.id)); if(i>=0) notes[i]=rec; else notes.push(rec); }
     else notes.push(rec);
     closeModal(); render(); setTimeout(loadAll,8000);
@@ -10498,12 +10514,13 @@ const Wb = (function(){
     render(); setTimeout(loadAll,8000);
   }
 
-  // マウスオーバーで見出し＋詳細メモをふわっと表示（PC用。タッチはタップでモーダル）
+  // マウスオーバーで見出し（AM・PM の丸つき）＋メモの頭をふわっと表示（PC用。タッチはタップでモーダル）。メモは頭の WB_TIP_MEMO 字まで（12/15 iller「メモもマウスオーバーで最初の何文字か」）
+  const WB_TIP_MEMO=30;
   function showTip(n){
     const tip=document.getElementById('wbTip'); if(!tip)return;
-    const head=n.getAttribute('data-head')||'', memo=n.getAttribute('data-memo')||'';
+    const head=n.getAttribute('data-head')||'', memo=n.getAttribute('data-memo')||'', slot=slotOf(n.getAttribute('data-slot'));
     if(!head && !memo){ hideTip(); return; }
-    tip.innerHTML=(head?`<div class="wb-tip-h">${esc(head)}</div>`:'')+(memo?`<div class="wb-tip-m">${esc(memo)}</div>`:'');
+    tip.innerHTML=(head?`<div class="wb-tip-h">${slot?`<span class="wb-slot">${slot}</span>`:''}${esc(head)}</div>`:'')+(memo?`<div class="wb-tip-m">${esc(memo.length>WB_TIP_MEMO ? memo.slice(0,WB_TIP_MEMO)+'…' : memo)}</div>`:'');
     tip.classList.remove('hidden');
     const r=n.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
     let left=r.left, top=r.bottom+6;
@@ -10520,7 +10537,7 @@ const Wb = (function(){
       body.addEventListener('mouseout', e=>{ const n=e.target.closest('.wb-note'); if(n) hideTip(); });
     }
   }
-  return { loadAll, render, init, prevPage, nextPage, goToday, openCell, openNote, setCat, saveNote, delNote, closeModal, openNew, newToggle, setNewCat, saveNew, closeNew, addPerson, closePick, pickPerson, editPerson, movePerson };
+  return { loadAll, render, init, prevPage, nextPage, goToday, openCell, openNote, setCat, setSlot, saveNote, delNote, closeModal, openNew, newToggle, setNewCat, setNewSlot, saveNew, closeNew, addPerson, closePick, pickPerson, editPerson, movePerson };
 })();
 
 
