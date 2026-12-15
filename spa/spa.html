@@ -2816,6 +2816,7 @@ input[type=checkbox].sw:disabled{opacity:.45;cursor:default}
 --b-5550b4-a03:rgba(85,80,180,0.03);
 --b-5550b4-a04:rgba(85,80,180,0.04);
 --b-5550b4-a06:rgba(85,80,180,0.06);
+--b-5550b4-a09:rgba(85,80,180,0.09);
 --b-5550b4-a24:rgba(85,80,180,0.24);
 --b-639922:#639922;
 --b-64b5f6:#64b5f6;
@@ -3010,6 +3011,7 @@ html[data-theme=dark]{
 --b-5550b4-a03:rgba(144,141,206,0.071);
 --b-5550b4-a04:rgba(144,141,206,0.088);
 --b-5550b4-a06:rgba(144,141,206,0.122);
+--b-5550b4-a09:rgba(144,141,206,0.173);
 --b-5550b4-a24:rgba(144,141,206,0.428);
 --b-639922:#639922;
 --b-64b5f6:#224765;
@@ -4773,8 +4775,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 #view-wb .wb-dh b{font-weight:500}
 #view-wb .wb-dh.sat,#view-wb .wb-dh.sun,#view-wb .wb-dh.hol{background:var(--b-fafafa)}
 #view-wb .wb-dh.sat i{color:var(--text-faint)}
-#view-wb .wb-dh.today b{background:var(--accent-dim)}
-#view-wb .wb-dh.today,#view-wb .wb-cell.today{background:var(--b-5550b4-a06);box-shadow:none}
+/* 12/15 iller「本日の色もうちょいなんとかならんか」：日付の字が橙で丸が藍＝濁っていた → 字も曜日も藍。列の地は 6% だと土日の灰と見分けにくい → 9% */
+#view-wb .wb-dh.today b{background:var(--accent-dim);color:var(--accent)}
+#view-wb .wb-dh.today i{color:var(--accent)}
+#view-wb .wb-dh.today,#view-wb .wb-cell.today{background:var(--b-5550b4-a09);box-shadow:none}
 #view-wb .wb-dh.mstart,#view-wb .wb-cell.mstart{border-left:1px solid var(--border)}
 #view-wb .wb-prow{border-bottom:0.5px solid var(--l-f0f0f3)}
 #view-wb .wb-prow.alt{background:transparent}
@@ -5450,8 +5454,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 14:57';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1566;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 15:03';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1567;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
