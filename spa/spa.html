@@ -5450,8 +5450,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 14:53';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1565;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 14:57';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1566;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10180,8 +10180,9 @@ const Wb = (function(){
   const WB_FIXED=[{id:WB_CO_ID,name:WB_COMPANY},{id:'__prod__',name:'生産部'},{id:'__proj__',name:'企画制作部'}], WB_FIXED_NAMES=WB_FIXED.map(f=>f.name);
   let notes=[], people=[], staff=[], _busy=false, _edit={}, _tombN=new Set(), _tombP=new Set(), _tombKey=new Set();
   let _newSel=new Set(), _newCat='その他', _newSlot='';
-  // 本日基準のローリング表示：前WB_BACK日＋当日＋先WB_FWD日＝計21日(3週)。送りはWB_STEP日（1週=7）
-  const WB_BACK=3, WB_FWD=17, WB_N=WB_BACK+1+WB_FWD, WB_STEP=7;
+  // 本日基準のローリング表示：前WB_BACK日＋当日＋先WB_FWD日。送りはWB_STEP日（1週=7）
+  // 12/15 iller「本日から二週でいいな」＝当日から 14 日（前は 前 3 日＋当日＋先 17 日の 3 週）
+  const WB_BACK=0, WB_FWD=13, WB_N=WB_BACK+1+WB_FWD, WB_STEP=7;
   function todayStart(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
   function addDays(d,n){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n); }
   let _start=addDays(todayStart(),-WB_BACK);
