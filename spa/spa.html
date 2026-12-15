@@ -4793,7 +4793,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
    板の札と吹き出しは AM・PM だけ見出しの前に印（終日は付けない）。時刻の欄は作らない。
    同日「丸AM邪魔だな」「そういう記号なかったっけ」→ 丸をやめて ㏂・㏘ の 1 字に
    →「AM PMは普通の文字の方が見やすいな」→ 丸も記号もやめて、普通の字の AM・PM */
-#view-wb .wb-slot{margin-right:3px}
+#view-wb .wb-slot{margin-right:3px;font-size:10px;line-height:0}
 #view-wb .wb-tip-h .wb-slot{margin-right:5px}
 #view-wb .wb-save{background:var(--accent-dim)}
 #view-wb .wb-pick.sel{background:var(--accent-dim);border-color:transparent}
@@ -5455,8 +5455,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 15:04';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1568;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 15:10';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1569;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
