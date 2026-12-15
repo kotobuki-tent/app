@@ -4786,9 +4786,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 #view-wb .wb-cell:hover{background:var(--b-5550b4-a06)}
 #view-wb .wb-note{border-radius:6px;font-weight:500}
 /* 時間帯（12/15 iller「AM・PM・終日ボタンがほしい」「画面上は小さく丸AMがつけばいい」「マウスオーバーでその辺が出たらいい」「詳細な時間じゃなくていい」）：
-   板の札と吹き出しは AM・PM だけ見出しの前に小さい丸（終日は付けない）。時刻の欄は作らない */
-#view-wb .wb-slot{display:inline-block;box-sizing:border-box;width:16px;height:16px;margin:-1px 3px -1px 0;border:1px solid currentColor;border-radius:50%;font-size:8px;line-height:14px;letter-spacing:-.2px;text-align:center;vertical-align:top;font-weight:500}
-#view-wb .wb-tip-h .wb-slot{margin-top:1px;margin-right:5px}
+   板の札と吹き出しは AM・PM だけ見出しの前に印（終日は付けない）。時刻の欄は作らない。
+   同日「丸AM邪魔だな」「そういう記号なかったっけ」→ 丸をやめて ㏂・㏘ の 1 字に */
+#view-wb .wb-slot{margin-right:2px}
+#view-wb .wb-tip-h .wb-slot{margin-right:4px}
 #view-wb .wb-save{background:var(--accent-dim)}
 #view-wb .wb-pick.sel{background:var(--accent-dim);border-color:transparent}
 /* 予定ボードの窓も他の窓と同じ形（10/28）：灰の地に白いかたまり、札が左・値が右・枠なし、メモと対象は札を上に小さく */
@@ -5449,8 +5450,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 12:08';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1564;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 14:53';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1565;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10170,6 +10171,7 @@ const Wb = (function(){
   // 時間帯（12/15）：AM・PM・終日。保存する値は 'AM'／'PM'／''（終日）。板では AM・PM だけ見出しの前に小さい丸を付ける
   const SLOTS=[{k:'AM',t:'AM'},{k:'PM',t:'PM'},{k:'',t:'終日'}];
   function slotOf(v){ return v==='AM'||v==='PM' ? v : ''; }
+  const SLOT_CH={AM:'㏂',PM:'㏘'};
   function slotBtns(cur, fn){ return SLOTS.map(o=>`<button type="button" class="wb-mcat${o.k===cur?' on':''}" data-k="${o.k}" style="--cbg:var(--accent-dim);--cfg:var(--accent)" onclick="Wb.${fn}('${o.k}')">${o.t}</button>`).join(''); }
   function slotMark(box, k){ if(box)[...box.children].forEach(b=>b.classList.toggle('on', b.getAttribute('data-k')===k)); }
   // 最上段に固定の「会社予定」行（wb_peopleには置かない仮想行。名前変更・削除・並べ替え不可）
@@ -10343,7 +10345,7 @@ const Wb = (function(){
         const head = t.split('\n')[0] || it.n.category || '';       // 板の見出し
         const memo = it.n.memo || t.split('\n').slice(1).join('\n'); // 詳細（旧データは2行目以降）
         const slot=slotOf(it.n.slot);
-        h+=`<div class="wb-note" data-head="${esc(head)}" data-memo="${esc(memo)}" data-slot="${slot}" style="left:${left}%;width:calc(${wpct}% - 3px);top:${it.lane*32+3}px;background:${c.bg};color:${c.fg}" onclick="event.stopPropagation();Wb.openNote('${esc(it.n.id)}')">${slot?`<span class="wb-slot">${slot}</span>`:''}${esc(head)}</div>`;
+        h+=`<div class="wb-note" data-head="${esc(head)}" data-memo="${esc(memo)}" data-slot="${slot}" style="left:${left}%;width:calc(${wpct}% - 3px);top:${it.lane*32+3}px;background:${c.bg};color:${c.fg}" onclick="event.stopPropagation();Wb.openNote('${esc(it.n.id)}')">${slot?`<span class="wb-slot">${SLOT_CH[slot]}</span>`:''}${esc(head)}</div>`;
       });
       h+=`</div></div>`;
     });
@@ -10520,7 +10522,7 @@ const Wb = (function(){
     const tip=document.getElementById('wbTip'); if(!tip)return;
     const head=n.getAttribute('data-head')||'', memo=n.getAttribute('data-memo')||'', slot=slotOf(n.getAttribute('data-slot'));
     if(!head && !memo){ hideTip(); return; }
-    tip.innerHTML=(head?`<div class="wb-tip-h">${slot?`<span class="wb-slot">${slot}</span>`:''}${esc(head)}</div>`:'')+(memo?`<div class="wb-tip-m">${esc(memo.length>WB_TIP_MEMO ? memo.slice(0,WB_TIP_MEMO)+'…' : memo)}</div>`:'');
+    tip.innerHTML=(head?`<div class="wb-tip-h">${slot?`<span class="wb-slot">${SLOT_CH[slot]}</span>`:''}${esc(head)}</div>`:'')+(memo?`<div class="wb-tip-m">${esc(memo.length>WB_TIP_MEMO ? memo.slice(0,WB_TIP_MEMO)+'…' : memo)}</div>`:'');
     tip.classList.remove('hidden');
     const r=n.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
     let left=r.left, top=r.bottom+6;
