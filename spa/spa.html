@@ -2026,7 +2026,7 @@ b,strong{font-weight:500}   /* 10/29 太字は使わない（iller） */
 .fv-card .tag.st.st-入荷済,.fv-card .tag.st.st-納品済{background:var(--accent-dim);color:var(--accent)}
 /* 完成はカードそのものを薄い緑に（納期未定の段でも見落とさないように。2026-10-15 iller） */
 .factory-view .fv-card.s-完成{background:var(--surface);position:relative;overflow:hidden}   /* 10/29 iller「当選のリボンみたいなやつ」＝角に斜めの帯 */
-.factory-view .fv-card.s-完成::after{content:"完成";position:absolute;top:14px;right:-34px;width:130px;transform:rotate(45deg);background:var(--green);color:#fff;text-align:center;font-size:11px;line-height:22px;letter-spacing:.2em;pointer-events:none}
+.factory-view .fv-card.s-完成::after{content:"完成";position:absolute;top:14px;right:-34px;width:130px;transform:rotate(45deg);background:var(--b-eaf3de);color:var(--t-3b6d11);text-align:center;font-size:11px;line-height:20px;letter-spacing:.2em;pointer-events:none}   /* 12/15 iller「もう少し控えめに」＝緑の塗りに白字 → 薄い緑の地に緑の字（製作中の札と同じ色）、帯を 22→20px */
 .factory-view .fv-card.s-完成 .tag.st{display:none}
 .fv-card .dl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--text);margin:0}   /* 10/15 iller「納期がもっと濃く、もうちょっとだけ大きく」13→14・灰→黒 */
 .fv-card .dl .w{font-weight:500;color:var(--text)}
@@ -3197,7 +3197,6 @@ html[data-theme=dark]{color-scheme:dark;
 }
 @media screen{
 html[data-theme=dark] .nav-cnt,html[data-theme=dark] .portal-cnt{background:#d70015}
-html[data-theme=dark] .factory-view .fv-card.s-完成::after{background:#248a3d}
 html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme=dark] .card-toast{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 }
 </style>
@@ -5441,8 +5440,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-10 16:26';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1561;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-15 10:18';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1562;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
