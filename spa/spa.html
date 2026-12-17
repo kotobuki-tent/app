@@ -3726,6 +3726,14 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   #view-cases .cal-und-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #view-cases .cal-und-st{font-size:11px;color:var(--text-dim);flex-shrink:0}
   #view-cases .cf-chip.dept.on{background:var(--b-d4d4d9);border-color:transparent}
+  /* 外注先（12/17 遠藤）：一覧の「外」の印、窓の外注先の行・追加ボタン・生産の外注先 */
+  #view-cases .case-sub{display:inline-block;margin-left:6px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;background:var(--orange-dim);color:var(--orange);vertical-align:middle;white-space:nowrap}   /* 案件名のすぐ後ろ・橙（部門の札・状態の札と色を分ける） */
+  #caseEditBg .ce-sub-row .mo-field input.ce-sub{flex:1;min-width:0}
+  #caseEditBg .ce-sub-x{background:none;border:none;color:var(--text-faint);font-size:13px;line-height:1;padding:4px 2px;cursor:pointer;flex:0 0 auto}
+  #caseEditBg .ce-sub-x:hover{color:var(--red)}
+  #caseEditBg .ce-sub-tail{flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  #caseEditBg .ce-sub-prod{font-size:12px;color:var(--text-dim)}
+  #caseEditBg .ce-sub-addbtn{margin-left:auto;background:var(--accent-dim);color:var(--accent);border:none;border-radius:999px;padding:5px 12px;font:500 12px/1.3 'Hiragino Sans','Noto Sans JP',sans-serif;cursor:pointer}
   </style>
   <div id="casesBody" style="padding:0 0 80px"></div>
   <datalist id="caseStaffList"></datalist>
@@ -3736,6 +3744,8 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mo-row pair"><div class="mo-field f7"><label>得意先</label><input id="ce_client"></div><div class="mo-field f3"><label>窓口</label><input id="ce_contact"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>案件名</label><input id="ce_name"></div></div>
       <div class="mo-row pair"><div class="mo-field f7"><label>担当者</label><input id="ce_our_person" list="caseStaffList"></div><div class="mo-field f3"><label>状態</label><select id="ce_status"><option>見積中</option><option>受注</option><option>完了</option><option>見送り</option></select><span id="ce_qa"></span></div></div>
+      <div class="mo-row full ce-sub-tail" id="ce_sub_tail"><div id="ce_sub_prod" class="ce-sub-prod"></div><button type="button" class="ce-sub-addbtn" onclick="Cases.addSub()">＋ 外注先を追加</button></div>
+      <datalist id="ceSubList"></datalist><datalist id="ccVendorList"></datalist>
       <div class="ce-cancel" id="ce_cancel"></div>
       <div class="mo-row pair"><div class="mo-field"><label>見積番号</label><input id="ce_estimate_no"></div><div class="mo-field"><label>受注番号</label><input id="ce_order_no"></div></div>
       <div class="mo-row full"><div class="mo-field"><label>社内納期（目標・仮）<span class="ce-target-note">得意先の納期ではない／カレンダーに点線で表示</span></label><input type="date" id="ce_target_date"></div></div>
@@ -3747,7 +3757,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div id="ce_costs" class="ce-costs"></div>
         <div class="ce-cost-add">
           <input type="date" id="cc_date">
-          <select id="cc_kind"><option>材料</option><option>外注</option><option>経費</option><option>やり直し</option></select>
+          <select id="cc_kind" onchange="Cases.kindChg()"><option>材料</option><option>外注</option><option>経費</option><option>やり直し</option></select>
           <input type="number" id="cc_amount" min="0" step="1" placeholder="金額（税抜）">
           <input id="cc_vendor" placeholder="仕入先">
           <input id="cc_item" placeholder="内容">
@@ -5462,8 +5472,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-17 16:55';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1571;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-17 17:22';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1572;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -10797,7 +10807,7 @@ const Cases = (function(){
       _staff=(st&&st.data)||[];
       const dl=$('caseStaffList'); if(dl) dl.innerHTML=_staff.map(s=>`<option value="${esc(s.name)}">`).join('');
       _children={};
-      const add=(dept,rows)=>{(rows||[]).forEach(r=>{const cid=String(r.case_id||'').trim(); if(!cid)return; (_children[cid]=_children[cid]||[]).push({dept,id:r.id,project:r.project,status:r.status,invoiced:r.invoiced,deadline:r.deadline,start_date:r.start_date,type:r.type,date_load_in:r.date_load_in,date_setup:r.date_setup,date_event:r.date_event,date_teardown:r.date_teardown,date_rental_out:r.date_rental_out,date_rental_return:r.date_rental_return,date_delivery:r.date_delivery,date_make_start:r.date_make_start,date_make_end:r.date_make_end});});};
+      const add=(dept,rows)=>{(rows||[]).forEach(r=>{const cid=String(r.case_id||'').trim(); if(!cid)return; (_children[cid]=_children[cid]||[]).push({dept,id:r.id,project:r.project,status:r.status,invoiced:r.invoiced,deadline:r.deadline,start_date:r.start_date,type:r.type,subcontractor:r.subcontractor,date_load_in:r.date_load_in,date_setup:r.date_setup,date_event:r.date_event,date_teardown:r.date_teardown,date_rental_out:r.date_rental_out,date_rental_return:r.date_rental_return,date_delivery:r.date_delivery,date_make_start:r.date_make_start,date_make_end:r.date_make_end});});};
       const _od=Pending.apply('production','',(od&&od.data)||[]), _pj=Pending.apply('project','',Norm.proj((pj&&pj.data)||[])), _sl=Pending.apply('sales','',(sl&&sl.data)||[]);
       _raw={production:_od,project:_pj,sales:_sl};   // 横断検索（Find）が読む
       add('production',_od); add('project',_pj); add('sales',_sl);
@@ -10979,8 +10989,9 @@ const Cases = (function(){
       const badges=kids.length
         ? kids.map(k=>{const st=k.status||'';const cl=(st==='見送り'||st==='中止')?'is-kill':(st==='見積中'||st==='受注')?'is-wait':(st==='完成'||DONE_ST[st])?'is-done':'is-active';return `<span class="cchip-pair"><span class="cchip-dept cchip-dept-${k.dept}">${DEPT[k.dept]?DEPT[k.dept].n:k.dept}</span><span class="cchip cchip-${k.dept} ${cl}">${esc(st||'—')}</span></span>`;}).join('')   // 部門と状態は別の札（10/15 iller「部門と状態を分ける」）   // 色は工数と同じ：灰＝見積中・受注、緑＝進行中・製作中など、青＝完成・出荷済・終了・納品済
         : '<span class="cdept-none">—</span>';
+      const subMark=hasSub(c)?'<span class="case-sub" title="外注あり">外</span>':'';   // 外注先がある案件（案件の外注先・生産の外注先）。社名は出さない（12/17 遠藤）
       h+=`<tr${archd?' class="arch"':''} data-cid="${id}" onclick="Cases.openEdit('${id}')" style="cursor:pointer">`
-        +`<td><div class="ct-main">${kids.length||archd?'':'<span class="c-new"></span>'}${esc(bareName(c.client,c.name))}${QuoteAge.forCase(c)}</div><div class="ct-sub">${fmtD(c.created_at)}</div></td>`   // 一覧は得意先の列が別にあるので案件名だけ（10/28 iller「二重になるし折り返すし」）。明細がまだ無い案件（ESPERANTO で入った見積書など）は先頭に赤い丸（10/30 iller「新しく登録されたことがわかればいい。先頭に赤いバッジ」「文字がいらない」）
+        +`<td><div class="ct-main">${kids.length||archd?'':'<span class="c-new"></span>'}${esc(bareName(c.client,c.name))}${subMark}${QuoteAge.forCase(c)}</div><div class="ct-sub">${fmtD(c.created_at)}</div></td>`   // 一覧は得意先の列が別にあるので案件名だけ（10/28 iller「二重になるし折り返すし」）。明細がまだ無い案件（ESPERANTO で入った見積書など）は先頭に赤い丸（10/30 iller「新しく登録されたことがわかればいい。先頭に赤いバッジ」「文字がいらない」）
         +`<td class="ct-dept">${badges}</td>`
         +`<td><div class="ct-main">${esc(c.client||'')}</div>${c.our_person?`<div class="ct-sub">${esc(c.our_person)}</div>`:''}</td>`
         +`<td class="ct-no"><div class="ct-main">${esc(c.order_no||'')}</div><div class="ct-sub">${esc(c.estimate_no||'')}</div></td>`
@@ -11076,7 +11087,7 @@ const Cases = (function(){
     const row={id:'tmp_'+Date.now(),case_id:_editId,date,kind,vendor,item,amount,note};
     _costs.push(row); renderCosts();
     fireAndForget({dept:'cases',action:'save_cost',case_id:_editId,date,kind,vendor,item,amount,note});
-    $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value='';
+    $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value=''; kindChg();
     const id=_editId; setTimeout(()=>{ if(_editId===id) loadCosts(id); },8000);
   }
   function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地台帳の行は削除できません',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で削除してください',true); return; } if(!confirm('この行を削除しますか？'))return;
@@ -11101,10 +11112,31 @@ const Cases = (function(){
     Norm.setSel($('ce_status'),c.status); renderCancel(c); render(); setTimeout(moneyFetch,8000); return c; }
   function cancel(kind){ if(!applyCancel(kind))return; toast(kind==='あり'?'中止にしました（キャンセル料あり）':'中止にしました'); }
   function uncancel(){ if(!confirm('中止を取り消して、明細を「受注」に戻しますか？\n外したレンタル品は戻りません。'))return; if(!applyCancel(''))return; toast('中止を取り消しました'); }
+  // 外注先（2026-12-17、遠藤）：案件ごとに 0〜複数社。cases.subcontractor に「、」区切りで 1 欄。
+  // 生産の外注先（orders.subcontractor）は別の列のまま＝窓では見るだけ、一覧の「外」の印には両方を数える。
+  const subSplit=s=>String(s||'').split(/[、,，､]/).map(x=>x.trim()).filter(Boolean);
+  function prodSubs(id){ const out=[]; (_children[String(id)]||[]).forEach(k=>{ if(k.dept==='production') subSplit(k.subcontractor).forEach(n=>{ if(!out.includes(n)) out.push(n); }); }); return out; }
+  function hasSub(c){ return subSplit(c.subcontractor).length>0 || prodSubs(c.id).length>0; }
+  function subRow(v){ return `<div class="mo-row full ce-sub-row"><div class="mo-field"><label>外注先</label><input class="ce-sub" list="ceSubList" value="${esc(v||'')}" oninput="Cases.kindChg()"><button type="button" class="ce-sub-x" title="削除" onclick="Cases.delSub(this)">✕</button></div></div>`; }
+  function renderSubs(list){ document.querySelectorAll('#caseEditBg .ce-sub-row').forEach(r=>r.remove());
+    const tail=$('ce_sub_tail'); (list.length?list:['']).forEach(v=>tail.insertAdjacentHTML('beforebegin',subRow(v)));
+    const ps=prodSubs(_editId); $('ce_sub_prod').innerHTML=ps.length?'生産の外注先：'+ps.map(esc).join('、'):'';
+    const all=new Set(); _cases.forEach(c=>subSplit(c.subcontractor).forEach(n=>all.add(n))); Object.values(_children).forEach(ks=>ks.forEach(k=>{ if(k.dept==='production') subSplit(k.subcontractor).forEach(n=>all.add(n)); }));
+    $('ceSubList').innerHTML=[...all].sort((a,b)=>a.localeCompare(b,'ja')).map(n=>`<option value="${esc(n)}">`).join(''); }
+  function curSubs(){ const out=[]; document.querySelectorAll('#caseEditBg .ce-sub').forEach(i=>subSplit(i.value).forEach(n=>{ if(!out.includes(n)) out.push(n); })); return out; }
+  function addSub(){ $('ce_sub_tail').insertAdjacentHTML('beforebegin',subRow('')); const xs=document.querySelectorAll('#caseEditBg .ce-sub'); xs[xs.length-1].focus(); }
+  function delSub(btn){ const rows=document.querySelectorAll('#caseEditBg .ce-sub-row'); const row=btn.closest('.ce-sub-row');
+    if(rows.length<=1){ row.querySelector('.ce-sub').value=''; } else row.remove(); kindChg(); }
+  // 原価明細：区分が「外注」の時、仕入先の候補を外注先（案件＋生産）にする。1 社だけで空なら入れておく
+  function kindChg(){ const v=$('cc_vendor'); if(!v)return; const subs=[...new Set([...curSubs(),...prodSubs(_editId)])];
+    $('ccVendorList').innerHTML=subs.map(n=>`<option value="${esc(n)}">`).join('');
+    if($('cc_kind').value==='外注'&&subs.length){ v.setAttribute('list','ccVendorList'); if(!v.value&&subs.length===1&&document.activeElement!==v) v.value=subs[0]; }
+    else v.removeAttribute('list'); }
   function openEdit(id){ const c=_find(id); if(!c)return; _editId=id; _cancelAsk=false;
     _costs=[]; _hours=null; renderCosts(); loadCosts(id);
     $('ce_name').value=c.name||''; $('ce_client').value=c.client||''; $('ce_contact').value=c.contact||''; $('ce_our_person').value=c.our_person||'';
     $('ce_estimate_no').value=c.estimate_no||''; $('ce_order_no').value=c.order_no||''; Norm.setSel($('ce_status'),c.status||'受注'); renderCancel(c); $('ce_qa').innerHTML=QuoteAge.forCase(c); $('ce_note').value=c.note||''; $('ce_target_date').value=String(c.target_date||'').slice(0,10); $('ce_amount').value=(c.amount===''||c.amount==null)?'':c.amount;
+    renderSubs(subSplit(c.subcontractor)); kindChg();
     const kids=_children[String(id)]||[];
     $('ce_children').innerHTML = kids.length
       ? kids.map(k=>`<button type="button" class="ce-child" onclick="Cases.jumpChild('${k.dept}','${esc(String(k.id))}')"><span class="ce-cdept ce-${k.dept}">${DEPT[k.dept]?DEPT[k.dept].n:k.dept}</span><span class="ce-cname">${esc(k.project||'（無題）')}</span><span class="ce-cst">${esc(k.status||'')}</span><span class="ce-cgo">開く →</span></button>`).join('')
@@ -11141,7 +11173,7 @@ const Cases = (function(){
     const _pj=(_children[String(_editId)]||[]).filter(k=>k.dept==='project'&&k.project);
     if(_pj.some((k,i)=>Proj.blockDirty('_ce'+i)&&!Cases._blockRowsOk('_ce'+i))){ toast('レンタル品の行はカテゴリ・商品を選択してください',true); return; }
     _pj.forEach((k,i)=>{ if(Proj.blockDirty('_ce'+i)) Proj.saveBlock('_ce'+i,true); });
-    const upd={name:$('ce_name').value.trim(),client:$('ce_client').value.trim(),contact:$('ce_contact').value.trim(),our_person:$('ce_our_person').value.trim(),estimate_no:$('ce_estimate_no').value.trim(),order_no:$('ce_order_no').value.trim(),status:$('ce_status').value,note:$('ce_note').value.trim(),target_date:$('ce_target_date').value,amount:$('ce_amount').value};
+    const upd={name:$('ce_name').value.trim(),client:$('ce_client').value.trim(),contact:$('ce_contact').value.trim(),our_person:$('ce_our_person').value.trim(),estimate_no:$('ce_estimate_no').value.trim(),order_no:$('ce_order_no').value.trim(),status:$('ce_status').value,note:$('ce_note').value.trim(),target_date:$('ce_target_date').value,amount:$('ce_amount').value,subcontractor:curSubs().join('、')};
     logStatus(c,c.status,upd.status); Object.assign(c,upd); fireAndForget({dept:'cases',action:'save',id:_editId,...upd});
     // ヘッダ（受注/見積番号・得意先・窓口・担当）を子（生産/企画/販売）にも反映
     const kids=_children[String(_editId)]||[];
@@ -11370,7 +11402,7 @@ const Cases = (function(){
   }
 
   function init(){}
-  return { all:()=>({cases:_cases,..._raw}), loaded:()=>_cases.length>0, loadAll, render, init, tab, toggle, setJType, setRdeliv, setPdeliv, addDate, save, setStatus, toggleInv, archive, unarchive, del, search, sortBy, setStf, openEdit, closeEdit, saveEdit, cancel, uncancel, cancelAsk, addCost, delCost, refreshRentals, addRentalRow, defaultRentalDates, _blockRowsOk, openSlog, closeSlog, jumpChild, setDeptf, setChildf, toggleCl, addDept, archiveSettled, calMove, calToday, calSetDays, toggleUnd, moneySum, setQexp, setSzPeriod, setSzDept, toggleCostNone, setCostFinal, newFromCal, loadUnm, ignoreCal };
+  return { all:()=>({cases:_cases,..._raw}), loaded:()=>_cases.length>0, loadAll, render, init, tab, toggle, setJType, setRdeliv, setPdeliv, addDate, save, setStatus, toggleInv, archive, unarchive, del, search, sortBy, setStf, openEdit, closeEdit, saveEdit, addSub, delSub, kindChg, cancel, uncancel, cancelAsk, addCost, delCost, refreshRentals, addRentalRow, defaultRentalDates, _blockRowsOk, openSlog, closeSlog, jumpChild, setDeptf, setChildf, toggleCl, addDept, archiveSettled, calMove, calToday, calSetDays, toggleUnd, moneySum, setQexp, setSzPeriod, setSzDept, toggleCostNone, setCostFinal, newFromCal, loadUnm, ignoreCal };
 })();
 
 // ===== 発注（2026-10-19）：発注書を書く（記入者・宛先・明細・納期・納品先・備考）→ シート purchase_orders に未発注。2026-10-21 v134：発注書は注文するだけ、原価明細には流さない（案件は注文番号＝受注番号のため） → ① 案件と区分 → ② 発注書を開いて発注る → ③ 発注済（案件を付けていれば原価明細へ）
