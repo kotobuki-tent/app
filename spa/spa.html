@@ -3757,7 +3757,7 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
         <div id="ce_costs" class="ce-costs"></div>
         <div class="ce-cost-add">
           <input type="date" id="cc_date">
-          <select id="cc_kind" onchange="Cases.kindChg()"><option>材料</option><option>外注</option><option>経費</option><option>やり直し</option></select>
+          <select id="cc_kind" onchange="Cases.kindChg(1)"><option>材料</option><option>外注</option><option>経費</option><option>やり直し</option></select>
           <input type="number" id="cc_amount" min="0" step="1" placeholder="金額（税抜）">
           <input id="cc_vendor" placeholder="仕入先">
           <input id="cc_item" placeholder="内容">
@@ -5472,8 +5472,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-18 08:39';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1574;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-18 08:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1575;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -11087,7 +11087,7 @@ const Cases = (function(){
     const row={id:'tmp_'+Date.now(),case_id:_editId,date,kind,vendor,item,amount,note};
     _costs.push(row); renderCosts();
     fireAndForget({dept:'cases',action:'save_cost',case_id:_editId,date,kind,vendor,item,amount,note});
-    $('cc_vendor').value=''; $('cc_item').value=''; $('cc_amount').value=''; kindChg();
+    $('cc_vendor').value=''; $('cc_vendor').dataset.skip='1'; $('cc_item').value=''; $('cc_amount').value=''; kindChg();
     const id=_editId; setTimeout(()=>{ if(_editId===id) loadCosts(id); },8000);
   }
   function delCost(id){ if(_costBusy)return; const x=_costs.find(r=>String(r.id)===String(id)); if(!x)return; if(String(x.note||'').startsWith('fabric:')){ toast('生地台帳の行は削除できません',true); return; } if(String(x.note||'').startsWith('mat:')){ toast('材料の行は生産の「使った材料」で削除してください',true); return; } if(!confirm('この行を削除しますか？'))return;
@@ -11129,18 +11129,18 @@ const Cases = (function(){
     if(rows.length<=1){ row.querySelector('.ce-sub').value=''; } else row.remove(); kindChg(); }
   // 原価明細：区分が「外注」の時、仕入先の候補を外注先（案件＋生産）にする。1 社だけで空なら入れておく
   // 自動で入れた名前は data-auto に控え、区分を戻した・別の案件を開いた・外注先が変わった時に消す（手で打った・直した名前は消さない）
-  function kindChg(){ const v=$('cc_vendor'); if(!v)return; const subs=[...new Set([...curSubs(),...prodSubs(_editId)])];
+  function kindChg(byKind){ const v=$('cc_vendor'); if(!v)return; if(byKind) delete v.dataset.skip; const subs=[...new Set([...curSubs(),...prodSubs(_editId)])];
     $('ccVendorList').innerHTML=subs.map(n=>`<option value="${esc(n)}">`).join('');
     const gai=$('cc_kind').value==='外注', one=gai&&subs.length===1?subs[0]:'';
     if(v.dataset.auto!=null&&v.value!==v.dataset.auto) delete v.dataset.auto;
     if(v.dataset.auto!=null&&v.dataset.auto!==one){ v.value=''; delete v.dataset.auto; }
-    if(gai&&subs.length){ v.setAttribute('list','ccVendorList'); if(!v.value&&one&&document.activeElement!==v){ v.value=one; v.dataset.auto=one; } }
+    if(gai&&subs.length){ v.setAttribute('list','ccVendorList'); if(!v.value&&one&&!v.dataset.skip&&document.activeElement!==v){ v.value=one; v.dataset.auto=one; } }
     else v.removeAttribute('list'); }
   function openEdit(id){ const c=_find(id); if(!c)return; _editId=id; _cancelAsk=false;
     _costs=[]; _hours=null; renderCosts(); loadCosts(id);
     $('ce_name').value=c.name||''; $('ce_client').value=c.client||''; $('ce_contact').value=c.contact||''; $('ce_our_person').value=c.our_person||'';
     $('ce_estimate_no').value=c.estimate_no||''; $('ce_order_no').value=c.order_no||''; Norm.setSel($('ce_status'),c.status||'受注'); renderCancel(c); $('ce_qa').innerHTML=QuoteAge.forCase(c); $('ce_note').value=c.note||''; $('ce_target_date').value=String(c.target_date||'').slice(0,10); $('ce_amount').value=(c.amount===''||c.amount==null)?'':c.amount;
-    renderSubs(subSplit(c.subcontractor)); kindChg();
+    delete $('cc_vendor').dataset.skip; $('cc_kind').value='材料'; renderSubs(subSplit(c.subcontractor)); kindChg();
     const kids=_children[String(id)]||[];
     $('ce_children').innerHTML = kids.length
       ? kids.map(k=>`<button type="button" class="ce-child" onclick="Cases.jumpChild('${k.dept}','${esc(String(k.id))}')"><span class="ce-cdept ce-${k.dept}">${DEPT[k.dept]?DEPT[k.dept].n:k.dept}</span><span class="ce-cname">${esc(k.project||'（無題）')}</span><span class="ce-cst">${esc(k.status||'')}</span><span class="ce-cgo">開く →</span></button>`).join('')
