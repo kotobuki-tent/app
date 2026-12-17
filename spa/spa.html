@@ -1012,6 +1012,9 @@ html.in-woff #v_gantt .gt .hd{top:0}
 .v-card .vs-row{display:flex;align-items:baseline;gap:8px}
 .v-card .vs-lab{font-size:10px;font-weight:500;color:var(--text-faint);width:26px;flex:0 0 auto}
 .v-card .vs-num{font-size:14px;font-weight:500;line-height:1.1;color:var(--text-dim);font-variant-numeric:tabular-nums}
+.v-card .v-lic{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.v-card .v-lic .vs-lab{width:32px}
+.v-card .v-lic .vs-num{font-size:13px}
 .v-card .vs-unit{font-size:10px;font-weight:500;color:var(--text-faint);margin-left:2px}
 .mo-field .plate-row{display:flex;gap:6px}
 .mo-field .plate-row input{width:auto;min-width:0;flex:1;text-align:center;padding:10px 6px}
@@ -4232,6 +4235,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
       <div class="mo-field"><label>全高（mm）</label><input id="vf_height" type="number" inputmode="numeric"></div>
     </div>
     <div class="mo-row veh-only">
+      <div class="mo-field"><label>車両総重量（kg）</label><input id="vf_gross" autocomplete="off"></div>
+      <div class="mo-field"><label>最大積載量（kg）</label><input id="vf_load" autocomplete="off"></div>
+    </div>
+    <div class="mo-row veh-only">
       <div class="mo-field"><label>車検満了日</label><input id="vf_shaken" type="date"></div>
       <div class="mo-field"><label>自賠責満了日</label><input id="vf_jibaiseki" type="date"></div>
     </div>
@@ -5455,8 +5462,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-15 15:10';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1569;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-17 10:49';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1570;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -8439,6 +8446,25 @@ const Veh = (function(){
     return `<div class="v-size">${row('全長',L,false)}${row('全幅',W,false)}${row('全高',H,true)}</div>`;
   }
 
+  // 車両総重量・最大積載量（車検証の数字のまま。「3170（3185）」のように 2 つある車は重い方で免許を決める）
+  function kgNums(x){return (String(x||'').normalize('NFKC').replace(/,/g,'').match(/\d+/g)||[]).map(Number)}
+  function kgText(x){const n=kgNums(x).map(k=>k.toLocaleString());return n.length?n[0]+(n[1]?'（'+n[1]+'）':'')+' kg':''}
+  // 運転できる免許（道路交通法の区分。総重量と最大積載量の両方で決まる）
+  function licenseOf(v){
+    const g=Math.max(0,...kgNums(v.gross_weight)),l=Math.max(0,...kgNums(v.max_load));
+    if(!g)return '';
+    if(g<3500&&l<2000)return '普通免許';
+    if(g<5000&&l<3000)return '準中型（5t限定）以上';
+    if(g<7500&&l<4500)return '準中型以上（5t限定は不可）';
+    if(g<8000&&l<5000)return '中型（8t限定）以上';
+    if(g<11000&&l<6500)return '中型以上（8t限定は不可）';
+    return '大型';
+  }
+  function vLicHTML(v){
+    const lic=licenseOf(v);if(!lic)return '';
+    return `<div class="v-lic"><div class="vs-row"><span class="vs-lab">総重量</span><span class="vs-num">${esc(kgText(v.gross_weight))}</span></div><div class="vs-row"><span class="vs-lab">免許</span><span class="vs-num">${esc(lic)}</span></div></div>`;
+  }
+
   // ===== ダッシュボード =====
   function renderDash(){
     const el=$('dashView');
@@ -8491,6 +8517,7 @@ const Veh = (function(){
         h+=`<div class="v-card" data-id="${v.id}">
           <div class="v-top"><span class="v-name">${esc(v.name)}${v.type&&v.type!==v.name?' <span class="v-model">'+esc(v.type)+'</span>':''}</span></div>
           <div class="v-mid"><div class="v-plate">${plate2HTML(v.plate)}</div>${vSizeHTML(v)}</div>
+          ${vLicHTML(v)}
           <div class="v-dates">`;
         if(v.shaken_date){const l=dateLevel(shakenDiff,th.shaken);h+=`<span class="v-date ${l}">車検 ${dateJP(v.shaken_date)}${shakenDiff!==null?'（'+shakenDiff+' 日）':''}</span>`}
         if(v.jibaiseki_date){const l=dateLevel(jiDiff,th.jibaiseki);h+=`<span class="v-date ${l}">自賠責 ${dateJP(v.jibaiseki_date)}</span>`}
@@ -8581,6 +8608,9 @@ const Veh = (function(){
     h+=vr('全長',v.length?esc(String(v.length))+' mm':'');
     h+=vr('全幅',v.width?esc(String(v.width))+' mm':'');
     h+=vr('全高',v.height?esc(String(v.height))+' mm':'');
+    h+=vr('車両総重量',esc(kgText(v.gross_weight)));
+    h+=vr('最大積載量',esc(kgText(v.max_load)));
+    h+=vr('運転できる免許',esc(licenseOf(v)));
     const dateFmt=(label,dateStr,thDays)=>{
       const diff=diffDays(dateStr);
       let extra='';
@@ -8671,6 +8701,8 @@ const Veh = (function(){
     $('vf_length').value=d?d.length||'':'';
     $('vf_width').value=d?d.width||'':'';
     $('vf_height').value=d?d.height||'':'';
+    $('vf_gross').value=d?d.gross_weight||'':'';
+    $('vf_load').value=d?d.max_load||'':'';
     $('vf_shaken').value=d?d.shaken_date||'':'';
     $('vf_jibaiseki').value=d?d.jibaiseki_date||'':'';
     $('vf_hoken').value=d?d.hoken_date||'':'';
@@ -8695,6 +8727,7 @@ const Veh = (function(){
       action:'save',id:editId||undefined,
       name,plate,type:$('vf_type').value.trim(),
       length:$('vf_length').value,width:$('vf_width').value,height:$('vf_height').value,
+      gross_weight:$('vf_gross').value.trim(),max_load:$('vf_load').value.trim(),
       shaken_date:$('vf_shaken').value,jibaiseki_date:$('vf_jibaiseki').value,
       hoken_date:$('vf_hoken').value,
       notes:$('vf_notes').value.trim()
