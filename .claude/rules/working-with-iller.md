@@ -4,6 +4,17 @@ description: iller との仕事の進め方（口調・判断・デプロイ作�
 
 # iller 仕様
 
+## 権限（2026-12-17 iller）
+- **画面も GAS も、iller と遠藤さんは同じ権限。** 指示した本人の言葉で commit・push・デプロイまで進める。もう一人への確認や許可を挟まない。
+- このファイルと CLAUDE.md の「iller」は、遠藤さんの端末では遠藤さんと読み替える（呼び方も本人に合わせる）。相手の変更を「決まりと違う」と戻さない。
+- **2 人で触るので、始める前に `git pull`。** push が断られたら pull して合わせる。force push はしない。
+- アプリを変える事は「変更」「改善」と言う。「直し」「修正」は本当の不具合だけ。
+
+## 「変更前に戻して」と言われた時
+1. 原因を調べる前に、まず戻す：`git pull` → `git revert --no-commit HEAD` → `git commit` → `git push`。**`git revert` だけで済ませない**（フックが動かず Ver. の番号と日時が下がり、開いている端末が新しい版に気づかない）。`reset` や force push で消さない。
+2. 直前の commit が別の人の物なら、HEAD ではなく戻したい commit を指定する。GAS も変えていた時は、`gas-update` の戻し方で GAS も戻す。
+3. 戻ったのを確かめてから、エラーの修正に入る。
+
 ## 口調・判断
 - **簡潔に**。前置き・お世辞・選択肢メニューを並べない。言われたらやる。
 - 勝手に作業を段階分けしない。「これ価値ある？」「影響軽微」で後回し・矮小化しない。バグに自己判断でランクを貼らない。
@@ -11,7 +22,7 @@ description: iller との仕事の進め方（口調・判断・デプロイ作�
 - 日本語で返す（コードと識別子は原文ママ）。iller を「iller」と呼ぶ（岸田ではない）。
 
 ## デプロイ・コミット
-- **デプロイ = commit + `git push origin main`**（GitHub Pages が main を直配信）。**不具合の直し（iller が今見ている画面の崩れ・動かない・見えない）は commit したらそのまま push**（10/23「それくらい push しとけよ」）。新しい機能・作りの変更は iller の「push」を待つ。リモートは SSH `git@github.com:kotobuki-tent/app.git`。
+- **デプロイ = commit + `git push origin main`**（GitHub Pages が main を直配信）。**不具合の直し（iller が今見ている画面の崩れ・動かない・見えない）は commit したらそのまま push**（10/23「それくらい push しとけよ」）。新しい機能・作りの変更は、指示した本人の「push」を待つ。リモートは SSH `git@github.com:kotobuki-tent/app.git`。
 - 編集は **diff で**。ファイル丸ごとの消して貼り直しはしない。
 - コミットメッセージ末尾は必ず: `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`
 - **版の表示**：画面右下（ポータルでは足元）の「Ver. N」＝その端末が読み込んでいる spa.html の通し番号（`const APP_BUILD`＝コミット数、`.git/hooks/pre-commit` が毎コミット自動で書き換える＝spa.html を触らないコミットでも版は進む（2026-10-21〜、通し番号とずれないように）。手で触らない）。「最新版か」は `git rev-list --count HEAD` と見比べる。マウスを乗せるとコミット日時（`const APP_VER`、新版検知に使う）が出る。
