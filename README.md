@@ -82,7 +82,7 @@ LINE WORKS（WOFF）から入った人のうち、**案件画面を開けるの�
 
 ## バックアップ・運用（GAS）
 
-GAS（`Code.gs`）に運用系の関数を同梱。**ソースの正本は iCloud `♿️SEQUENCE LAB/GAS/Code.gs`**（反映は `~/dev/gas/deploy.sh`＝clasp。手順は `.claude/skills/gas-update`）。
+GAS（`Code.gs`）に運用系の関数を同梱。**ソースの正本は非公開のリポジトリ `kotobuki-tent/gas`**（2026-12-17〜。反映は `dev/gas/deploy.sh`＝clasp。手順は `.claude/skills/gas-update`）。
 
 - **週次バックアップ（Drive）**：`weeklyBackup` がスプレッドシートを丸ごと日付付きコピー → Drive `業務管理_backups` フォルダに保存、8世代保持。トリガー＝毎週月曜4時（`setupBackupTrigger`で設定）。**復元**＝該当日付のコピーを開いて本番に戻す
 - **週次バックアップ（メール）**：`emailBackupXlsx` がxlsx化して kototen.office の外の個人アドレスへメール送付＝アカウント喪失対策（宛先は `Code.gs` 側に置き、このリポジトリには書かない）。トリガー＝毎週月曜5時（`setupEmailBackupTrigger`で設定）
