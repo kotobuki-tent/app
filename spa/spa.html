@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <meta name="theme-color" content="#ffffff">
 <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name=theme-color]').setAttribute('content','#1c1c1e')}}catch(e){}</script>
-<script>try{const _m=location.search.match(/[?&]w=(\d+)/);if(_m){if(_m[1]==='0')localStorage.removeItem('pc_w');else localStorage.setItem('pc_w',_m[1]);}const _w=localStorage.getItem('pc_w');if(_w)document.documentElement.style.setProperty('--pc-w',_w+'px');}catch(e){}</script>
+<script>try{const _m=location.search.match(/[?&]w=(\d+|fit)/);if(_m){if(_m[1]==='0')localStorage.removeItem('pc_w');else localStorage.setItem('pc_w',_m[1]);}const _w=localStorage.getItem('pc_w');if(_w==='fit')document.documentElement.classList.add('fit');else if(_w)document.documentElement.style.setProperty('--pc-w',_w+'px');}catch(e){}</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -3208,6 +3208,26 @@ html[data-theme=dark] .factory-view .fv-card.s-完成::after{background:#248a3d}
 html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme=dark] .card-toast{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 }
 </style>
+<style id="fitCss">
+/* 窓の幅に中身を合わせる（2026-12-23 遠藤）：spa.html?w=fit を一度開いた端末だけ（localStorage pc_w＝fit、html.fit）。?w=0 で固定の 1500 に戻る。
+   ほかの端末は今までどおり。日付のマスが並ぶ表（カレンダー・スケジュール・予定ボード）は枠の中だけ横に送る */
+@media(min-width:481px) and (pointer:fine){
+  html.fit :is(#view-cases,#view-prod,#view-proj,#view-sales,#view-labor,#view-inv,#view-veh,#view-qual,#view-ot,#view-wb,#view-daily,#view-po,#view-poreq,#view-alcohol,#view-forklift,#view-card,#view-claim,#view-est){width:100%;max-width:1500px}
+}
+@media(min-width:481px) and (max-width:1500px) and (pointer:fine){
+  /* 表：文字は折り返し、マスの余白を詰める。数字と日付は途中で切れない（keep-all は使わない＝長い名前が折れなくなる） */
+  html.fit :is(.tbl-wrap,.po-tblwrap) table:not(.sz-tbl) :is(th,td){padding-left:8px;padding-right:8px}
+  html.fit :is(.tbl-wrap,.po-tblwrap) table:not(.sz-tbl) td:not(.num){white-space:normal}
+  html.fit .tbl-wrap td :is(.st,.st-badge,.cat-tag){white-space:nowrap}
+  html.fit :is(#projDoneView,#projArchivedView,#prodArchive,#prodArchived,#salesArchivedView,#archiveView) td:first-child{min-width:140px}
+  html.fit #view-cases #casesPane :is(td:nth-of-type(1),td:nth-of-type(3)){min-width:110px}
+  html.fit :is(#view-po,#view-poreq) .po-tbl td.vend{min-width:110px}
+  /* 画面のタブ：入りきらない時は次の段へ（押す所が隠れない）。検索は右端 */
+  html.fit .sub-tabs{flex-wrap:wrap;overflow:visible}
+  html.fit .sub-tabs>*{flex-shrink:0}
+  html.fit .scr-head .scr-search{margin-left:auto!important}
+}
+</style>
 </head>
 <body>
 
@@ -5491,8 +5511,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-22 17:03';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1578;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-23 08:51';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1579;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
