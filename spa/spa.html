@@ -4646,6 +4646,8 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
   <div class="cl-wrap"><div id="claimBody"><div class="cl-empty">読み込み中...</div></div></div>
 </section>
 <div class="mo-bg" id="claimBg"><div class="mo" style="max-width:720px"><h2 id="claimTitle">不適合</h2><div id="claimEdit"></div></div></div>
+<div class="mo-bg" id="fkMcBg"><div class="mo"><h2>機体の情報</h2><div id="fkMcEdit"></div></div></div>
+<div class="mo-bg" id="fkSvcBg"><div class="mo"><h2 id="fkSvcTitle">点検登録</h2><div id="fkSvcEdit"></div></div></div>
 <div class="mo-bg" id="claimZoom" onclick="this.classList.remove('show')"><img alt=""></div>
 <section id="view-est" class="hidden">
 <style>
@@ -5373,13 +5375,26 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 #view-forklift .namebtn{border:none;background:var(--surface3);font-weight:500;border-radius:12px}
 #view-forklift .namebtn:hover{background:var(--b-dededf)}
 #view-forklift .namebtn.sel{background:var(--accent-dim);box-shadow:none}
+/* 機体のナンバー・置き場所と、年次点検など（2026-12-22 遠藤） */
+#view-forklift #fk_machineGrid .namebtn{min-width:0}
+#view-forklift #fk_machineGrid .mi{font-size:14px;font-weight:500;line-height:1.35;overflow-wrap:anywhere;color:var(--text)}
+#view-forklift .mst.soon{background:var(--orange-dim);color:var(--orange)}
+#view-forklift .gl-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#view-forklift .fk-link{border:none;border-radius:8px;background:var(--accent-dim);color:var(--accent);font:500 13px/1 'Hiragino Sans','Noto Sans JP',sans-serif;padding:10px 14px;cursor:pointer;white-space:nowrap}
+#view-forklift .fk-svc{margin-top:24px;border-top:0.5px solid var(--border-light)}
+#view-forklift .fk-svc h2{position:static;justify-content:space-between}
+#view-forklift .fk-svc .frec-card{cursor:pointer;margin-top:10px}
+#view-forklift .fk-svc .frec-card.ng .frc-jd.ng{background:var(--red-dim)}
+#view-forklift .fk-svc .frc-top{flex-wrap:wrap}
+#view-forklift .fk-svc .frc-date{margin-left:auto;font-size:14px;color:var(--text-dim)}
+@media(max-width:480px){html #view-forklift #fk_machineGrid .mi{font-size:12px}html #view-forklift #fk_machineGrid .mname{overflow-wrap:anywhere}}
 </style>
 <div class="scr-head"><h1>フォークリフト点検</h1></div>
 <div class="kiosk">
   <!-- 左：点検 -->
   <div class="pane">
     <h2>記録</h2>
-    <div class="gl">機体</div>
+    <div class="gl-row"><div class="gl">機体</div><button type="button" class="fk-link" onclick="Fork.mcOpen()">機体の情報</button></div>
     <div class="ngrid" id="fk_machineGrid"></div>
 
     <div id="fk_afterMachine" class="hide">
@@ -5391,6 +5406,10 @@ html[data-theme=dark] .toast,html[data-theme=dark] .center-toast,html[data-theme
 
       <div class="gl" style="margin-top:16px">点検項目</div>
       <div class="ckwrap" id="fk_checklist"></div>
+    </div>
+    <div class="fk-svc">
+      <h2>年次点検など <button type="button" class="fk-link" onclick="Fork.svcNew()">＋ 新規登録</button></h2>
+      <div id="fk_svcList"><div class="empty">読み込み中...</div></div>
     </div>
   </div>
 
@@ -5472,8 +5491,8 @@ async function woffBoot(){
     document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
   }
 }
-const APP_VER='2026-12-18 08:47';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
-const APP_BUILD=1575;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
+const APP_VER='2026-12-22 14:56';   // ← コミット時に .git/hooks/pre-commit が自動で書き換える（手で触らない）
+const APP_BUILD=1576;   // ← 同じくフックが書く通し番号（コミット数）。画面には「Ver. 1071」と出す（10/15 iller「版じゃなくて Ver.」）。新版の検知は APP_VER（日時）のまま
 // ライト／ダーク（2026-12-07）。端末ごと＝localStorage theme（'dark' の時だけ html[data-theme=dark]）。<head> の先頭の 1 行が描く前に付ける
 const Theme={
   get(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; },
@@ -12334,7 +12353,7 @@ function apiPost(body){Pending.track('forklift',body,_fSend);_fSend(body)}
 async function boot(){
   $('fk_f_date').value=todayStr();$('fk_f_month').value=monthStr();
   (function(){const d=new Date(),dl=$('fkDayLabel');if(dl)dl.textContent=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;})();
-  renderMachines();
+  renderMachines();loadSvc();
   // キャッシュを即適用（点検者が一瞬で出る）→ 裏で最新取得して差し替え
   const cached=localStorage.getItem('fk_boot');
   if(cached){try{inspectors=JSON.parse(cached);renderInspectors();}catch(e){}}
@@ -12378,7 +12397,7 @@ function renderMachines(){
   $('fk_machineGrid').innerHTML=MACHINES.map(m=>{
     const rec=records.find(r=>r.machine===m.id);
     const st=rec?(rec.status==='否'?'<span class="mst ng">否あり</span>':'<span class="mst ok">✓ 点検済</span>'):'<span class="mst todo">未点検</span>';
-    return `<button class="namebtn${machine===m.id?' sel':''}" onclick="Fork.selectMachine('${esc(m.id)}')"><span class="mname">${esc(m.id)}</span><span class="sub">${esc(m.tag)}</span>${st}</button>`;
+    return `<button class="namebtn${machine===m.id?' sel':''}" onclick="Fork.selectMachine('${esc(m.id)}')"><span class="mname">${esc(m.id)}</span><span class="sub">${esc(m.tag)}</span>${mcInfo(m.id)}${st}${dueTags(m.id)}</button>`;
   }).join('');
 }
 function selectMachine(id){
@@ -12499,6 +12518,94 @@ function delById(id){
   setTimeout(()=>loadDay($('fk_f_date').value,true),3000);
 }
 
+// ---- 機体の情報（ナンバー・置き場所）と、年次点検・月次点検・修理の記録（2026-12-22 遠藤） ----
+// ナンバーと置き場所はここに書かない（リポジトリは公開）。シート forklifts から読む。
+const SVC_KINDS=['年次点検','月次点検','修理'], DUE_DAYS={'年次点検':30,'月次点検':7};   // 次回期限の何日前からボタンに出すか
+let mcs=[], svcs=null, svcEd=null, svcErr=false;
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mcOf=id=>mcs.find(x=>x.id===id)||{};
+async function loadSvc(){
+  let r=null;try{r=await apiGet({action:'service'});}catch(e){}
+  if(r&&r.machines&&r.services){svcErr=false;mcs=Pending.apply('forklift','machine',r.machines);svcs=Pending.apply('forklift','service',r.services);}else svcErr=true;
+  renderMachines();renderSvc();
+}
+function mcInfo(id){const m=mcOf(id);return [m.plate,m.place].filter(Boolean).map(v=>`<span class="mi">${esc(v)}</span>`).join('');}
+function daysTo(ds){const m=String(ds||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const t=new Date();return Math.round((Date.UTC(+m[1],m[2]-1,+m[3])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/86400000);}
+function dueTags(id){   // 機体×種類ごとに一番新しい記録の次回期限だけを見る
+  return Object.keys(DUE_DAYS).map(k=>{
+    const last=(svcs||[]).filter(s=>s.machine===id&&s.kind===k).sort(svcSort)[0], n=last?daysTo(last.next_due):null;
+    if(n===null||n>DUE_DAYS[k])return '';
+    return `<span class="mst ${n<0?'ng':'soon'}">${k.slice(0,2)} ${n<0?-n+' 日超過':n===0?'今日まで':'あと '+n+' 日'}</span>`;
+  }).join('');
+}
+function svcSort(a,b){return String(b.date||'').localeCompare(String(a.date||''))||String(b.created_at||'').localeCompare(String(a.created_at||''));}
+function renderSvc(){
+  const el=$('fk_svcList');if(!el)return;
+  if(!svcs){el.innerHTML=`<div class="empty">${svcErr?'データを取得できませんでした':'読み込み中...'}</div>`;return;}
+  if(!svcs.length){el.innerHTML='<div class="empty">年次点検などの記録はありません</div>';return;}
+  el.innerHTML=svcs.slice().sort(svcSort).map(s=>{
+    const ng=s.result==='否';
+    const meta=[s.vendor&&esc(s.vendor),s.next_due&&'次回期限 '+esc(fmtDay(s.next_due))].filter(Boolean).join(' ・ ');
+    return `<div class="frec-card${ng?' ng':''}" onclick="Fork.svcOpen('${esc(s.id)}')"><div class="frc-top"><span class="frc-mc">${esc(s.machine)}</span><span>${esc(s.kind)}</span><span class="frc-jd ${ng?'ng':'ok'}">${esc(s.result||'')}</span><span class="frc-date">${esc(fmtDay(s.date))}</span></div>${meta?`<div class="frc-meta">${meta}</div>`:''}${s.note?`<div class="frc-meta">${esc(s.note)}</div>`:''}</div>`;
+  }).join('');
+}
+const say=(m,bad)=>showCenter(m,bad?'err':'ok');   // 窓が開いている時もその上に出る共通のトースト
+function guard(){if(busy)return true;busy=true;setTimeout(()=>busy=false,1500);return false;}
+const fld=(lab,html)=>`<div class="mo-field"><label>${lab}</label>${html}</div>`;
+function mcOpen(){
+  if(!svcs){say(svcErr?'データを取得できませんでした':'読み込み中...',svcErr);return;}
+  $('fkMcEdit').innerHTML=MACHINES.map((m,i)=>{const v=mcOf(m.id);return `<div class="mo-row pair">${fld(esc(m.id)+' ナンバー',`<input id="fkm_plate${i}" autocomplete="off" value="${esc(v.plate)}">`)}${fld('置き場所',`<input id="fkm_place${i}" autocomplete="off" value="${esc(v.place)}">`)}</div>`;}).join('')
+    +`<div class="mo-foot"><button type="button" class="cancel" onclick="Fork.mcClose()">閉じる</button><button type="button" class="save" onclick="Fork.mcSave()">保存</button></div>`;
+  $('fkMcBg').classList.add('show');
+}
+function mcClose(){$('fkMcBg').classList.remove('show');}
+function mcSave(){
+  if(guard())return;
+  MACHINES.forEach((m,i)=>{
+    const cur=mcOf(m.id), plate=$('fkm_plate'+i).value.trim(), place=$('fkm_place'+i).value.trim();
+    if(plate===String(cur.plate||'')&&place===String(cur.place||''))return;
+    apiPost({action:'save_machine',id:m.id,plate,place});
+    mcs=mcs.filter(x=>x.id!==m.id).concat({...cur,id:m.id,plate,place});
+  });
+  mcClose();renderMachines();say('保存しました');setTimeout(loadSvc,6000);
+}
+function svcNew(){
+  if(!svcs){say(svcErr?'データを取得できませんでした':'読み込み中...',svcErr);return;}
+  svcEd={id:uid('V'),isNew:true,machine:machine||'',kind:'年次点検',date:todayStr(),vendor:'',result:'良',next_due:'',note:''};svcDraw();
+}
+function svcOpen(id){const s=(svcs||[]).find(x=>x.id===id);if(!s)return;svcEd={...s,isNew:false};svcDraw();}
+function svcClose(){$('fkSvcBg').classList.remove('show');svcEd=null;}
+function svcDraw(){
+  const e=svcEd, d=v=>esc(String(v||'').slice(0,10));
+  const sel=(id,opts,v,first,on)=>`<select id="${id}"${on?` onchange="${on}"`:''}>${first?`<option value="">${first}</option>`:''}${opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const vendors=[...new Set((svcs||[]).map(s=>s.vendor).filter(Boolean))];
+  $('fkSvcTitle').textContent=e.isNew?'点検登録':'点検編集';
+  $('fkSvcEdit').innerHTML=`<div class="mo-row pair">${fld('機体',sel('fks_machine',MACHINES.map(m=>m.id),e.machine,'機体を選択'))}${fld('種類',sel('fks_kind',SVC_KINDS,e.kind,'','Fork.svcKind()'))}</div>
+    <div class="mo-row pair">${fld('実施日',`<input type="date" id="fks_date" value="${d(e.date)}">`)}<div class="mo-field" id="fks_dueBox"><label>次回期限</label><input type="date" id="fks_next_due" value="${d(e.next_due)}"></div></div>
+    <div class="mo-row pair">${fld('業者',`<input id="fks_vendor" list="fksVendors" autocomplete="off" value="${esc(e.vendor)}"><datalist id="fksVendors">${vendors.map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`)}${fld('結果',sel('fks_result',['良','否'],e.result))}</div>
+    <div class="mo-row full">${fld('備考',`<textarea id="fks_note" rows="3">${esc(e.note)}</textarea>`)}</div>
+    <div class="mo-foot">${e.isNew?'':'<button type="button" class="del-btn" onclick="Fork.svcDel()">削除</button>'}<button type="button" class="cancel" onclick="Fork.svcClose()">閉じる</button><button type="button" class="save" onclick="Fork.svcSave()">保存</button></div>`;
+  svcKind();$('fkSvcBg').classList.add('show');
+}
+function svcKind(){$('fks_dueBox').style.visibility=$('fks_kind').value==='修理'?'hidden':'';}   // 修理に次回期限は無い
+function svcSave(){
+  if(!svcEd||guard())return;
+  const e=svcEd, v=k=>$('fks_'+k).value.trim();
+  const row={id:e.id,machine:v('machine'),kind:v('kind'),date:v('date'),vendor:v('vendor'),result:v('result'),next_due:v('kind')==='修理'?'':v('next_due'),note:v('note')};
+  if(!row.machine){say('機体を選択してください',true);return;}
+  if(!row.date){say('実施日を入力してください',true);return;}
+  apiPost({action:'save_service',...row});
+  const cur=svcs.find(x=>x.id===e.id);
+  svcs=svcs.filter(x=>x.id!==e.id).concat({created_at:new Date().toISOString(),...(cur||{}),...row});
+  svcClose();renderSvc();renderMachines();say('保存しました');setTimeout(loadSvc,6000);
+}
+function svcDel(){
+  if(!svcEd)return;const id=svcEd.id;
+  if(!confirm('この記録を削除しますか？')||guard())return;
+  apiPost({action:'delete_service',id});svcs=svcs.filter(x=>x.id!==id);
+  svcClose();renderSvc();renderMachines();say('削除しました');setTimeout(loadSvc,6000);
+}
+
 let _xlsxP=null;
 function loadXlsx(){ if(window.XLSX)return Promise.resolve(); return _xlsxP||(_xlsxP=new Promise((ok,ng)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';sc.onload=ok;sc.onerror=()=>{_xlsxP=null;ng(new Error('lib'))};document.head.appendChild(sc);})); }
 async function exportCsv(){
@@ -12550,7 +12657,7 @@ function reloadAll(){boot();toast('更新しました');}
   function setMemo(n,v){ if(itemState[n]) itemState[n].memo=v; }
   function loadAll(){ return boot(); }
   function init(){}
-  return { loadAll, init, setMemo, selectMachine, selectInspector, toggleExtraIns, setItem, record, shiftDay, loadDay, goToday, exportCsv, delById, reloadAll, todayState:()=>{ const done=MACHINES.filter(m=>records.some(r=>r.machine===m.id)).map(m=>m.id.replace('フォークリフト','')); return done.length?done.join(' ')+' 済':''; } };
+  return { loadAll, init, setMemo, selectMachine, selectInspector, toggleExtraIns, setItem, record, shiftDay, loadDay, goToday, exportCsv, delById, reloadAll, mcOpen, mcClose, mcSave, svcNew, svcOpen, svcClose, svcSave, svcDel, svcKind, todayState:()=>{ const done=MACHINES.filter(m=>records.some(r=>r.machine===m.id)).map(m=>m.id.replace('フォークリフト','')); return done.length?done.join(' ')+' 済':''; } };
 })();
 // キオスク用ディープリンク：?go=画面 を mode-strip 前に捕捉（事務所前=alcohol/倉庫=forklift のアイコン用）
 // ?go=daily 直指定に加え、LINE WORKS WOFFがパス（…/woff/<ID>/daily）を ?woff.state=/daily に変換して渡してくる形も受ける
